@@ -1,8 +1,10 @@
-// [클라] 전투 무대 뒤 배경: 지금 층 테마의 StageBackdrop (베이스 + 구조물 + 환경광) 을 카메라에 맞춰 깔기
-//  - 베이스는 화면을 꽉 채우게 늘림 (비율이 달라 남는 쪽은 잘림), 구조물은 화면 비율 자리에 발밑을 맞춤
+// [클라] 전투 무대 뒤 배경: 지금 층 테마(+층)의 StageBackdrop (베이스 + 오브젝트 + 환경광) 을 카메라에 맞춰 깔기
+//  - 베이스는 화면을 꽉 채우게 늘림 (비율이 달라 남는 쪽은 잘림), 오브젝트는 화면 비율 자리에 발밑을 맞춤
+//  - 오브젝트 배치는 방 번호 시드로 방마다 조금씩 다름 (같은 방은 늘 같음)
 //  - 배경 그림은 정렬 레이어 Background (캐릭터 / 몬스터의 Default 보다 항상 뒤)
 //  - 빛: 배경 레이어에 분위기 전역광, Default 레이어에 캐릭터용 전역광 (따로 둬야 배경을 어둡게 해도 캐릭터가 잘 보임),
-//        점광원은 두 레이어 모두. 블룸은 이 카메라 후처리
+//        오브젝트에 붙은 점광원은 두 레이어 모두. 블룸은 이 카메라 후처리
+using System.Collections.Generic;
 using Terminus.Art;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -15,6 +17,7 @@ namespace Terminus.Game.Client
         public const string SortingLayerName = "Background";
 
         StageBackdrop _shown;
+        int _shownSeed;
         float _shownAspect;
         VolumeProfile _profile;
 
@@ -27,10 +30,15 @@ namespace Terminus.Game.Client
         void OnEnable()
         {
             ClientState.MapChanged += Refresh;
+            ClientState.AreasChanged += Refresh;
             Refresh();
         }
 
-        void OnDisable() => ClientState.MapChanged -= Refresh;
+        void OnDisable()
+        {
+            ClientState.MapChanged -= Refresh;
+            ClientState.AreasChanged -= Refresh;
+        }
 
         void OnDestroy()
         {
@@ -41,18 +49,24 @@ namespace Terminus.Game.Client
         void LateUpdate()
         {
             var cam = Camera.main;
-            if (cam != null && _shown != null && !Mathf.Approximately(cam.aspect, _shownAspect)) Build(_shown, cam);
+            if (cam != null && _shown != null && !Mathf.Approximately(cam.aspect, _shownAspect)) Build(_shown, cam, _shownSeed);
         }
 
         void Refresh()
         {
             if (this == null) return;
-            var backdrop = StageBackdrop.LoadByTheme(ClientState.Map != null ? ClientState.Map.ThemeName : "");
-            if (backdrop != _shown) Build(backdrop, Camera.main);
+            var map = ClientState.Map;
+            int floor = map != null ? map.Floor : 0;
+            var area = AreaView.ShownArea;
+            var rows = area != null && area.bInUse ? area.Monsters.ConvertAll(m => m.Row) : null;
+            var backdrop = StageBackdrop.Find(map != null ? map.ThemeName : "", floor, rows);
+            // 같은 방은 늘 같은 배치 (층 * 1000 + 방 번호)
+            int seed = floor * 1000 + (area != null && area.bInUse ? area.Room.RoomId : 0);
+            if (backdrop != _shown || seed != _shownSeed) Build(backdrop, Camera.main, seed);
         }
 
-        /// <summary>배경을 지우고 다시 깔기 (에디터 미리보기도 씀)</summary>
-        public void Build(StageBackdrop backdrop, Camera cam)
+        /// <summary>배경을 지우고 다시 깔기. seed 로 방마다 오브젝트 배치가 달라짐 (에디터 미리보기도 씀)</summary>
+        public void Build(StageBackdrop backdrop, Camera cam, int seed = 0)
         {
             for (int i = transform.childCount - 1; i >= 0; --i)
             {
@@ -60,6 +74,7 @@ namespace Terminus.Game.Client
                 if (Application.isPlaying) Destroy(child); else DestroyImmediate(child);
             }
             _shown = backdrop;
+            _shownSeed = seed;
             if (backdrop == null || cam == null) return;
             _shownAspect = cam.aspect;
 
@@ -68,16 +83,26 @@ namespace Terminus.Game.Client
             var center = cam.transform.position;
             center.z = 0f;
 
-            if (backdrop.Base != null)
+            // 방마다: 베이스 고르기 / 뒤집기 / 배경 빛 흔들기 (늘 같은 횟수로 뽑아 오브젝트 쪽 결과가 이 설정에 안 흔들리게)
+            var rng = new System.Random(Mix(seed));
+            int basePick = rng.Next(1 + (backdrop.BaseAlternates != null ? backdrop.BaseAlternates.Length : 0));
+            bool baseFlip = backdrop.BaseRandomFlip && rng.Next(2) == 1;
+            float ambientRoll = (float)rng.NextDouble() * 2f - 1f;
+            float tintRoll = (float)rng.NextDouble();
+
+            var baseSprite = basePick == 0 ? backdrop.Base : backdrop.BaseAlternates[basePick - 1];
+            if (baseSprite == null) baseSprite = backdrop.Base;
+            if (baseSprite != null)
             {
-                var size = backdrop.Base.bounds.size;
+                var size = baseSprite.bounds.size;
                 float scale = Mathf.Max(camW / size.x, camH / size.y);
-                var sr = MakeSprite("Base", backdrop.Base, -100);
+                var sr = MakeSprite("Base", baseSprite, -100);
+                sr.flipX = baseFlip;
                 var pos = center;
                 if (backdrop.BaseGroundLine > 0f)
                 {
                     // 바닥 줄이 발 높이에 오게. 그만큼 위아래가 모자라면 남는 쪽이 생기지 않게 더 키움
-                    float lineFromCenter = (size.y * 0.5f - backdrop.BaseGroundLine / backdrop.Base.pixelsPerUnit);   // 베이스 안 (배율 1)
+                    float lineFromCenter = (size.y * 0.5f - backdrop.BaseGroundLine / baseSprite.pixelsPerUnit);   // 베이스 안 (배율 1)
                     float target = (AreaView.GroundViewY - 0.5f) * camH;                                               // 카메라 가운데 기준
                     float shift = target - lineFromCenter * scale;
                     for (int i = 0; i < 4 && size.y * scale < Mathf.Abs(shift) * 2f + camH; ++i)
@@ -91,19 +116,45 @@ namespace Terminus.Game.Client
                 sr.transform.localScale = new Vector3(scale, scale, 1f);
             }
 
+            var glows = new List<(Vector2 view, StageBackdrop.Prop prop)>();
             foreach (var prop in backdrop.Props)
             {
-                if (prop.Sprite == null) continue;
-                var sr = MakeSprite(prop.Sprite.name, prop.Sprite, prop.Order);
-                sr.flipX = prop.FlipX;
-                // 피벗이 가운데여도 발밑이 그 자리에 닿게
-                sr.transform.position = ViewToWorld(cam, prop.ViewPos) + new Vector3(0f, -prop.Sprite.bounds.min.y, 0f);
+                // 방마다: 빠지기 / 그림 고르기 / 뒤집기 / 좌우 흔들기 (자리마다 같은 횟수로 뽑아 자리끼리 영향 없게)
+                float skipRoll = (float)rng.NextDouble();
+                int pick = rng.Next(1 + (prop.Alternates != null ? prop.Alternates.Length : 0));
+                bool flipRoll = rng.Next(2) == 1;
+                float jitter = ((float)rng.NextDouble() * 2f - 1f) * prop.XJitter;
+                if (skipRoll < prop.SkipChance) continue;
+
+                // 그림 없이 빛만 둔 자리도 됨 (베이스에 그려진 화로 / 창문 등에 빛만 얹을 때)
+                var sprite = pick == 0 ? prop.Sprite : prop.Alternates[pick - 1];
+                if (sprite == null && prop.GlowIntensity <= 0f) continue;
+                bool flip = prop.FlipX ^ (prop.RandomFlip && flipRoll);
+                var view = prop.ViewPos + new Vector2(jitter, 0f);
+                if (sprite != null)
+                {
+                    var sr = MakeSprite(sprite.name, sprite, prop.Order);
+                    sr.flipX = flip;
+                    // 피벗이 가운데여도 발밑이 그 자리에 닿게
+                    sr.transform.position = ViewToWorld(cam, view) + new Vector3(0f, -sprite.bounds.min.y, 0f);
+                }
+
+                if (prop.GlowIntensity > 0f)
+                {
+                    var offset = prop.GlowOffset;
+                    if (flip) offset.x = -offset.x;
+                    glows.Add((view + offset, prop));
+                }
             }
 
-            BuildLights(backdrop, cam);
+            var ambientColor = backdrop.AmbientTintVariant.a > 0f
+                ? Color.Lerp(backdrop.AmbientColor, backdrop.AmbientTintVariant, tintRoll)
+                : backdrop.AmbientColor;
+            float ambientIntensity = Mathf.Max(0f, backdrop.AmbientIntensity + ambientRoll * backdrop.AmbientIntensityJitter);
+            BuildLights(backdrop, cam, glows, ambientColor, ambientIntensity);
         }
 
-        void BuildLights(StageBackdrop backdrop, Camera cam)
+        void BuildLights(StageBackdrop backdrop, Camera cam, List<(Vector2 view, StageBackdrop.Prop prop)> glows, Color ambientColor, float ambientIntensity)
         {
             int bgLayer = SortingLayer.NameToID(SortingLayerName);
             if (!SortingLayer.IsValid(bgLayer) || bgLayer == 0)
@@ -114,14 +165,14 @@ namespace Terminus.Game.Client
             }
             int actorLayer = SortingLayer.NameToID("Default");
 
-            MakeLight("AmbientLight", Light2D.LightType.Global, backdrop.AmbientColor, backdrop.AmbientIntensity, new[] { bgLayer });
+            MakeLight("AmbientLight", Light2D.LightType.Global, ambientColor, ambientIntensity, new[] { bgLayer });
             MakeLight("ActorLight", Light2D.LightType.Global, backdrop.ActorLightColor, backdrop.ActorLightIntensity, new[] { actorLayer });
-            foreach (var glow in backdrop.Glows)
+            foreach (var (view, prop) in glows)
             {
-                var light = MakeLight("Glow", Light2D.LightType.Point, glow.Color, glow.Intensity, new[] { bgLayer, actorLayer });
-                light.transform.position = ViewToWorld(cam, glow.ViewPos);
-                light.pointLightOuterRadius = glow.Radius;
-                light.pointLightInnerRadius = glow.Radius * 0.15f;
+                var light = MakeLight("Glow", Light2D.LightType.Point, prop.GlowColor, prop.GlowIntensity, new[] { bgLayer, actorLayer });
+                light.transform.position = ViewToWorld(cam, view);
+                light.pointLightOuterRadius = prop.GlowRadius;
+                light.pointLightInnerRadius = prop.GlowRadius * 0.15f;
                 light.falloffIntensity = 0.6f;
             }
 
@@ -156,6 +207,16 @@ namespace Terminus.Game.Client
             light.intensity = intensity;
             light.targetSortingLayers = layers;
             return light;
+        }
+
+        // System.Random 은 붙어 있는 시드(방 1, 2, 3...)끼리 첫 값이 비슷해서 한 번 섞음 (murmur3 마무리)
+        static int Mix(int seed)
+        {
+            uint h = (uint)seed;
+            h ^= h >> 16; h *= 0x85ebca6b;
+            h ^= h >> 13; h *= 0xc2b2ae35;
+            h ^= h >> 16;
+            return (int)(h & 0x7fffffff);
         }
 
         static Vector3 ViewToWorld(Camera cam, Vector2 view)

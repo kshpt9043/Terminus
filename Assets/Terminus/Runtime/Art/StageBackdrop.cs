@@ -1,5 +1,6 @@
-// 테마 하나의 전투 배경: 베이스 한 장 + 그 위에 얹는 구조물들. Resources/Visuals/Backdrops/<테마키>.asset
+// 테마(와 층) 하나의 전투 배경: 베이스 한 장 + 그 위에 얹는 오브젝트 자리들 + 환경광. Resources/Visuals/Backdrops/<이름>.asset
 // 자리는 화면 비율(0~1, 왼쪽 아래 0,0)로 적어 둠 -> 화면 비율이 달라도 같은 구도
+// 방마다 조금씩 다르게: 자리마다 후보 그림 / 빠질 확률 / 좌우 흔들림 / 좌우 뒤집기를 방 번호 시드로 고름 (같은 방은 늘 같은 모습)
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,30 +16,45 @@ namespace Terminus.Art
         public struct Prop
         {
             public Sprite Sprite;
+            [Tooltip("방마다 Sprite 대신 고를 수 있는 같은 종류의 다른 그림")]
+            public Sprite[] Alternates;
             [Tooltip("그림 발밑 가운데가 닿는 화면 비율 자리 (0~1)")]
             public Vector2 ViewPos;
             [Tooltip("뒤 -100 (베이스) ~ 앞 -1. 캐릭터는 10")]
             public int Order;
             public bool FlipX;
-        }
+            [Tooltip("방마다 좌우 뒤집기를 무작위로")]
+            public bool RandomFlip;
+            [Tooltip("방마다 빠질 확률 (0 = 늘 나옴)")]
+            [Range(0f, 1f)] public float SkipChance;
+            [Tooltip("방마다 좌우로 흔들 폭 (화면 비율, 예 0.03)")]
+            public float XJitter;
 
-        // 점광원 (등불 / 결정처럼 빛나는 자리). 배경과 캐릭터 모두 비춤
-        [Serializable]
-        public struct Glow
-        {
-            [Tooltip("빛 가운데 화면 비율 자리 (0~1)")]
-            public Vector2 ViewPos;
-            public Color Color;
-            public float Intensity;
+            [Tooltip("점광원 색. 세기가 0 이면 빛 없음. 오브젝트가 빠지면 빛도 같이 빠짐")]
+            public Color GlowColor;
+            public float GlowIntensity;
             [Tooltip("빛이 닿는 반경 (유닛, 화면 높이 6.4)")]
-            public float Radius;
+            public float GlowRadius;
+            [Tooltip("발밑 자리에서 빛 가운데까지 (화면 비율). 뒤집으면 x 도 뒤집힘")]
+            public Vector2 GlowOffset;
         }
 
         [Tooltip("몬스터 DT 의 Theme_KR 과 같은 글자 (예: 슬라임 왕국)")]
         public string ThemeName = "";
 
+        [Tooltip("이 층에서만 (런 전체 층 번호). 0 = 이 테마의 모든 층 (따로 정한 층이 없을 때)")]
+        public int Floor;
+
+        [Tooltip("이 몬스터 전용 (DT_Monster 행 이름, 예: mon_metalslime). 구역에 이 몬스터가 있으면 층 배경 대신 이것. 비우면 일반 배경")]
+        public string MonsterRow = "";
+
         [Tooltip("하늘 / 원경 / 땅까지 그린 바탕. 화면 높이에 맞춰 늘림")]
         public Sprite Base;
+
+        [Tooltip("방마다 Base 대신 고를 수 있는 다른 베이스 (같은 크기, 같은 BaseGroundLine 으로 그린 것)")]
+        public Sprite[] BaseAlternates;
+        [Tooltip("방마다 베이스 좌우 뒤집기를 무작위로")]
+        public bool BaseRandomFlip;
 
         [Tooltip("베이스 그림에서 발 딛는 바닥 줄 (위에서 픽셀). 0 이면 화면 가운데에 맞춤, 아니면 이 줄이 캐릭터 발 높이에 오게 올리고 내림")]
         public float BaseGroundLine;
@@ -49,17 +65,41 @@ namespace Terminus.Art
         [Tooltip("배경 레이어 전체에 까는 빛 (분위기)")]
         public Color AmbientColor = Color.white;
         public float AmbientIntensity = 1f;
+        [Tooltip("방마다 배경 빛 세기를 ± 이만큼 흔듦 (예 0.1)")]
+        public float AmbientIntensityJitter;
+        [Tooltip("방마다 배경 빛 색을 이 색 쪽으로 0~100% 섞음 (알파 0 = 안 씀). 예: 더 푸른 밤 / 더 따뜻한 빛")]
+        public Color AmbientTintVariant;
         [Tooltip("캐릭터 / 몬스터에 까는 빛. 배경보다 밝게 둬야 잘 보임")]
         public Color ActorLightColor = Color.white;
         public float ActorLightIntensity = 1f;
-        public List<Glow> Glows = new List<Glow>();
         [Tooltip("밝은 곳 번짐 (0 = 끔)")]
         public float BloomIntensity;
 
-        public static StageBackdrop LoadByTheme(string themeName)
+        /// <summary>
+        /// 배경 고르기: 구역 몬스터 전용(가디언 등)이 먼저, 그다음 이 테마 / 층 (층을 정한 것 > Floor 0). 없으면 null
+        /// </summary>
+        public static StageBackdrop Find(string themeName, int floor, IEnumerable<string> monsterRows = null)
         {
+            var all = Resources.LoadAll<StageBackdrop>(ResourceFolder);
+            if (monsterRows != null)
+            {
+                foreach (var row in monsterRows)
+                {
+                    if (string.IsNullOrEmpty(row)) continue;
+                    var own = Array.Find(all, b => b.MonsterRow == row);
+                    if (own != null) return own;
+                }
+            }
+
             if (string.IsNullOrEmpty(themeName)) return null;
-            return Array.Find(Resources.LoadAll<StageBackdrop>(ResourceFolder), b => b.ThemeName == themeName);
+            StageBackdrop any = null;
+            foreach (var b in all)
+            {
+                if (b.ThemeName != themeName || !string.IsNullOrEmpty(b.MonsterRow)) continue;
+                if (b.Floor == floor) return b;
+                if (b.Floor == 0) any = b;
+            }
+            return any;
         }
     }
 }

@@ -19,7 +19,8 @@ namespace Terminus.EditorTools
         public static void RenderAllMenu()
         {
             foreach (var bd in Resources.LoadAll<StageBackdrop>(StageBackdrop.ResourceFolder))
-                Debug.Log(Render(bd, "Temp/BackdropPreview/" + bd.name + ".png", "slime_blue", "slime_red", "slime_king"));
+                for (int seed = 0; seed < 3; ++seed)   // 방마다 달라지는 배치를 세 가지
+                    Debug.Log(Render(bd, "Temp/BackdropPreview/" + bd.name + "_" + seed + ".png", seed, "slime_blue", "slime_red", "slime_king"));
         }
 
         /// <summary>배경용 정렬 레이어 (Default 보다 먼저 = 뒤에 그려짐). 없으면 맨 앞에 추가</summary>
@@ -48,7 +49,7 @@ namespace Terminus.EditorTools
         }
 
         /// <summary>배경 + 플레이어 3 + 몬스터 3 을 1280x720 으로 그려 저장. 저장한 경로 반환</summary>
-        public static string Render(StageBackdrop backdrop, string outPath, params string[] monsters)
+        public static string Render(StageBackdrop backdrop, string outPath, int seed, params string[] monsters)
         {
             EnsureSortingLayer();
             var root = new GameObject("__BackdropPreview") { hideFlags = HideFlags.HideAndDontSave };
@@ -68,7 +69,7 @@ namespace Terminus.EditorTools
                 var bg = new GameObject("Bg").AddComponent<StageBackgroundView>();
                 bg.enabled = false;   // 테마 구독 없이 직접 깔기
                 bg.transform.SetParent(root.transform, false);
-                bg.Build(backdrop, cam);
+                bg.Build(backdrop, cam, seed);
 
                 var fighter = Resources.Load<MonsterVisualSet>("Visuals/Characters/Fighter");
                 for (int i = 0; i < PlayerX.Length; ++i)
