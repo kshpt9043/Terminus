@@ -1,0 +1,83 @@
+<title>Terminus 전투 배경</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Silkscreen&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 어두운 진열장. 위 탭으로 테마 하나씩, 테마 안은 일반 방 -> 가디언 -> 보스 순서 */
+:root {
+  --bg: #121117; --panel: #1b1a22; --well: #26242f; --check: #2b2935; --line: #2f2d3a;
+  --fg: #e8e5ef; --muted: #a29fb0; --accent: #f0a55a; --pick: #7fd4b0;
+  --f-display: "Silkscreen", "Noto Sans KR", monospace;
+  --f-body: "Noto Sans KR", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 80px; }
+.top { display: grid; gap: 8px; margin-bottom: 18px; }
+.eyebrow { font-family: var(--f-display); font-size: 12px; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+h1 { font-size: clamp(26px, 4vw, 36px); margin: 0; font-weight: 700; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 70ch; margin: 0; }
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.tab { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 4px; }
+.tab[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tab:hover, .tab:focus-visible { border-color: var(--accent); outline: none; }
+.phead { display: grid; gap: 6px; padding-block: 24px 8px; }
+h2 { margin: 0; font-size: 26px; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 72ch; margin: 0; }
+.meta { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.jump button { font: inherit; font-size: 13px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.jump button:hover, .jump button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+section { padding-block: 28px 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+section header { display: grid; gap: 4px; margin-bottom: 16px; }
+h3 { margin: 0; font-size: 20px; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+.note { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--panel); font-size: 14px; max-width: 80ch; }
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 18px; }
+.scene { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.scene img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+figcaption { display: grid; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
+figcaption b { font-size: 14px; }
+figcaption span { color: var(--muted); font-size: 13px; }
+figcaption code { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); word-break: break-all; }
+.tag { justify-self: start; font-family: var(--f-mono); font-size: 11px; color: var(--bg) !important; background: var(--muted); padding: 1px 7px; border-radius: 3px; }
+.tag.new { background: var(--pick); }
+.tag.old { background: var(--accent); }
+.objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.obj { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.well { background: var(--well); background-image: linear-gradient(45deg, var(--check) 25%, transparent 25%, transparent 75%, var(--check) 75%), linear-gradient(45deg, var(--check) 25%, transparent 25%, transparent 75%, var(--check) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; display: flex; align-items: flex-end; justify-content: center; min-height: 220px; padding: 14px; }
+.well img { image-rendering: pixelated; max-width: 100%; height: auto; }
+@media (max-width: 480px) { .well { min-height: 160px; } }
+@media (prefers-reduced-motion: no-preference) { .tab, .jump button { transition: border-color .15s, color .15s; } }
+</style>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">Terminus · Stage Backdrops</span>
+    <h1>Terminus 전투 배경</h1>
+    <p class="intro">테마마다 베이스, 오브젝트, 가디언·보스 전용 방을 모은 곳. 새 테마를 만들면 여기에 탭으로 추가합니다.</p>
+  </div>
+  <nav class="tabs" aria-label="테마">{{TABS}}</nav>
+  {{PANELS}}
+</div>
+<script>
+(function () {
+  var first = "{{FIRST}}";
+  function show() {
+    var want = (location.hash || "").slice(1);
+    if (!document.querySelector('[data-theme-panel="' + want + '"]')) want = first;
+    document.querySelectorAll("[data-theme-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-theme-panel") !== want; });
+    document.querySelectorAll("[data-theme-tab]").forEach(function (t) { t.setAttribute("aria-current", t.getAttribute("data-theme-tab") === want ? "true" : "false"); });
+  }
+  window.addEventListener("hashchange", show);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-jump]");
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute("data-jump"));
+    if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>

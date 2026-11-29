@@ -21,20 +21,26 @@ MonoBehaviour:
   BaseRandomFlip: 1
   BaseGroundLine: 243
   Props:
-  - Sprite: {fileID: 21300000, guid: 3149c9fe24c549f478a536495167d587, type: 3}
-    Alternates: []
+  - Sprite: {fileID: 21300000, guid: 917943a4ceef4f658dde0b81a4fc60d1, type: 3}
+    Alternates:
+    - {fileID: 21300000, guid: 4b5ebd0d55a74ea484a4e8a54d391b22, type: 3}
+    - {fileID: 21300000, guid: 477a91972fc6424186b6b9c1cfe29859, type: 3}
+    - {fileID: 21300000, guid: 60e3ba9fd1b54cf19d098ee918f52f28, type: 3}
     ViewPos: {x: 0.07, y: 0.4}
     Order: -60
     FlipX: 0
-    RandomFlip: 0
-    SkipChance: 0
+    RandomFlip: 1
+    SkipChance: 0.3
     XJitter: 0.015
-    GlowColor: {r: 1, g: 0.6, b: 0.25, a: 1}
-    GlowIntensity: 0.9
-    GlowRadius: 2.2
-    GlowOffset: {x: 0, y: 0.32}
-  - Sprite: {fileID: 21300000, guid: cf00ce1403bf18443a44301417385c8e, type: 3}
-    Alternates: []
+    GlowColor: {r: 0, g: 0, b: 0, a: 0}
+    GlowIntensity: 0
+    GlowRadius: 0
+    GlowOffset: {x: 0, y: 0}
+  - Sprite: {fileID: 21300000, guid: 917943a4ceef4f658dde0b81a4fc60d1, type: 3}
+    Alternates:
+    - {fileID: 21300000, guid: 4b5ebd0d55a74ea484a4e8a54d391b22, type: 3}
+    - {fileID: 21300000, guid: 477a91972fc6424186b6b9c1cfe29859, type: 3}
+    - {fileID: 21300000, guid: 60e3ba9fd1b54cf19d098ee918f52f28, type: 3}
     ViewPos: {x: 0.935, y: 0.4}
     Order: -60
     FlipX: 0
@@ -45,30 +51,21 @@ MonoBehaviour:
     GlowIntensity: 0
     GlowRadius: 0
     GlowOffset: {x: 0, y: 0}
-  - Sprite: {fileID: 21300000, guid: 8f4d3fe073c9f24498aa84500acdedd7, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.51, y: 0.4}
-    Order: -61
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0
-    XJitter: 0.03
-    GlowColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-    GlowIntensity: 0.6
-    GlowRadius: 1.8
-    GlowOffset: {x: 0, y: 0.2}
-  - Sprite: {fileID: 21300000, guid: 74f0966c00f027f49ac2649b18d050ce, type: 3}
-    Alternates: []
+  - Sprite: {fileID: 21300000, guid: 7634f8304e0247bf981722dbd9fb6356, type: 3}
+    Alternates:
+    - {fileID: 21300000, guid: d6852cb3599e40debc0e155cec416940, type: 3}
+    - {fileID: 21300000, guid: 3ce60b39f877456097f8591063fea823, type: 3}
+    - {fileID: 21300000, guid: a2f458fe3b7047c6a968d25a38ccae54, type: 3}
     ViewPos: {x: 0.5, y: 0.33}
     Order: -20
     FlipX: 0
     RandomFlip: 1
     SkipChance: 0.4
     XJitter: 0.02
-    GlowColor: {r: 0, g: 0, b: 0, a: 0}
-    GlowIntensity: 0
-    GlowRadius: 0
-    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.7, b: 0.35, a: 1}
+    GlowIntensity: 0.4
+    GlowRadius: 0.7
+    GlowOffset: {x: 0, y: 0.03}
   AmbientColor: {r: 0.85, g: 0.6, b: 0.55, a: 1}
   AmbientIntensity: 0.6
   AmbientIntensityJitter: 0.12

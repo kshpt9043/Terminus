@@ -1,0 +1,159 @@
+{
+ "title": "슬라임 왕국 배경",
+ "lead": "1층은 밤의 언덕과 슬라임 폭포, 2층은 성 안. 가디언 4종과 보스 2종은 전용 방이 따로 있습니다. 일반 방은 방마다 베이스와 오브젝트 배치가 조금씩 달라집니다.",
+ "meta": "베이스 688×384 · 발 디딤 줄 243 · PPU 64 · 배경 에셋 Resources/Visuals/Backdrops/slime*",
+ "sections": [
+  {
+   "id": "f1",
+   "nav": "1층",
+   "title": "1층 일반 방",
+   "sub": "배경 에셋 slime (층 지정 없음). 방마다 베이스 둘 중 하나 + 좌우 반전, 빛은 보랏빛 노을 쪽으로 흔들림.",
+   "scenes": [
+    {
+     "src": "pre:party_slime.png",
+     "label": "전투 화면 예시",
+     "desc": "플레이어 2×2 진형 + 슬라임 3",
+     "tag": "미리보기"
+    },
+    {
+     "src": "slime/base.png",
+     "label": "base · 밤의 언덕과 먼 왕궁",
+     "tag": "베이스"
+    },
+    {
+     "src": "slime/base_falls.png",
+     "label": "base_falls · 슬라임 폭포와 젤리 호수",
+     "tag": "베이스 후보"
+    }
+   ],
+   "objects": [
+    {
+     "src": "slime/pillar_lantern.png",
+     "label": "등불 기둥",
+     "file": "pillar_lantern",
+     "desc": "왼쪽 끝, 초록 등불 빛"
+    },
+    {
+     "src": "slime/king_statue.png",
+     "label": "왕 석상",
+     "file": "king_statue",
+     "desc": "오른쪽 끝, 방마다 30% 빠짐"
+    },
+    {
+     "src": "slime/crystal_cluster.png",
+     "label": "슬라임 결정",
+     "file": "crystal_cluster",
+     "desc": "가운데, 청록 빛"
+    },
+    {
+     "src": "slime/puddle_mushrooms.png",
+     "label": "버섯 웅덩이",
+     "file": "puddle_mushrooms",
+     "desc": "앞줄, 35% 빠짐"
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "nav": "2층",
+   "title": "2층 일반 방 (성 안)",
+   "sub": "배경 에셋 slime_castle (Floor 2). 빛은 차가운 달빛 쪽으로 흔들림.",
+   "scenes": [
+    {
+     "src": "pre:party_slime_castle.png",
+     "label": "전투 화면 예시",
+     "tag": "미리보기"
+    },
+    {
+     "src": "slime_castle/base.png",
+     "label": "base · 왕좌의 방",
+     "tag": "베이스"
+    },
+    {
+     "src": "slime_castle/base_corridor.png",
+     "label": "base_corridor · 태피스트리 회랑",
+     "tag": "베이스 후보"
+    }
+   ],
+   "objects": [
+    {
+     "src": "slime_castle/brazier.png",
+     "label": "화로",
+     "file": "brazier",
+     "desc": "왼쪽 끝, 초록 불"
+    },
+    {
+     "src": "slime_castle/armor.png",
+     "label": "기사 갑옷",
+     "file": "armor",
+     "desc": "오른쪽 끝, 30% 빠짐"
+    },
+    {
+     "src": "slime_castle/jelly_urn.png",
+     "label": "젤리 항아리",
+     "file": "jelly_urn",
+     "desc": "가운데, 황록 빛"
+    },
+    {
+     "src": "slime_castle/treasure.png",
+     "label": "보물 더미",
+     "file": "treasure",
+     "desc": "앞줄, 40% 빠짐"
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "nav": "가디언",
+   "title": "가디언 결투장",
+   "sub": "그 가디언이 있는 구역이면 층 배경 대신 이 방. 반전·흔들기 없이 베이스 + 빛만.",
+   "scenes": [
+    {
+     "src": "pre:party_slime_guardian_general.png",
+     "label": "슬라임 장군 · 밤의 성 안뜰 훈련장",
+     "desc": "전투 화면 예시",
+     "tag": "미리보기"
+    },
+    {
+     "src": "slime_guardian/metal_mine.png",
+     "label": "메탈 슬라임 · 은광산 동굴",
+     "desc": "차가운 동굴 + 따뜻한 랜턴",
+     "tag": "mon_metalslime"
+    },
+    {
+     "src": "slime_guardian/acid_sewer.png",
+     "label": "에씨드 슬라임 · 부식된 하수 동굴",
+     "desc": "보라 어둠 + 탁한 노란 산성",
+     "tag": "mon_acidslime"
+    },
+    {
+     "src": "slime_guardian/ancient_shrine.png",
+     "label": "에이션트 슬라임 · 노을 진 고대 유적",
+     "desc": "회색 돌 + 금빛 노을",
+     "tag": "mon_ancientslime"
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "nav": "보스",
+   "title": "보스 방",
+   "sub": "가디언과 같은 방식. 보스 몸 색과 반대 계열로 대비.",
+   "scenes": [
+    {
+     "src": "slime_boss/fusion_arena.png",
+     "label": "퓨전 슬라임 (1층) · 밤의 폐허 결투장",
+     "desc": "보랏빛 융합 수정, 서리와 용암 금",
+     "tag": "mon_fusionslime"
+    },
+    {
+     "src": "slime_boss/king_throne.png",
+     "label": "슬라임 킹 (2층) · 붉은 왕좌의 방",
+     "desc": "파란 몸 ↔ 붉은·금색 방",
+     "tag": "mon_slimeking"
+    }
+   ]
+  }
+ ],
+ "name": "슬라임 왕국"
+}
