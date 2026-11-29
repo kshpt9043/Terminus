@@ -15,6 +15,9 @@ namespace Terminus.EditorTools
         static readonly float[] MonsterX = { 0.631f, 0.762f, 0.892f };
         const float GroundY = AreaView.GroundViewY;
 
+        /// <summary>켜면 번개가 있는 배경을 번쩍이는 순간으로 그림</summary>
+        public static bool WithLightning;
+
         [MenuItem("Terminus/Art/Render Backdrop Previews")]
         public static void RenderAllMenu()
         {
@@ -70,6 +73,7 @@ namespace Terminus.EditorTools
                 bg.enabled = false;   // 테마 구독 없이 직접 깔기
                 bg.transform.SetParent(root.transform, false);
                 bg.Build(backdrop, cam, seed);
+                if (WithLightning) bg.ShowLightning(0f);
 
                 string[] classes = { "Fighter", "Paladin", "Engineer", "Assassin" };
                 for (int i = 0; i < PlayerCount; ++i)

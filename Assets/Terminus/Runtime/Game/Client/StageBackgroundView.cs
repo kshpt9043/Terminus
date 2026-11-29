@@ -21,6 +21,14 @@ namespace Terminus.Game.Client
         float _shownAspect;
         VolumeProfile _profile;
 
+        // 번개 (StageBackdrop.LightningBolts 가 있을 때만)
+        SpriteRenderer _bolt;
+        Light2D _ambient;   // 번쩍일 때 이 빛을 잠깐 밝힘 (2D 렌더러는 레이어당 전역광 하나만 써서 따로 못 둠)
+        Color _ambientColor;
+        float _ambientIntensity;
+        float _nextBolt;
+        float _boltT = -1f;
+
         public static StageBackgroundView Create()
         {
             var go = new GameObject("StageBackground");
@@ -50,6 +58,39 @@ namespace Terminus.Game.Client
         {
             var cam = Camera.main;
             if (cam != null && _shown != null && !Mathf.Approximately(cam.aspect, _shownAspect)) Build(_shown, cam, _shownSeed);
+
+            if (_bolt == null || cam == null) return;
+            if (_boltT < 0f && Time.time >= _nextBolt)
+            {
+                // 새 번개: 그림 / 자리 / 뒤집기 고르기 (보기용이라 방 시드와 무관한 무작위)
+                var bolts = _shown.LightningBolts;
+                _bolt.sprite = bolts[Random.Range(0, bolts.Length)];
+                _bolt.flipX = Random.value < 0.5f;
+                var view = _shown.LightningViewPos + new Vector2(Random.Range(-1f, 1f) * _shown.LightningXJitter, 0f);
+                _bolt.transform.position = ViewToWorld(cam, view);
+                _boltT = 0f;
+            }
+            if (_boltT >= 0f)
+            {
+                _boltT += Time.deltaTime;
+                ShowLightning(_boltT);
+                if (_boltT > 0.6f)
+                {
+                    _boltT = -1f;
+                    _nextBolt = Time.time + Random.Range(_shown.LightningInterval.x, _shown.LightningInterval.y);
+                }
+            }
+        }
+
+        /// <summary>번개 시작 후 t 초의 모습 (번쩍 - 잠깐 꺼짐 - 다시 번쩍 - 사그라듦). 미리보기에서 t=0 으로 씀</summary>
+        public void ShowLightning(float t)
+        {
+            if (_bolt == null) return;
+            float f = t < 0.07f ? 1f : t < 0.13f ? 0.15f : t < 0.22f ? 0.85f : Mathf.Max(0f, 0.85f * (1f - (t - 0.22f) / 0.35f));
+            _bolt.enabled = t < 0.3f && f > 0.3f;
+            if (_ambient == null) return;
+            _ambient.color = Color.Lerp(_ambientColor, _shown.LightningColor, f);
+            _ambient.intensity = _ambientIntensity + f * _shown.LightningIntensity;
         }
 
         void Refresh()
@@ -75,6 +116,9 @@ namespace Terminus.Game.Client
             }
             _shown = backdrop;
             _shownSeed = seed;
+            _bolt = null;
+            _ambient = null;
+            _boltT = -1f;
             if (backdrop == null || cam == null) return;
             _shownAspect = cam.aspect;
 
@@ -152,6 +196,15 @@ namespace Terminus.Game.Client
                 : backdrop.AmbientColor;
             float ambientIntensity = Mathf.Max(0f, backdrop.AmbientIntensity + ambientRoll * backdrop.AmbientIntensityJitter);
             BuildLights(backdrop, cam, glows, ambientColor, ambientIntensity);
+
+            if (backdrop.LightningBolts != null && backdrop.LightningBolts.Length > 0)
+            {
+                // 베이스 바로 앞 (오브젝트 뒤), 평소엔 숨김
+                _bolt = MakeSprite("Lightning", backdrop.LightningBolts[0], -90);
+                _bolt.enabled = false;
+                _bolt.transform.position = ViewToWorld(cam, backdrop.LightningViewPos);
+                _nextBolt = Time.time + Random.Range(1f, backdrop.LightningInterval.y);
+            }
         }
 
         void BuildLights(StageBackdrop backdrop, Camera cam, List<(Vector2 view, StageBackdrop.Prop prop)> glows, Color ambientColor, float ambientIntensity)
@@ -165,7 +218,9 @@ namespace Terminus.Game.Client
             }
             int actorLayer = SortingLayer.NameToID("Default");
 
-            MakeLight("AmbientLight", Light2D.LightType.Global, ambientColor, ambientIntensity, new[] { bgLayer });
+            _ambient = MakeLight("AmbientLight", Light2D.LightType.Global, ambientColor, ambientIntensity, new[] { bgLayer });
+            _ambientColor = ambientColor;
+            _ambientIntensity = ambientIntensity;
             MakeLight("ActorLight", Light2D.LightType.Global, backdrop.ActorLightColor, backdrop.ActorLightIntensity, new[] { actorLayer });
             foreach (var (view, prop) in glows)
             {

@@ -75,6 +75,18 @@ namespace Terminus.Art
         [Tooltip("밝은 곳 번짐 (0 = 끔)")]
         public float BloomIntensity;
 
+        [Header("번개 (가끔 번쩍)")]
+        [Tooltip("번쩍일 때 잠깐 보일 번개 그림 (여럿이면 무작위). 비우면 번개 없음")]
+        public Sprite[] LightningBolts;
+        [Tooltip("번개 그림 가운데 자리 (화면 비율). x 는 매번 ± LightningXJitter 흔듦")]
+        public Vector2 LightningViewPos = new Vector2(0.5f, 0.8f);
+        public float LightningXJitter = 0.15f;
+        [Tooltip("다음 번개까지 초 (최소, 최대)")]
+        public Vector2 LightningInterval = new Vector2(4f, 9f);
+        public Color LightningColor = new Color(0.75f, 0.85f, 1f);
+        [Tooltip("번쩍일 때 배경에 더하는 빛 세기")]
+        public float LightningIntensity = 1.2f;
+
         /// <summary>
         /// 배경 고르기: 구역 몬스터 전용(가디언 등)이 먼저, 그다음 이 테마 / 층 (층을 정한 것 > Floor 0). 없으면 null
         /// </summary>

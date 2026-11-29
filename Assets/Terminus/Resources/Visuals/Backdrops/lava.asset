@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 017f3e6d1ec36c349b0d6fd94baed280, type: 3}
+  m_Name: lava
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.StageBackdrop
+  ThemeName: "\uC6A9\uC554 \uC9C0\uB300"
+  Floor: 0
+  MonsterRow: 
+  Base: {fileID: 21300000, guid: 7af0e470ae0b34941bf509f4ba3fdd75, type: 3}
+  BaseAlternates:
+  - {fileID: 21300000, guid: eff804084fb7d524a98acc8158dd83e9, type: 3}
+  BaseRandomFlip: 1
+  BaseGroundLine: 243
+  Props:
+  - Sprite: {fileID: 21300000, guid: d468283ef7941254f9bddac7efe94ff8, type: 3}
+    Alternates: []
+    ViewPos: {x: 0.075, y: 0.41}
+    Order: -60
+    FlipX: 0
+    RandomFlip: 0
+    SkipChance: 0
+    XJitter: 0.015
+    GlowColor: {r: 1, g: 0.5, b: 0.2, a: 1}
+    GlowIntensity: 0.7
+    GlowRadius: 1.8
+    GlowOffset: {x: 0, y: 0.08}
+  - Sprite: {fileID: 21300000, guid: d5f0a50728a7ef04c99ec8955c36af02, type: 3}
+    Alternates: []
+    ViewPos: {x: 0.93, y: 0.41}
+    Order: -60
+    FlipX: 0
+    RandomFlip: 1
+    SkipChance: 0.3
+    XJitter: 0.01
+    GlowColor: {r: 0, g: 0, b: 0, a: 0}
+    GlowIntensity: 0
+    GlowRadius: 0
+    GlowOffset: {x: 0, y: 0}
+  - Sprite: {fileID: 21300000, guid: 8225f0d31d99f51409e946c1eac9eb72, type: 3}
+    Alternates: []
+    ViewPos: {x: 0.5, y: 0.42}
+    Order: -61
+    FlipX: 0
+    RandomFlip: 1
+    SkipChance: 0
+    XJitter: 0.03
+    GlowColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+    GlowIntensity: 0.8
+    GlowRadius: 1.6
+    GlowOffset: {x: 0, y: 0.04}
+  - Sprite: {fileID: 21300000, guid: e69a2c4f6468a0748942af636bdb362e, type: 3}
+    Alternates: []
+    ViewPos: {x: 0.5, y: 0.33}
+    Order: -20
+    FlipX: 0
+    RandomFlip: 1
+    SkipChance: 0.35
+    XJitter: 0.02
+    GlowColor: {r: 1, g: 0.5, b: 0.2, a: 1}
+    GlowIntensity: 0.6
+    GlowRadius: 1.1
+    GlowOffset: {x: 0, y: 0.02}
+  AmbientColor: {r: 0.75, g: 0.6, b: 0.75, a: 1}
+  AmbientIntensity: 0.6
+  AmbientIntensityJitter: 0.12
+  AmbientTintVariant: {r: 0.95, g: 0.55, b: 0.45, a: 1}
+  ActorLightColor: {r: 1, g: 1, b: 1, a: 1}
+  ActorLightIntensity: 1
+  BloomIntensity: 0.35
+  LightningBolts: []
+  LightningViewPos: {x: 0.5, y: 0.8}
+  LightningXJitter: 0.15
+  LightningInterval: {x: 4, y: 9}
+  LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
+  LightningIntensity: 1.2
