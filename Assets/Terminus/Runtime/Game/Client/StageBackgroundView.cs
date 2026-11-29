@@ -16,6 +16,9 @@ namespace Terminus.Game.Client
     {
         public const string SortingLayerName = "Background";
 
+        // 오브젝트를 화면 끝에서 이만큼(화면 비율) 안쪽에 둠
+        const float EdgeMargin = 0.015f;
+
         StageBackdrop _shown;
         int _shownSeed;
         float _shownAspect;
@@ -177,6 +180,9 @@ namespace Terminus.Game.Client
                 var view = prop.ViewPos + new Vector2(jitter, 0f);
                 if (sprite != null)
                 {
+                    // 그림 전체가 화면 안에 들어오게 (화면 끝 소품이 잘리지 않게. 비율이 달라도)
+                    float half = sprite.bounds.extents.x / camW + EdgeMargin;
+                    view.x = half < 0.5f ? Mathf.Clamp(view.x, half, 1f - half) : 0.5f;
                     var sr = MakeSprite(sprite.name, sprite, prop.Order);
                     sr.flipX = flip;
                     // 피벗이 가운데여도 발밑이 그 자리에 닿게

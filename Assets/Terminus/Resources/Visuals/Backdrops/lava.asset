@@ -21,18 +21,6 @@ MonoBehaviour:
   BaseRandomFlip: 1
   BaseGroundLine: 243
   Props:
-  - Sprite: {fileID: 21300000, guid: d468283ef7941254f9bddac7efe94ff8, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.075, y: 0.41}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 0
-    SkipChance: 0
-    XJitter: 0.015
-    GlowColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-    GlowIntensity: 0.7
-    GlowRadius: 1.8
-    GlowOffset: {x: 0, y: 0.08}
   - Sprite: {fileID: 21300000, guid: d5f0a50728a7ef04c99ec8955c36af02, type: 3}
     Alternates: []
     ViewPos: {x: 0.93, y: 0.41}
