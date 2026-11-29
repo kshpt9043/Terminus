@@ -31,6 +31,7 @@ namespace Terminus.UI.Menu
         readonly Image _illustration;
         readonly Label _classTitle;
         readonly Label _faction;
+        readonly VisualElement _factionEmblem;
         readonly Label _passive;
         readonly Label _skills;
         readonly Label _description;
@@ -131,9 +132,16 @@ namespace Terminus.UI.Menu
             _classTitle = MenuStyle.Text("", 54, UiColor.TextBody, true);
             _classTitle.style.textShadow = new TextShadow { offset = new Vector2(0f, 4f), color = new Color(0f, 0f, 0f, 0.6f) };
             info.Add(_classTitle);
+            // 세력 줄: 심볼 64 + 이름
+            var factionRow = UiStyle.Row();
+            factionRow.style.alignItems = Align.Center;
+            info.Add(factionRow);
+            _factionEmblem = UiTextures.Emblem("", 64);
+            _factionEmblem.style.marginRight = 4;
+            factionRow.Add(_factionEmblem);
             _faction = MenuStyle.Text("", 15, UiColor.Gold, true);
             UiStyle.Padding(_faction, 6, 6);
-            info.Add(_faction);
+            factionRow.Add(_faction);
             var passiveFrame = new VisualElement();
             passiveFrame.AddToClassList("tm-passive");
             passiveFrame.style.marginTop = 27;
@@ -311,6 +319,7 @@ namespace Terminus.UI.Menu
             _description.text = UiText.FixNewlines(row.Description);
             _passive.text = UiText.FixNewlines(row.PassiveText);
             _faction.text = CharacterNames.GetFactionName(row.Faction);
+            UiTextures.SetBackground(_factionEmblem, UiTextures.FactionEmblem(row.Faction));
 
             // "이름 · 설명" 한 줄씩 (스킬 데이터의 Description_KR 그대로)
             var lines = new List<string>();

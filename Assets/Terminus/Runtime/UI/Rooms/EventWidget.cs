@@ -118,6 +118,17 @@ namespace Terminus.UI.Rooms
                 card.Chosen += _ => HandleCardClicked(index);
                 card.style.marginLeft = 10f;
                 card.style.marginRight = 10f;
+                // 의뢰 카드면 맡긴 세력의 심볼 128 (64 x2) 을 아래 빈 자리 가운데에
+                var quest = string.IsNullOrEmpty(option.ChoiceRow) ? null : GameData.FindQuestRow(option.ChoiceRow);
+                var emblem = quest != null ? UiTextures.FactionEmblem(quest.Force) : "";
+                if (emblem.Length > 0)
+                {
+                    var icon = UiTextures.Emblem(emblem, 128);
+                    icon.style.position = Position.Absolute;
+                    icon.style.left = (CardSize.x - 128) / 2;
+                    icon.style.bottom = 24;
+                    card.Add(icon);
+                }
                 _cardBox.Add(card);
             }
         }

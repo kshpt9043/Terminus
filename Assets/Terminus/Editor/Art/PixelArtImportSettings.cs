@@ -17,8 +17,24 @@ namespace Terminus.Art.EditorTools
         // 언리얼 UI 텍스처 (육각 버튼 판 / 지도 종이 / 전투 띠 / 배경). 픽셀아트가 아니라 부드러운 필터
         public const string UiTextureRoot = "Assets/Terminus/Resources/UI/Textures/";
 
+        // 새 픽셀아트 UI (세력 심볼 / 깃발 / 프레임). UiTextures.Load("UI/Pixel/...") 로 읽음
+        public const string PixelUiRoot = "Assets/Terminus/Resources/UI/Pixel/";
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith(PixelUiRoot))
+            {
+                var px = (TextureImporter)assetImporter;
+                px.textureType = TextureImporterType.Sprite;
+                px.spriteImportMode = SpriteImportMode.Single;
+                px.filterMode = FilterMode.Point;
+                px.textureCompression = TextureImporterCompression.Uncompressed;
+                px.mipmapEnabled = false;
+                px.alphaIsTransparency = true;
+                px.wrapMode = TextureWrapMode.Clamp;
+                px.npotScale = TextureImporterNPOTScale.None;
+                return;
+            }
             if (assetPath.StartsWith(UiTextureRoot))
             {
                 var ui = (TextureImporter)assetImporter;

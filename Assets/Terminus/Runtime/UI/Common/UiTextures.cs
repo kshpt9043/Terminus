@@ -3,6 +3,7 @@
 //   /Game/KSH/Asset/T_UI_Btn_Hex                    -> "UI/Textures/KSH/Asset/T_UI_Btn_Hex"
 // (USS 에서는 background-image: resource("UI/Textures/UI/Textures/Common/T_UI_GoldDivider") 처럼 같은 경로)
 using System.Collections.Generic;
+using Terminus.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -21,6 +22,42 @@ namespace Terminus.UI.Common
 
         /// <summary>육각 버튼 판 (kind = Primary / Secondary / Gold, state = Normal / Hover / Pressed)</summary>
         public static string Hex(string kind, string state) => Root + "UI/Textures/Common/T_UI_Hex_" + kind + "_" + state;
+
+        /// <summary>세력 심볼 (64x64 픽셀아트, Resources/UI/Pixel/Factions). 64 의 정수배 크기로 써야 픽셀이 고름</summary>
+        public static string FactionEmblem(Faction f)
+        {
+            switch (f)
+            {
+                case Faction.AdventurersGuild: return "UI/Pixel/Factions/Emblem_Guild";
+                case Faction.MageTower: return "UI/Pixel/Factions/Emblem_Tower";
+                case Faction.Religion: return "UI/Pixel/Factions/Emblem_Church";
+                case Faction.Empire: return "UI/Pixel/Factions/Emblem_Empire";
+                default: return "";
+            }
+        }
+
+        /// <summary>세력 이름 ("마탑", DT_Quest 의 Force) -> 심볼. 모르는 이름이면 ""</summary>
+        public static string FactionEmblem(string factionName)
+        {
+            var name = (factionName ?? "").Trim();
+            foreach (Faction f in System.Enum.GetValues(typeof(Faction)))
+            {
+                if (CharacterNames.GetFactionName(f) == name) return FactionEmblem(f);
+            }
+            return "";
+        }
+
+        /// <summary>심볼 한 칸 (size x size, 클릭 안 막음)</summary>
+        public static VisualElement Emblem(string resourcePath, float size)
+        {
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.AddToClassList("t-emblem");
+            e.style.width = size;
+            e.style.height = size;
+            e.style.flexShrink = 0;
+            SetBackground(e, resourcePath);
+            return e;
+        }
 
         static readonly Dictionary<string, Texture2D> Textures = new Dictionary<string, Texture2D>();
         static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();

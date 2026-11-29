@@ -164,7 +164,7 @@ namespace Terminus.UI.Menu
                 {
                     _faction = faction;
                     ShowView(View.Class);
-                });
+                }, true, UiTextures.FactionEmblem(f));
             }
         }
 
@@ -315,7 +315,7 @@ namespace Terminus.UI.Menu
         // ------------------------------------------------------------ 공용
 
         // 시안: 회색 상자, 아래쪽에 이름
-        void AddCard(string label, System.Action onClick, bool enabled = true)
+        void AddCard(string label, System.Action onClick, bool enabled = true, string emblem = null)
         {
             var button = MenuStyle.FlatButton("", onClick);
             button.AddToClassList("tm-bigcard");
@@ -324,6 +324,16 @@ namespace Terminus.UI.Menu
             button.style.marginLeft = 10;
             button.style.marginRight = 10;
             button.SetEnabled(enabled);
+
+            if (!string.IsNullOrEmpty(emblem))
+            {
+                // 세력 심볼 128 (64 x2), 이름 위 가운데
+                var icon = UiTextures.Emblem(emblem, 128);
+                icon.style.position = Position.Absolute;
+                icon.style.left = (CardSize.x - 128) / 2;
+                icon.style.top = 70;
+                button.Add(icon);
+            }
 
             var text = MenuStyle.Text(label, UiStyle.Section, enabled ? UiColor.TextBody : UiColor.TextFaint, false, TextAnchor.MiddleCenter);
             text.pickingMode = PickingMode.Ignore;
