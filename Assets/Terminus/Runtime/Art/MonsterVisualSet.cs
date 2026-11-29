@@ -28,6 +28,9 @@ namespace Terminus.Art
         // PixelLab 그림은 왼쪽을 봄 = 몬스터가 화면에서 보는 방향. 오른쪽을 봐야 하면 SpriteRenderer.flipX
         public bool FacesLeft = true;
 
+        // 직업 선택 버튼 초상 (Art/Characters/<직업>/portrait.png, 대기 첫 프레임 상체). 몬스터는 비움
+        public Sprite Portrait;
+
         public SpriteFlipbook Get(MonsterAction action)
         {
             switch (action)

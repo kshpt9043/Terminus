@@ -2,7 +2,7 @@
 //  - 자리: 언리얼 DungeonArea 기본 슬롯 (몬스터 170 / 340 / 510, 카메라 화면 폭 ±650) 을 화면 비율로. 플레이어는 4명이 한 줄로 길어지지 않게 2x2 사선 진형
 //  - 배신 전투: 배신자는 맞은편 몬스터 0번 자리에서 왼쪽을 봄 (언리얼 BeginBetrayal 의 Place(Betrayer, GetMonsterSlotLocation(0)))
 //  - 스냅샷 체력이 줄면 피격 (몬스터 Hit 플립북 + 붉은 번쩍임), 0 이 되면 사망 (몬스터는 피격 다음에 사망 플립북, 플레이어는 흐리게)
-//  - MonsterActingMsg 로 공격 / 방어 / 스페셜 플립북 (언리얼 PlayIntentAnim)
+//  - MonsterActingMsg / PlayerActingMsg 로 공격 / 방어 / 스페셜 플립북 (언리얼 PlayIntentAnim). 플레이어도 피격 / 사망 플립북 (쓰러진 채 남음)
 //  - SkillUsedMsg 로 맞는 대상 가운데에 스킬 이펙트 플립북 (Resources/Visuals/Effects)
 //  - 스냅샷 상태이상이 새로 걸리거나 늘면 발밑에 Status_<종류> 플립북 + 그 색으로 잠깐 물들임
 // 머리 위 행동 예고 / 발밑 체력바 / 상태이상 / 대상 고르기 칸은 언리얼처럼 전투 HUD(UCombatHUDWidget 의 TagLayer)가 UI 로 그림.
@@ -26,6 +26,8 @@ namespace Terminus.Game.Client
 
         // 직업 / 몬스터 그림 배율 (64px = 0.75 유닛). 배경 확인 미리보기(BackdropPreview)도 같은 값
         public const float ActorScale = 0.75f;
+        // 직업 그림은 몬스터보다 1.5배 (사용자 확정)
+        public const float PlayerScale = ActorScale * 1.5f;
 
         // 피격 번쩍임
         const float FlashSeconds = 0.22f;
@@ -36,8 +38,8 @@ namespace Terminus.Game.Client
         // 멀리 줄은 왼쪽 위로 비껴 서서 가까이 줄에 가리지 않음. 발 높이는 바닥 판석 띠 안 (GroundViewY ± 0.03)
         static readonly Vector2[] PlayerSlots =
         {
-            new Vector2(0.36f, GroundViewY - 0.03f), new Vector2(0.32f, GroundViewY + 0.03f),
-            new Vector2(0.23f, GroundViewY - 0.03f), new Vector2(0.19f, GroundViewY + 0.03f),
+            new Vector2(0.37f, GroundViewY - 0.03f), new Vector2(0.31f, GroundViewY + 0.03f),
+            new Vector2(0.21f, GroundViewY - 0.03f), new Vector2(0.15f, GroundViewY + 0.03f),
         };
 
         /// <summary>플레이어 자리 (화면 비율, 발밑). 배경 미리보기도 씀</summary>
@@ -179,6 +181,7 @@ namespace Terminus.Game.Client
                 // 알림 처리기는 한 번만 붙이고 지금 무대로 넘김 (씬마다 무대가 새로 생겨도 처리기가 쌓이지 않게)
                 _hooked = true;
                 NetBus.On<MonsterActingMsg>(m => { if (Instance != null) Instance.OnMonsterActing(m); });
+                NetBus.On<PlayerActingMsg>(m => { if (Instance != null) Instance.OnPlayerActing(m); });
                 NetBus.On<SkillUsedMsg>(m => { if (Instance != null) Instance.OnSkillUsed(m); });
             }
             ClientState.AreasChanged += Refresh;
@@ -204,8 +207,19 @@ namespace Terminus.Game.Client
         void OnMonsterActing(MonsterActingMsg msg)
         {
             if (this == null || msg.AreaIndex != _shownArea) return;
-            if (!_monsters.TryGetValue(msg.MonsterId, out var a) || a.MonsterAnim == null) return;
-            switch (msg.Kind)
+            if (_monsters.TryGetValue(msg.MonsterId, out var a)) PlayActing(a, msg.Kind);
+        }
+
+        void OnPlayerActing(PlayerActingMsg msg)
+        {
+            if (this == null || msg.AreaIndex != _shownArea) return;
+            if (_players.TryGetValue(msg.PlayerId, out var a)) PlayActing(a, msg.Kind == "Defense" ? "Defend" : msg.Kind);
+        }
+
+        static void PlayActing(Actor a, string kind)
+        {
+            if (a.MonsterAnim == null) return;
+            switch (kind)
             {
                 case "Attack": a.MonsterAnim.PlayAction(MonsterAction.Attack); break;
                 case "Defend": a.MonsterAnim.PlayAction(MonsterAction.Defend); break;
@@ -392,7 +406,7 @@ namespace Terminus.Game.Client
             // 스프라이트 피벗이 가운데 -> 발이 Root 에 닿게 (그림 크기가 몬스터마다 달라서 매번)
             if (a.Sprite != null && a.Sprite.sprite != null)
             {
-                float lift = -a.Sprite.sprite.bounds.min.y * ActorScale;
+                float lift = -a.Sprite.sprite.bounds.min.y * a.Body.localScale.y;
                 if (Mathf.Abs(a.Body.localPosition.y - lift) > 0.0001f) a.Body.localPosition = new Vector3(0f, lift, 0f);
             }
 
@@ -441,9 +455,11 @@ namespace Terminus.Game.Client
 
                 if (!_players.TryGetValue(id, out var actor))
                 {
-                    actor = MakeActor("P_" + info.Name);
+                    actor = MakeActor("P_" + info.Name, PlayerScale);
                     var visual = Resources.Load<MonsterVisualSet>("Visuals/Characters/" + info.Class);
-                    if (visual != null && visual.Idle != null) actor.Player.Play(visual.Idle, true);
+                    actor.MonsterAnim = actor.Body.gameObject.AddComponent<MonsterAnimator>();
+                    actor.MonsterAnim.HideOnDeath = false;
+                    if (visual != null) actor.MonsterAnim.SetVisual(visual);
                     _players[id] = actor;
                 }
 
@@ -452,13 +468,20 @@ namespace Terminus.Game.Client
                 var pos = betrayer ? new Vector2(MonsterSlotX(0), GroundViewY) : PlayerSlotView(slot++);
                 actor.Root.transform.position = ViewToWorld(pos.x, pos.y);
                 actor.Sprite.sortingOrder = ActorSortingOrder(pos.y);
-                actor.Sprite.flipX = betrayer;   // 직업 그림은 오른쪽을 봄
 
                 int hp = info.Combat.Health;
-                if (actor.LastHealth != int.MinValue && hp < actor.LastHealth) Flash(actor, FlashColor);
+                if (actor.LastHealth != int.MinValue && hp < actor.LastHealth)
+                {
+                    Flash(actor, FlashColor);
+                    actor.MonsterAnim.PlayAction(MonsterAction.Hit);
+                }
                 actor.LastHealth = hp;
                 CheckStatuses(actor, info.Combat.Statuses);
-                actor.Dead = info.bHasBattler && hp <= 0;
+                bool dead = info.bHasBattler && hp <= 0;
+                if (dead && !actor.Dead) actor.MonsterAnim.PlayAction(MonsterAction.Death);   // 피격 다음에 쓰러짐
+                else if (!dead && actor.Dead && actor.MonsterAnim.Visual != null) actor.MonsterAnim.SetVisual(actor.MonsterAnim.Visual);   // 부활
+                actor.Dead = dead;
+                actor.Sprite.flipX = betrayer;   // SetVisual 이 몬스터 기준으로 뒤집어 둔 것을 되돌림
                 ApplyTint(actor, false);
             }
             RemoveMissing(_players, seen);
@@ -473,7 +496,7 @@ namespace Terminus.Game.Client
                 int hp = m.State.Health;
                 if (!_monsters.TryGetValue(m.Id, out var actor))
                 {
-                    actor = MakeActor("M_" + m.Name);
+                    actor = MakeActor("M_" + m.Name, ActorScale);
                     var visual = MonsterVisualSet.LoadBySource(m.VisualSource) ?? MonsterVisualSet.LoadBySource("slime_blue");
                     actor.MonsterAnim = actor.Body.gameObject.AddComponent<MonsterAnimator>();
                     if (visual != null) actor.MonsterAnim.SetVisual(visual);
@@ -514,14 +537,14 @@ namespace Terminus.Game.Client
             RemoveMissing(_monsters, seen);
         }
 
-        Actor MakeActor(string name)
+        Actor MakeActor(string name, float scale)
         {
             var root = new GameObject(name);
             root.transform.SetParent(transform, false);
 
             var body = new GameObject("Body");
             body.transform.SetParent(root.transform, false);
-            body.transform.localScale = new Vector3(ActorScale, ActorScale, 1f);
+            body.transform.localScale = new Vector3(scale, scale, 1f);
             var sr = body.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 10;
             var player = body.AddComponent<FlipbookPlayer>();

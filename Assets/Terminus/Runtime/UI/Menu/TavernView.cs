@@ -33,6 +33,7 @@ namespace Terminus.UI.Menu
         readonly Label _faction;
         readonly VisualElement _factionEmblem;
         readonly Label _passive;
+        readonly Label _stats;
         readonly Label _skills;
         readonly Label _description;
         readonly VisualElement _classButtonBox;
@@ -142,6 +143,9 @@ namespace Terminus.UI.Menu
             _faction = MenuStyle.Text("", 15, UiColor.Gold, true);
             UiStyle.Padding(_faction, 6, 6);
             factionRow.Add(_faction);
+            _stats = MenuStyle.Text("", 17, UiColor.TextBody, true);
+            _stats.style.marginTop = 12;
+            info.Add(_stats);
             var passiveFrame = new VisualElement();
             passiveFrame.AddToClassList("tm-passive");
             passiveFrame.style.marginTop = 27;
@@ -317,7 +321,12 @@ namespace Terminus.UI.Menu
             }
             _classTitle.text = row.DisplayName;
             _description.text = UiText.FixNewlines(row.Description);
-            _passive.text = UiText.FixNewlines(row.PassiveText);
+            // 패시브 = 직업 기본 유물 (RLC_<직업>_001, 실제로 전투에 걸리는 것). 없으면 DT 의 PassiveText
+            var relic = GameData.FindRelicRow(Terminus.Run.RunPlayer.GetBasicRelicRow(c));
+            _passive.text = relic != null ? $"{relic.RelicName} · {UiText.FixNewlines(relic.RelicDesc)}"
+                : !string.IsNullOrWhiteSpace(row.PassiveText) ? UiText.FixNewlines(row.PassiveText) : "없음";
+            var s = row.BaseStats;
+            _stats.text = $"체력 {s.MaxHealth}  ·  공격 {s.Attack}  ·  방어 {s.Defense}  ·  회피 {s.Evasion}  ·  에너지 {s.MaxEnergy}  ·  스킬 에너지 {s.MaxSkillEnergy}";
             _faction.text = CharacterNames.GetFactionName(row.Faction);
             UiTextures.SetBackground(_factionEmblem, UiTextures.FactionEmblem(row.Faction));
 
@@ -340,6 +349,7 @@ namespace Terminus.UI.Menu
             if (!string.IsNullOrEmpty(row.Illustration) && row.Illustration.Contains("/Game/")) tex = UiTextures.LoadUnreal(row.Illustration);
             if (tex != null)
             {
+                SetIllustrationRect(0f, 0f, 0f, 12f);
                 _illustration.sprite = null;
                 _illustration.image = tex;
                 _illustration.style.visibility = Visibility.Visible;
@@ -353,6 +363,11 @@ namespace Terminus.UI.Menu
                 _illustration.style.visibility = Visibility.Hidden;
                 return;
             }
+
+            // 픽셀 그림은 정수 배율로 크게, 발(아래 투명 2px 위)이 바닥 그림자 가운데에 닿게 (칸 720 x 705, 그림자 54 높이)
+            var first = flipbook.GetFrame(0);
+            float w = first.rect.width * IllustPixelScale, h = first.rect.height * IllustPixelScale;
+            SetIllustrationRect(360f - w / 2f, 705f - 27f + 2f * IllustPixelScale - h, 360f - w / 2f, 27f - 2f * IllustPixelScale);
 
             _illustFlipbook = flipbook;
             _illustFrame = 0;
@@ -369,6 +384,16 @@ namespace Terminus.UI.Menu
                     _illustAnim.Resume();
                 }
             }
+        }
+
+        const float IllustPixelScale = 11f;   // 98px 캔버스 기준, 예전 맞춤 배율(약 7.3)의 1.5배
+
+        void SetIllustrationRect(float left, float top, float right, float bottom)
+        {
+            _illustration.style.left = left;
+            _illustration.style.top = top;
+            _illustration.style.right = right;
+            _illustration.style.bottom = bottom;
         }
 
         void NextIllustFrame()
@@ -541,6 +566,13 @@ namespace Terminus.UI.Menu
             Add(box);
             _click = new Button(() => Chosen?.Invoke(Class));
             _click.AddToClassList("tm-classbtn");
+            // 초상이 있으면 네모 칸 대신 그림 (상체 48px -> 2배)
+            var portrait = Resources.Load<MonsterVisualSet>("Visuals/Characters/" + c)?.Portrait;
+            if (portrait != null)
+            {
+                _click.AddToClassList("tm-classbtn--portrait");
+                _click.style.backgroundImage = new StyleBackground(portrait);
+            }
             box.Add(_click);
             _glow = new VisualElement { pickingMode = PickingMode.Ignore };
             _glow.AddToClassList("tm-classglow");

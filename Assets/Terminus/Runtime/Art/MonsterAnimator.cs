@@ -9,6 +9,9 @@ namespace Terminus.Art
     {
         [SerializeField] MonsterVisualSet _visual;
 
+        // 몬스터는 사망 뒤 그림을 끔. 플레이어 직업은 쓰러진 마지막 프레임을 남김
+        public bool HideOnDeath = true;
+
         FlipbookPlayer _player;
         SpriteRenderer _renderer;
         bool _dead;
@@ -91,12 +94,12 @@ namespace Terminus.Art
             _dead = true;
             if (_visual.Death == null)
             {
-                if (_renderer != null) _renderer.enabled = false;
+                if (_renderer != null) _renderer.enabled = !HideOnDeath;
                 return;
             }
             _player.Play(_visual.Death, false, () =>
             {
-                if (_renderer != null) _renderer.enabled = false;
+                if (_renderer != null && HideOnDeath) _renderer.enabled = false;
             });
         }
     }

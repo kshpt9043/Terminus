@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Paladin
   m_EditorClassIdentifier: Terminus.Art::Terminus.Art.MonsterVisualSet
   Idle: {fileID: 11400000, guid: c30b502fdfced414284c469d8d7a5978, type: 2}
-  Attack: {fileID: 0}
-  Hit: {fileID: 0}
-  Defend: {fileID: 0}
-  Special: {fileID: 0}
-  Death: {fileID: 0}
+  Attack: {fileID: 11400000, guid: 7d7947df4c883784198433847b5768a7, type: 2}
+  Hit: {fileID: 11400000, guid: 05cd7954e6655634dba63f1e480953cb, type: 2}
+  Defend: {fileID: 11400000, guid: 25dc190ca79fcf94299453282d7a3472, type: 2}
+  Special: {fileID: 11400000, guid: b0177b3e62f19f3488b93f4702d5f4aa, type: 2}
+  Death: {fileID: 11400000, guid: d59c37e650e9ffb4ba90545f12bbb9c8, type: 2}
   FacesLeft: 0
+  Portrait: {fileID: 21300000, guid: fc99329d65f0c064e8fadbc9ca193db8, type: 3}

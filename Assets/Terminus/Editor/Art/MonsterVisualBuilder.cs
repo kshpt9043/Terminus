@@ -91,6 +91,7 @@ namespace Terminus.Art.EditorTools
             }
 
             visual.FacesLeft = facesLeft;
+            visual.Portrait = AssetDatabase.LoadAssetAtPath<Sprite>(monsterDir + "/portrait.png");
             EditorUtility.SetDirty(visual);
             return "  " + name + ": " + string.Join(" ", counts);
         }

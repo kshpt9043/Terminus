@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_Paladin_Defend
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 8ac638c43bfbd3f4a99770ccdf05917c, type: 3}
+  - {fileID: 21300000, guid: 171df0a443b8ae742b4357d3d2d8cfe1, type: 3}
+  - {fileID: 21300000, guid: e2d5fa9b4989f664196cbd2b1874a9d7, type: 3}
+  - {fileID: 21300000, guid: afc0dbe77796e0441a71da5f979205bf, type: 3}
+  - {fileID: 21300000, guid: d4f9b8d166db4554eb0314be7e3d3b33, type: 3}
+  - {fileID: 21300000, guid: 443c8cb05b84a5841973282f6d69cfba, type: 3}
+  FramesPerSecond: 10

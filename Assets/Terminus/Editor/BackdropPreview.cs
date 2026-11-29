@@ -71,14 +71,14 @@ namespace Terminus.EditorTools
                 bg.transform.SetParent(root.transform, false);
                 bg.Build(backdrop, cam, seed);
 
-                var fighter = Resources.Load<MonsterVisualSet>("Visuals/Characters/Fighter");
+                string[] classes = { "Fighter", "Paladin", "Engineer", "Assassin" };
                 for (int i = 0; i < PlayerCount; ++i)
                 {
                     var p = AreaView.PlayerSlotView(i);
-                    Stand(root.transform, cam, p.x, p.y, fighter != null ? FirstFrame(fighter) : null, false);
+                    Stand(root.transform, cam, p.x, p.y, FirstFrame(Resources.Load<MonsterVisualSet>("Visuals/Characters/" + classes[i % classes.Length])), false, AreaView.PlayerScale);
                 }
                 for (int i = 0; i < MonsterX.Length && i < monsters.Length; ++i)
-                    Stand(root.transform, cam, MonsterX[i], GroundY, FirstFrame(MonsterVisualSet.LoadBySource(monsters[i])), false);
+                    Stand(root.transform, cam, MonsterX[i], GroundY, FirstFrame(MonsterVisualSet.LoadBySource(monsters[i])), false, AreaView.ActorScale);
 
                 // 점광원 빛 모양 / 컬링 구는 LateUpdate 에서 만들어지는데, 여기선 바로 그리므로 먼저 만들어 둠
                 const System.Reflection.BindingFlags Internal = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -115,7 +115,7 @@ namespace Terminus.EditorTools
             return fb != null && fb.Frames != null && fb.Frames.Length > 0 ? fb.Frames[0] : null;
         }
 
-        static void Stand(Transform parent, Camera cam, float vx, float vy, Sprite sprite, bool flip)
+        static void Stand(Transform parent, Camera cam, float vx, float vy, Sprite sprite, bool flip, float scale)
         {
             if (sprite == null) return;
             var sr = new GameObject(sprite.name).AddComponent<SpriteRenderer>();
@@ -123,9 +123,9 @@ namespace Terminus.EditorTools
             sr.sprite = sprite;
             sr.sortingOrder = vy < GroundY ? 11 : 10;
             sr.flipX = flip;
-            sr.transform.localScale = new Vector3(AreaView.ActorScale, AreaView.ActorScale, 1f);
+            sr.transform.localScale = new Vector3(scale, scale, 1f);
             var feet = cam.ViewportToWorldPoint(new Vector3(vx, vy, 10f));
-            sr.transform.position = new Vector3(feet.x, feet.y - sprite.bounds.min.y * AreaView.ActorScale, 0f);
+            sr.transform.position = new Vector3(feet.x, feet.y - sprite.bounds.min.y * scale, 0f);
         }
     }
 }

@@ -96,3 +96,9 @@
     border-color: var(--t-gold);
     border-radius: 4px;
 }
+
+/* 초상이 있는 직업 버튼: 네모 칸 없이 그림만, 호버 때 밝게 */
+.tm-classbtn--portrait,
+.tm-classbtn--portrait:active,
+.tm-classbtn--portrait:disabled { background-color: rgba(0, 0, 0, 0); border-width: 0; -unity-background-image-tint-color: #D8D8D8; }
+.tm-classbtn--portrait:hover { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: #FFFFFF; }

@@ -177,6 +177,7 @@ namespace Terminus.Game
                 combat.RoomRewardOffered += (p, offer) => NetBus.Notify(p.Id, new RoomRewardMsg { Offer = offer });
                 combat.RoomRewardClosed += p => NetBus.Notify(p.Id, new CloseRoomRewardMsg());
                 combat.MonsterActing += (m, kind) => NetBus.Broadcast(new MonsterActingMsg { AreaIndex = areaIndex, MonsterId = m.Id, Kind = kind.ToString() });
+                combat.PlayerActing += (p, type) => NetBus.Broadcast(new PlayerActingMsg { AreaIndex = areaIndex, PlayerId = p.Id, Kind = type.ToString() });
                 combat.SkillUsed += (row, monsterIds, playerIds) => NetBus.Broadcast(new SkillUsedMsg { AreaIndex = areaIndex, SkillRow = row, MonsterIds = monsterIds, PlayerIds = playerIds });
                 combat.CounterHit += (monsterIds, playerIds) => NetBus.Broadcast(new SkillUsedMsg { AreaIndex = areaIndex, Effect = "CounterHit", MonsterIds = monsterIds, PlayerIds = playerIds });
                 combat.HitIntervalFor = Terminus.Game.Client.AreaView.EffectSeconds;   // 다타: 이펙트가 끝나고 다음 타격

@@ -1,7 +1,7 @@
 ﻿RowName,Class,DisplayName,Description,PassiveText,Illustration,Faction,BaseStats.MaxHealth,BaseStats.Attack,BaseStats.Defense,BaseStats.Evasion,BaseStats.MaxEnergy,BaseStats.MaxSkillEnergy,BaseStats.StartSkillEnergy,BaseStats.EnhanceSlots,BaseStats.MaxRelics,AnimInstanceClass
-Fighter,Fighter,무도가,무도가 설명,무도가 패시브 설명,AICON-Red,AdventurersGuild,70,0,0,0,3,2,0,3,6,ABP_Monk
-Engineer,Engineer,마도 공학자,마도공학자 설명,마도공학자 패시브,AICON-Green,MageTower,60,0,0,0,3,2,0,3,6,ABP_Engineer
-Paladin,Paladin,성기사,,,,Religion,70,0,0,0,3,2,0,3,6,ABP_Paladin
-Assassin,Assassin,암살자,,"체술: 회피를 4 획득한다.
+Fighter,Fighter,무도가,"모험가 길드에서 이름을 떨친 권법가. 맨손과 발차기로 연타를 퍼붓고, 보호막을 두른 적일수록 더 깊이 파고든다. 호흡과 기공으로 몸을 단련하며, 때로는 자신의 피를 대가로 폭발적인 힘을 끌어낸다.",무도가 패시브 설명,AICON-Red,AdventurersGuild,70,0,0,0,3,2,0,3,6,ABP_Monk
+Engineer,Engineer,마도 공학자,"마탑에서 마도 공학을 연구한 기술자. 마도 캐논으로 적과 그 주변까지 한꺼번에 휩쓸고, 공격이 적중할 때마다 마도 엔진이 보호막을 만들어 낸다. 엔진 출력을 끌어올려 짧은 순간 화력을 높인다.",마도공학자 패시브,AICON-Green,MageTower,60,0,0,0,3,2,0,3,6,ABP_Engineer
+Paladin,Paladin,성기사,"교단에 몸을 바친 성기사. 정석적인 검술과 방패술로 전열을 지키고, 신성력으로 동료의 상처를 치유한다. 보호막을 얻을 때마다 빛의 석상이 체력을 되돌려 주어 오래 버틴다.",,,Religion,70,0,0,0,3,2,0,3,6,ABP_Paladin
+Assassin,Assassin,암살자,"황실의 그림자에서 길러진 암살자. 적의 사혈을 찔러 급소를 드러내고, 독연막으로 적 전체를 서서히 무너뜨린다. 체력은 낮지만 높은 회피로 공격을 흘려 넘긴다.","체술: 회피를 4 획득한다.
 회피: 상대의 공격을 회피 수치만큼 감소시킨 뒤 데미지를 적용한다.
 보호막이 있으면 보호막에 감소된 이후의 데미지만큼 체술이 적용된다.",,Empire,55,0,0,4,3,2,0,3,6,ABP_Assassin

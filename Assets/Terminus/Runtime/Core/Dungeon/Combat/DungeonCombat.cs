@@ -67,6 +67,9 @@ namespace Terminus.Dungeon
         // 몬스터가 예고한 행동을 하기 직전 (언리얼 ATerminusMonster::PlayIntentAnim)
         public event Action<DungeonMonster, MonsterIntentKind> MonsterActing;
 
+        // 플레이어가 스킬을 쓰기 직전 (직업 그림의 공격 / 방어 / 스페셜 동작)
+        public event Action<DungeonPlayer, SkillType> PlayerActing;
+
         // 스킬을 쓰기 직전 (스킬 이펙트용): 스킬 행, 맞는 몬스터 Id, 맞는 플레이어 Id
         public event Action<string, List<int>, List<ulong>> SkillUsed;
 
@@ -681,6 +684,7 @@ namespace Terminus.Dungeon
             var opponents = IsBetrayal() ? GetBetrayalSideStats(p != _betrayer) : GetAliveMonsterStats();
             var row = p.Run.GetCombatSkillRow(skillIndex);
             LogInfo?.Invoke($"[Combat] {p.Name} -> {skill.DisplayName_KR}");
+            PlayerActing?.Invoke(p, skill.SkillType);
 
             // 타격마다: 이펙트 알림 -> 피해 -> 죽음 / 끝 확인. 스킬 사용 유물은 마지막 타격 뒤
             var plan = SkillExecutor.Plan(skill, caster, targets, opponents, _rng);
