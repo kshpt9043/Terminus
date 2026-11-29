@@ -29,6 +29,10 @@ namespace Terminus.Art
             [Range(0f, 1f)] public float SkipChance;
             [Tooltip("방마다 좌우로 흔들 폭 (화면 비율, 예 0.03)")]
             public float XJitter;
+            [Tooltip("이 베이스일 때만 나옴: 0 = 모든 베이스, 1 = Base, 2 = BaseAlternates[0], 3 = [1] ... (베이스마다 빈자리가 달라서). 베이스를 뒤집으면 자리도 같이 뒤집힘")]
+            public int OnlyBase;
+            [Tooltip("그림 배율 (0 = 1). 생성한 그림이 배경에 비해 클 때 줄임")]
+            public float Scale;
 
             [Tooltip("점광원 색. 세기가 0 이면 빛 없음. 오브젝트가 빠지면 빛도 같이 빠짐")]
             public Color GlowColor;

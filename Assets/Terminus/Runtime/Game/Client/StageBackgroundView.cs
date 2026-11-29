@@ -172,21 +172,39 @@ namespace Terminus.Game.Client
                 bool flipRoll = rng.Next(2) == 1;
                 float jitter = ((float)rng.NextDouble() * 2f - 1f) * prop.XJitter;
                 if (skipRoll < prop.SkipChance) continue;
+                if (prop.OnlyBase > 0 && prop.OnlyBase != basePick + 1) continue;
 
                 // 그림 없이 빛만 둔 자리도 됨 (베이스에 그려진 화로 / 창문 등에 빛만 얹을 때)
                 var sprite = pick == 0 ? prop.Sprite : prop.Alternates[pick - 1];
                 if (sprite == null && prop.GlowIntensity <= 0f) continue;
                 bool flip = prop.FlipX ^ (prop.RandomFlip && flipRoll);
                 var view = prop.ViewPos + new Vector2(jitter, 0f);
+                // 베이스 전용 자리는 베이스 그림에 맞춘 자리라, 베이스를 뒤집으면 같이 뒤집음
+                if (prop.OnlyBase > 0 && baseFlip)
+                {
+                    view.x = 1f - view.x;
+                    flip = !flip;
+                }
                 if (sprite != null)
                 {
+                    float scale = prop.Scale > 0f ? prop.Scale : 1f;
                     // 그림 전체가 화면 안에 들어오게 (화면 끝 소품이 잘리지 않게. 비율이 달라도)
-                    float half = sprite.bounds.extents.x / camW + EdgeMargin;
+                    float half = sprite.bounds.extents.x * scale / camW + EdgeMargin;
                     view.x = half < 0.5f ? Mathf.Clamp(view.x, half, 1f - half) : 0.5f;
                     var sr = MakeSprite(sprite.name, sprite, prop.Order);
                     sr.flipX = flip;
+                    sr.transform.localScale = new Vector3(scale, scale, 1f);
                     // 피벗이 가운데여도 발밑이 그 자리에 닿게
-                    sr.transform.position = ViewToWorld(cam, view) + new Vector3(0f, -sprite.bounds.min.y, 0f);
+                    sr.transform.position = ViewToWorld(cam, view) + new Vector3(0f, -sprite.bounds.min.y * scale, 0f);
+
+                    // 발밑 그림자: 없으면 바닥 위에 떠 보임
+                    var shadow = MakeSprite("Shadow", ShadowSprite(), prop.Order - 1);
+                    shadow.color = new Color(0f, 0f, 0f, 0.6f);
+                    // 그림보다 넓고 발밑 앞쪽으로 깔아야 보임 (그림 뒤에 그려지므로)
+                    float w = sprite.bounds.size.x * scale * 1.2f / shadow.sprite.bounds.size.x;
+                    float h = Mathf.Max(1f, w * 0.45f);
+                    shadow.transform.localScale = new Vector3(w, h, 1f);
+                    shadow.transform.position = ViewToWorld(cam, view) - new Vector3(0f, shadow.sprite.bounds.size.y * h * 0.15f, 0f);
                 }
 
                 if (prop.GlowIntensity > 0f)
@@ -285,6 +303,27 @@ namespace Terminus.Game.Client
             var p = cam.ViewportToWorldPoint(new Vector3(view.x, view.y, Mathf.Abs(cam.transform.position.z)));
             p.z = 0f;
             return p;
+        }
+
+        // 픽셀 그림자 한 장 (가로 24 x 세로 6, 가운데가 진한 타원). 모든 오브젝트가 같이 씀
+        static Sprite _shadowSprite;
+        static Sprite ShadowSprite()
+        {
+            if (_shadowSprite != null) return _shadowSprite;
+            const int W = 24, H = 6;
+            var tex = new Texture2D(W, H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < H; ++y)
+                for (int x = 0; x < W; ++x)
+                {
+                    float dx = (x + 0.5f - W * 0.5f) / (W * 0.5f), dy = (y + 0.5f - H * 0.5f) / (H * 0.5f);
+                    float d = dx * dx + dy * dy;
+                    // 두 단계만 (픽셀 그림에 맞게): 안쪽 진하게, 바깥 옅게
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, d < 0.45f ? 1f : d < 1f ? 0.5f : 0f));
+                }
+            tex.Apply();
+            _shadowSprite = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 64f);
+            _shadowSprite.hideFlags = HideFlags.DontSave;
+            return _shadowSprite;
         }
 
         SpriteRenderer MakeSprite(string name, Sprite sprite, int order)

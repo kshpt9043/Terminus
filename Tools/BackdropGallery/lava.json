@@ -32,42 +32,10 @@
    ],
    "objects": [
     {
-     "src": "lava/dead_tree_a.png",
-     "label": "탄 고목 A",
-     "file": "dead_tree_a",
-     "desc": "양 끝 자리, 불티가 빛남",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "lava/dead_tree_b.png",
-     "label": "탄 고목 B",
-     "file": "dead_tree_b",
-     "desc": "",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "lava/dead_tree_c.png",
-     "label": "탄 고목 C",
-     "file": "dead_tree_c",
-     "desc": "",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "lava/dead_tree_d.png",
-     "label": "탄 고목 D",
-     "file": "dead_tree_d",
-     "desc": "",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
      "src": "lava/obsidian_spire_a.png",
      "label": "흑요석 첨탑 A",
      "file": "obsidian_spire_a",
-     "desc": "가운데 자리, 유황 빛",
+     "desc": "동굴 양 끝, 유황 빛",
      "tag": "랜덤 후보",
      "tagclass": "new"
     },
@@ -96,7 +64,7 @@
      "tagclass": "new"
     }
    ],
-   "note": "양 끝 자리(탄 고목)는 방마다 빠지기도 함 (왼쪽 45%, 오른쪽 30%). 탄 고목의 불티는 주황 점광원으로 빛남. 가운데는 흑요석 첨탑(늘 나옴, 밑동 유황이 노랗게 빛남). 용암 웅덩이는 뺌."
+   "note": "오브젝트는 베이스마다 따로, 화면 양 끝에만 (가운데는 비움). 화산재 평원은 양 끝에 기둥이 그려져 있어 오브젝트 없음, 흑요석 동굴은 양 끝에 흑요석 첨탑(유황 빛, 각각 20% 빠짐)."
   },
   {
    "id": "f2",
@@ -130,7 +98,7 @@
      "src": "lava_temple/salamander_statue_a.png",
      "label": "샐러맨더 석상 A",
      "file": "salamander_statue_a",
-     "desc": "양 끝 자리",
+     "desc": "회랑 양 끝",
      "tag": "랜덤 후보",
      "tagclass": "new"
     },
@@ -162,7 +130,7 @@
      "src": "lava_temple/offering_urns_a.png",
      "label": "공물 항아리 A",
      "file": "offering_urns_a",
-     "desc": "앞줄 가운데, 촛불 빛",
+     "desc": "신전 양 끝, 0.65배, 촛불 빛",
      "tag": "랜덤 후보",
      "tagclass": "new"
     },
@@ -191,7 +159,7 @@
      "tagclass": "new"
     }
    ],
-   "note": "양 끝에 샐러맨더 석상(각각 30% 빠짐), 앞줄 가운데 공물 항아리(40% 빠짐, 촛불 빛). 화로와 룬 오벨리스크는 위에서 내려다보는 각도라 뺌."
+   "note": "불의 신전은 양 끝에 공물 항아리(0.65배, 촛불 빛), 아치 회랑은 양 끝에 샐러맨더 석상. 각각 20% 빠짐. 화로·룬 오벨리스크는 뺌."
   },
   {
    "id": "guard",

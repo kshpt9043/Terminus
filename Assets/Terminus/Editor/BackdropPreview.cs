@@ -13,7 +13,7 @@ namespace Terminus.EditorTools
         // AreaView 와 같은 자리 (플레이어 2x2 진형은 AreaView.PlayerSlotView, 몬스터는 언리얼 슬롯 / 1300 + 0.5)
         const int PlayerCount = 4;
         static readonly float[] MonsterX = { 0.631f, 0.762f, 0.892f };
-        const float GroundY = AreaView.GroundViewY;
+        const float GroundY = AreaView.FrontRowViewY;   // 몬스터 발 높이
 
         /// <summary>켜면 번개가 있는 배경을 번쩍이는 순간으로 그림</summary>
         public static bool WithLightning;
@@ -24,6 +24,20 @@ namespace Terminus.EditorTools
             foreach (var bd in Resources.LoadAll<StageBackdrop>(StageBackdrop.ResourceFolder))
                 for (int seed = 0; seed < 3; ++seed)   // 방마다 달라지는 배치를 세 가지
                     Debug.Log(Render(bd, "Temp/BackdropPreview/" + bd.name + "_" + seed + ".png", seed, "slime_blue", "slime_red", "slime_king"));
+        }
+
+        /// <summary>
+        /// 에디터를 안 띄우고 미리보기: Unity.exe -batchmode -projectPath . -executeMethod Terminus.EditorTools.BackdropPreview.RenderBatch -quit
+        /// 모든 배경을 시드 0~7 로 Logs/BackdropPreview/ 에 (베이스 후보 / 반전 / 베이스별 오브젝트가 고루 나오게)
+        /// </summary>
+        public static void RenderBatch()
+        {
+            foreach (var bd in Resources.LoadAll<StageBackdrop>(StageBackdrop.ResourceFolder))
+            {
+                var mons = bd.name.StartsWith("lava") ? new[] { "lava_magma_imp", "lava_ash_hound", "lava_cinder_bat" } : new[] { "slime_blue", "slime_red", "slime_king" };
+                for (int seed = 0; seed < 8; ++seed)
+                    Render(bd, "Logs/BackdropPreview/" + bd.name + "_" + seed + ".png", seed, mons);   // Temp 는 종료 때 지워져서 Logs 에
+            }
         }
 
         /// <summary>배경용 정렬 레이어 (Default 보다 먼저 = 뒤에 그려짐). 없으면 맨 앞에 추가</summary>
@@ -125,7 +139,7 @@ namespace Terminus.EditorTools
             var sr = new GameObject(sprite.name).AddComponent<SpriteRenderer>();
             sr.transform.SetParent(parent, false);
             sr.sprite = sprite;
-            sr.sortingOrder = vy < GroundY ? 11 : 10;
+            sr.sortingOrder = vy < AreaView.GroundViewY ? 11 : 10;
             sr.flipX = flip;
             sr.transform.localScale = new Vector3(scale, scale, 1f);
             var feet = cam.ViewportToWorldPoint(new Vector3(vx, vy, 10f));

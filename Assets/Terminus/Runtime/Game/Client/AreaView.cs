@@ -23,6 +23,9 @@ namespace Terminus.Game.Client
 
         // 발이 닿는 높이 (화면 아래에서 비율). 아래쪽은 전투 HUD 의 스킬 판 / 체력바가 씀
         public const float GroundViewY = 0.37f;
+        // 앞줄(플레이어 가까이 줄 + 몬스터) / 뒷줄 발 높이. 몬스터를 앞줄에 맞춰야 혼자일 때 플레이어가 몬스터보다 낮아 보이지 않음
+        public const float FrontRowViewY = GroundViewY - 0.02f;
+        public const float BackRowViewY = GroundViewY + 0.025f;
 
         // 직업 / 몬스터 그림 배율 (64px = 0.75 유닛). 배경 확인 미리보기(BackdropPreview)도 같은 값
         public const float ActorScale = 0.75f;
@@ -35,11 +38,11 @@ namespace Terminus.Game.Client
         static readonly Color DeadPlayerColor = new Color(0.55f, 0.55f, 0.6f, 0.45f);
 
         // 플레이어 4명은 2x2 진형 (화면 비율 x, 발 높이 y). 0 앞줄-가까이, 1 앞줄-멀리, 2 뒷줄-가까이, 3 뒷줄-멀리.
-        // 멀리 줄은 왼쪽 위로 비껴 서서 가까이 줄에 가리지 않음. 발 높이는 바닥 판석 띠 안 (GroundViewY ± 0.03)
+        // 멀리 줄은 왼쪽 위로 비껴 서서 가까이 줄에 가리지 않음. 발 높이는 바닥 판석 띠 안 (앞줄 / 뒷줄)
         static readonly Vector2[] PlayerSlots =
         {
-            new Vector2(0.37f, GroundViewY - 0.03f), new Vector2(0.31f, GroundViewY + 0.03f),
-            new Vector2(0.21f, GroundViewY - 0.03f), new Vector2(0.15f, GroundViewY + 0.03f),
+            new Vector2(0.37f, FrontRowViewY), new Vector2(0.31f, BackRowViewY),
+            new Vector2(0.21f, FrontRowViewY), new Vector2(0.15f, BackRowViewY),
         };
 
         /// <summary>플레이어 자리 (화면 비율, 발밑). 배경 미리보기도 씀</summary>
@@ -465,7 +468,7 @@ namespace Terminus.Game.Client
 
                 // 배신자는 맞은편 몬스터 0번 자리에서 왼쪽을 봄. 나머지는 왼쪽부터 차례로 (팀 먼저, 배신자 마지막 = 전투 대상 순서)
                 bool betrayer = area.bBetrayal && id == area.BetrayerId;
-                var pos = betrayer ? new Vector2(MonsterSlotX(0), GroundViewY) : PlayerSlotView(slot++);
+                var pos = betrayer ? new Vector2(MonsterSlotX(0), FrontRowViewY) : PlayerSlotView(slot++);
                 actor.Root.transform.position = ViewToWorld(pos.x, pos.y);
                 actor.Sprite.sortingOrder = ActorSortingOrder(pos.y);
 
@@ -510,7 +513,7 @@ namespace Terminus.Game.Client
                     }
                 }
 
-                actor.Root.transform.position = ViewToWorld(MonsterSlotX(m.Slot), GroundViewY);
+                actor.Root.transform.position = ViewToWorld(MonsterSlotX(m.Slot), FrontRowViewY);
 
                 if (actor.LastHealth != int.MinValue && hp < actor.LastHealth)
                 {
