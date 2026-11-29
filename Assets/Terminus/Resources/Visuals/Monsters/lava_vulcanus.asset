@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 237707ce0cc534140beab690ed5c94d0, type: 3}
+  m_Name: lava_vulcanus
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.MonsterVisualSet
+  Idle: {fileID: 11400000, guid: 2409929867b4fd146a91de3da0e01fd0, type: 2}
+  Attack: {fileID: 11400000, guid: 7d041d7bd08843545b77fecf1c20a759, type: 2}
+  Hit: {fileID: 11400000, guid: b622ab699eb950a42a233aaa16cac5c8, type: 2}
+  Defend: {fileID: 11400000, guid: fdba56306e47fc842bb8e03937d4a954, type: 2}
+  Special: {fileID: 11400000, guid: ae1a3957773cde048be95e6c916c7306, type: 2}
+  Death: {fileID: 11400000, guid: 994ec1dbe26ef344e8786d3cd1361fbd, type: 2}
+  FacesLeft: 1

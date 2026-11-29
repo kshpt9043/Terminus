@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_volcano_salamander_Death
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: bf215615cc5a9484e97873856792888e, type: 3}
+  - {fileID: 21300000, guid: e17ceab7ae530a04ab3fff61513aa6ce, type: 3}
+  - {fileID: 21300000, guid: 6e2161d8981e30940aa05c00965a9fe1, type: 3}
+  - {fileID: 21300000, guid: 12eb88657c720bb4c9629f8c95b2f9fc, type: 3}
+  - {fileID: 21300000, guid: 7cb7727b2bd8cec4686bedfe645661a3, type: 3}
+  - {fileID: 21300000, guid: 49e666807005ce741978772b2209e251, type: 3}
+  - {fileID: 21300000, guid: cba02563cd3ade64086024839e5d5f29, type: 3}
+  - {fileID: 21300000, guid: bbc420a045971a5438c1273fcde1aef2, type: 3}
+  - {fileID: 21300000, guid: 3fcecdb2e6c22d24493ea47ad698d93d, type: 3}
+  - {fileID: 21300000, guid: 0fe4440fcdce2954785a50df3627533a, type: 3}
+  - {fileID: 21300000, guid: bf58e49ea67f3ef448891e6554fb92f5, type: 3}
+  - {fileID: 21300000, guid: 28ae5771262e5084a9daac8c61e51fb2, type: 3}
+  - {fileID: 21300000, guid: 3ce7191ddbf8a4c4da98df83b11c6246, type: 3}
+  - {fileID: 21300000, guid: 1e162ede56a7ad64ba7f50a74683eb4f, type: 3}
+  - {fileID: 21300000, guid: e6398fa465a03d74b91a163007c0e4e9, type: 3}
+  FramesPerSecond: 10

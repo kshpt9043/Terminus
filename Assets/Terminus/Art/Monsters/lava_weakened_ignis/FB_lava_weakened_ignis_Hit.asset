@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_weakened_ignis_Hit
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: bce41346fb3bc7845b187233813cc548, type: 3}
+  - {fileID: 21300000, guid: 613a8fe51e0dfc841a60e17b99b77108, type: 3}
+  - {fileID: 21300000, guid: 71cbc087dc173184d88a9d76462dac7d, type: 3}
+  - {fileID: 21300000, guid: 901011acc8b9c594ea2cc858dc4199ec, type: 3}
+  - {fileID: 21300000, guid: 9259ee56293855345ad27b66366ddd62, type: 3}
+  - {fileID: 21300000, guid: c2debf677ac0a47459a07a6ad52ce91d, type: 3}
+  - {fileID: 21300000, guid: 0e89b8abc33e663449d97f2c5f791340, type: 3}
+  - {fileID: 21300000, guid: ebc86a1ee6d4d3043b456dfd2323bc02, type: 3}
+  - {fileID: 21300000, guid: dde5c7eef7590ce4184860d3ee5449a3, type: 3}
+  FramesPerSecond: 10

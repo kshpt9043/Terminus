@@ -1,0 +1,16 @@
+{
+  "name": "lava_volcano_salamander",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/0fc318eb-67e9-4846-b167-a51be1a692aa",
+  "idle": "bd3ea34b-4596-4e61-9892-193898b24fda",
+  "attack": "8dfc1199-990c-4f53-8bd7-0a9d4cdb774d",
+  "hit": "91f7ba44-8cba-4c01-9bbf-af366d192499",
+  "defend": "53203a17-448a-4669-ae84-7e25b2f761eb",
+  "special": "0c744fd7-bae0-47a6-8568-ebdb7574d917",
+  "death": "0e1884e4-10c4-41c7-aca5-cdac702668ac",
+  "no_mirror": true,
+  "attack_mode": "raw",
+  "hit_mode": "raw",
+  "cut": {
+    "hit": 6
+  }
+}

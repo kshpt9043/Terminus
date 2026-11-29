@@ -1,0 +1,4 @@
+# 생성 결과(프레임·시트·GIF·원본)는 _build.json 으로 다시 만들 수 있고, 게임용 프레임은 Assets/Terminus/Art/Monsters 에 있음
+*.png
+*.gif
+__pycache__/

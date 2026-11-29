@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_vulcanus_Hit
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 8b1ef1945351f9f468e8e2645c147386, type: 3}
+  - {fileID: 21300000, guid: fa6ea5c7ef82ebf47902d93c8a1a477e, type: 3}
+  - {fileID: 21300000, guid: 68629cc273091d74e81bfc075c44d38b, type: 3}
+  - {fileID: 21300000, guid: 7c0ae3984c8fb3444b629a1703ad183f, type: 3}
+  - {fileID: 21300000, guid: 88cd3c20da3cc564ea719a3cb83d0ed5, type: 3}
+  - {fileID: 21300000, guid: 76fbaa2d2b322bf4fa7358669e5dacae, type: 3}
+  - {fileID: 21300000, guid: ad7cb8de191322a4e8dd2841ad2d2b7f, type: 3}
+  - {fileID: 21300000, guid: 7f861bcedca06744490c7f8602806b86, type: 3}
+  - {fileID: 21300000, guid: 0e4217631cc5aa14a8a0eadfbd84ab1d, type: 3}
+  FramesPerSecond: 10

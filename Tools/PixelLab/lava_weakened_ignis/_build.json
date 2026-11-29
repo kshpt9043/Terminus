@@ -1,0 +1,15 @@
+{
+  "name": "lava_weakened_ignis",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/365920e5-b066-4883-a25c-f98bff5d9aac",
+  "idle": "ae7830d8-2bcb-43f2-b4ea-b56dd0fc862a",
+  "attack": "209ed04f-c2b9-47ec-be5b-4d398c5af28c",
+  "hit": "61cf41c3-70d2-4cac-85a2-eb04e34c3f10",
+  "defend": "db9c6257-c9a2-4121-9296-c97a1098b202",
+  "special": "d0b57fef-194f-46ad-8f66-dcb120948b93",
+  "death": "bbfc6cf7-6025-40a8-a0a4-494bae603abc",
+  "attack_mode": "raw",
+  "hit_mode": "raw",
+  "end_blend": {
+    "hit": 4
+  }
+}
