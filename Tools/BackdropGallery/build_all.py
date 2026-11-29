@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = "C:/Unity_Projects/Terminus/"
 ART = ROOT + "Assets/Terminus/Art/Backgrounds/"
-PRE = ROOT + "Temp/BackdropPreview/"
+PRE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "previews") + "/"   # 전투 화면 미리보기 (BackdropPreview.Render 로 그려 webp 로 저장, 커밋함. Temp 는 Unity 재시작 때 지워짐)
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = ROOT + "Temp/BackdropGallery"   # 게시용 결과 (커밋 안 함)
 shutil.rmtree(OUT + "/img", ignore_errors=True)
@@ -20,7 +20,7 @@ def img(src, name):
     return f"img/{name}.webp", im.width, im.height
 
 def path(s):
-    return PRE + s[4:] if s.startswith("pre:") else ART + s
+    return PRE + os.path.splitext(s[4:])[0] + ".webp" if s.startswith("pre:") else ART + s
 
 tabs, panels = [], []
 for theme in sys.argv[1:]:

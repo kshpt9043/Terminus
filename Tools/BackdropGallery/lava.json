@@ -10,10 +10,14 @@
    "sub": "배경 에셋 lava (층 지정 없음). 방마다 베이스 둘 중 하나 + 좌우 반전, 오브젝트는 자리마다 4장 중 하나가 무작위로 나옴.",
    "scenes": [
     {
-     "src": "pre:rough_new_objs.png",
-     "label": "새 오브젝트 대략 미리보기 (빛 없음, 방 8개)",
-     "desc": "위 2줄·아래 2줄 = 1층 평원/동굴, 2층 신전/회랑",
-     "tag": "대략"
+     "src": "pre:g_lava_1.png",
+     "label": "전투 화면 예시 · 화산재 평원",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:g_lava_2.png",
+     "label": "전투 화면 예시 · 흑요석 동굴",
+     "tag": "미리보기"
     },
     {
      "src": "lava/base.png",
@@ -100,6 +104,16 @@
    "title": "2층 일반 방 (화산 속 신전)",
    "sub": "배경 에셋 lava_temple (Floor 2). 오브젝트는 자리마다 4장 중 하나가 무작위.",
    "scenes": [
+    {
+     "src": "pre:g_temple_3.png",
+     "label": "전투 화면 예시 · 불의 신전",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:g_temple_1.png",
+     "label": "전투 화면 예시 · 아치 회랑",
+     "tag": "미리보기"
+    },
     {
      "src": "lava_temple/base.png",
      "label": "base · 불의 신전과 제단",

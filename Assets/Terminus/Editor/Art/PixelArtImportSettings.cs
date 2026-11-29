@@ -51,6 +51,8 @@ namespace Terminus.Art.EditorTools
             if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(IconRoot)) return;
 
             var importer = (TextureImporter)assetImporter;
+            // guid 만 적은 .meta 로 들어온 PNG 가 Cubemap 으로 잡힌 적이 있어 2D 로 못박음
+            importer.textureShape = TextureImporterShape.Texture2D;
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = PixelsPerUnit;
