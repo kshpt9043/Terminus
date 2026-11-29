@@ -18,7 +18,7 @@
 | 픽셀 밀도 | **PPU 64**, Point 필터, 압축 없음 (`Art/` 아래 PNG 는 자동) | `PixelArtImportSettings` |
 | 발 높이 | 화면 아래에서 **37%** | `AreaView.GroundViewY = 0.37` |
 | 캐릭터 / 몬스터 배율 | **0.75** (64px 그림 = 0.75유닛) | `AreaView.ActorScale = 0.75` |
-| 플레이어 자리 (x) | 0.10 / 0.20 / 0.30 / 0.40 | `AreaView.PlayerSlots` |
+| 플레이어 자리 (x, 발 y) | 2x2 사선 진형: 앞줄 (0.36, 0.34) / (0.32, 0.40), 뒷줄 (0.23, 0.34) / (0.19, 0.40). 발이 낮은 줄이 앞에 그려짐 | `AreaView.PlayerSlots` |
 | 몬스터 자리 (x) | 0.631 / 0.762 / 0.892 | `AreaView.MonsterSlots` |
 | 캐릭터 정렬 | 레이어 `Default`, order 10 | `AreaView.MakeActor` |
 | HUD | 1080p 기준 아래 약 180px 까지 (유물 줄 176px). 발(약 400px)과 안 겹침 | `CombatHud.uss` |

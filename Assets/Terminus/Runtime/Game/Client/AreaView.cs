@@ -1,5 +1,5 @@
 // [클라] 지금 보는 구역의 무대: 왼쪽 플레이어, 오른쪽 몬스터 (언리얼 ADungeonArea 의 슬롯 위치 + ATerminusBattler / ATerminusMonster 액터)
-//  - 자리: 언리얼 DungeonArea 기본 슬롯 (플레이어 -520 / -390 / -260 / -130, 몬스터 170 / 340 / 510, 카메라 화면 폭 ±650) 을 화면 비율로
+//  - 자리: 언리얼 DungeonArea 기본 슬롯 (몬스터 170 / 340 / 510, 카메라 화면 폭 ±650) 을 화면 비율로. 플레이어는 4명이 한 줄로 길어지지 않게 2x2 사선 진형
 //  - 배신 전투: 배신자는 맞은편 몬스터 0번 자리에서 왼쪽을 봄 (언리얼 BeginBetrayal 의 Place(Betrayer, GetMonsterSlotLocation(0)))
 //  - 스냅샷 체력이 줄면 피격 (몬스터 Hit 플립북 + 붉은 번쩍임), 0 이 되면 사망 (몬스터는 피격 다음에 사망 플립북, 플레이어는 흐리게)
 //  - MonsterActingMsg 로 공격 / 방어 / 스페셜 플립북 (언리얼 PlayIntentAnim)
@@ -19,7 +19,6 @@ namespace Terminus.Game.Client
     {
         // 언리얼 슬롯 (월드 X, 카메라 화면 폭 1300) -> 화면 비율
         const float UnrealViewWidth = 1300f;
-        static readonly float[] PlayerSlots = { -520f, -390f, -260f, -130f };
         static readonly float[] MonsterSlots = { 170f, 340f, 510f };
 
         // 발이 닿는 높이 (화면 아래에서 비율). 아래쪽은 전투 HUD 의 스킬 판 / 체력바가 씀
@@ -33,7 +32,19 @@ namespace Terminus.Game.Client
         static readonly Color FlashColor = new Color(1f, 0.38f, 0.34f, 1f);
         static readonly Color DeadPlayerColor = new Color(0.55f, 0.55f, 0.6f, 0.45f);
 
-        static float PlayerSlotX(int i) => 0.5f + PlayerSlots[Mathf.Clamp(i, 0, PlayerSlots.Length - 1)] / UnrealViewWidth;
+        // 플레이어 4명은 2x2 진형 (화면 비율 x, 발 높이 y). 0 앞줄-가까이, 1 앞줄-멀리, 2 뒷줄-가까이, 3 뒷줄-멀리.
+        // 멀리 줄은 왼쪽 위로 비껴 서서 가까이 줄에 가리지 않음. 발 높이는 바닥 판석 띠 안 (GroundViewY ± 0.03)
+        static readonly Vector2[] PlayerSlots =
+        {
+            new Vector2(0.36f, GroundViewY - 0.03f), new Vector2(0.32f, GroundViewY + 0.03f),
+            new Vector2(0.23f, GroundViewY - 0.03f), new Vector2(0.19f, GroundViewY + 0.03f),
+        };
+
+        /// <summary>플레이어 자리 (화면 비율, 발밑). 배경 미리보기도 씀</summary>
+        public static Vector2 PlayerSlotView(int i) => PlayerSlots[Mathf.Clamp(i, 0, PlayerSlots.Length - 1)];
+
+        // 가까이 줄(발이 낮은 쪽)이 멀리 줄 위에 그려지게
+        static int ActorSortingOrder(float footViewY) => footViewY < GroundViewY ? 11 : 10;
         static float MonsterSlotX(int s) => 0.5f + MonsterSlots[Mathf.Clamp(s, 0, MonsterSlots.Length - 1)] / UnrealViewWidth;
 
         static Vector3 ViewToWorld(float vx, float vy)
@@ -204,7 +215,7 @@ namespace Terminus.Game.Client
 
         // ------------------------------------------------------------ 스킬 이펙트
 
-        const int EffectSortingOrder = 20;   // 캐릭터(10) 위
+        const int EffectSortingOrder = 20;   // 캐릭터(10~11) 위
         const float EffectScale = 0.8f;      // 캐릭터 배율 대비 (플레이 확인 후 0.8)
         static readonly Dictionary<string, SpriteFlipbook> _effects = new Dictionary<string, SpriteFlipbook>();
 
@@ -438,8 +449,9 @@ namespace Terminus.Game.Client
 
                 // 배신자는 맞은편 몬스터 0번 자리에서 왼쪽을 봄. 나머지는 왼쪽부터 차례로 (팀 먼저, 배신자 마지막 = 전투 대상 순서)
                 bool betrayer = area.bBetrayal && id == area.BetrayerId;
-                float x = betrayer ? MonsterSlotX(0) : PlayerSlotX(slot++);
-                actor.Root.transform.position = ViewToWorld(x, GroundViewY);
+                var pos = betrayer ? new Vector2(MonsterSlotX(0), GroundViewY) : PlayerSlotView(slot++);
+                actor.Root.transform.position = ViewToWorld(pos.x, pos.y);
+                actor.Sprite.sortingOrder = ActorSortingOrder(pos.y);
                 actor.Sprite.flipX = betrayer;   // 직업 그림은 오른쪽을 봄
 
                 int hp = info.Combat.Health;

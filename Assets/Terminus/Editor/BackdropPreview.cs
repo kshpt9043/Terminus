@@ -10,8 +10,8 @@ namespace Terminus.EditorTools
 {
     public static class BackdropPreview
     {
-        // AreaView 와 같은 자리 (언리얼 슬롯 / 1300 + 0.5, 발 높이 0.42)
-        static readonly float[] PlayerX = { 0.1f, 0.2f, 0.3f };
+        // AreaView 와 같은 자리 (플레이어 2x2 진형은 AreaView.PlayerSlotView, 몬스터는 언리얼 슬롯 / 1300 + 0.5)
+        const int PlayerCount = 4;
         static readonly float[] MonsterX = { 0.631f, 0.762f, 0.892f };
         const float GroundY = AreaView.GroundViewY;
 
@@ -72,10 +72,13 @@ namespace Terminus.EditorTools
                 bg.Build(backdrop, cam, seed);
 
                 var fighter = Resources.Load<MonsterVisualSet>("Visuals/Characters/Fighter");
-                for (int i = 0; i < PlayerX.Length; ++i)
-                    Stand(root.transform, cam, PlayerX[i], fighter != null ? FirstFrame(fighter) : null, false);
+                for (int i = 0; i < PlayerCount; ++i)
+                {
+                    var p = AreaView.PlayerSlotView(i);
+                    Stand(root.transform, cam, p.x, p.y, fighter != null ? FirstFrame(fighter) : null, false);
+                }
                 for (int i = 0; i < MonsterX.Length && i < monsters.Length; ++i)
-                    Stand(root.transform, cam, MonsterX[i], FirstFrame(MonsterVisualSet.LoadBySource(monsters[i])), false);
+                    Stand(root.transform, cam, MonsterX[i], GroundY, FirstFrame(MonsterVisualSet.LoadBySource(monsters[i])), false);
 
                 // 점광원 빛 모양 / 컬링 구는 LateUpdate 에서 만들어지는데, 여기선 바로 그리므로 먼저 만들어 둠
                 const System.Reflection.BindingFlags Internal = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -112,16 +115,16 @@ namespace Terminus.EditorTools
             return fb != null && fb.Frames != null && fb.Frames.Length > 0 ? fb.Frames[0] : null;
         }
 
-        static void Stand(Transform parent, Camera cam, float vx, Sprite sprite, bool flip)
+        static void Stand(Transform parent, Camera cam, float vx, float vy, Sprite sprite, bool flip)
         {
             if (sprite == null) return;
             var sr = new GameObject(sprite.name).AddComponent<SpriteRenderer>();
             sr.transform.SetParent(parent, false);
             sr.sprite = sprite;
-            sr.sortingOrder = 10;
+            sr.sortingOrder = vy < GroundY ? 11 : 10;
             sr.flipX = flip;
             sr.transform.localScale = new Vector3(AreaView.ActorScale, AreaView.ActorScale, 1f);
-            var feet = cam.ViewportToWorldPoint(new Vector3(vx, GroundY, 10f));
+            var feet = cam.ViewportToWorldPoint(new Vector3(vx, vy, 10f));
             sr.transform.position = new Vector3(feet.x, feet.y - sprite.bounds.min.y * AreaView.ActorScale, 0f);
         }
     }
