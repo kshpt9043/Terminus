@@ -14,6 +14,7 @@ REM    Run-Standalone.bat nosteam      Steam 끄고 실행 (IP 직접 접속)
 REM    Run-Standalone.bat 2            Steam 끄고 2개 실행 (같은 PC 2인 테스트. 1번이 방 만들기, 2번이 127.0.0.1 로 참가)
 REM    Run-Standalone.bat build        빌드하고 실행 (유니티 에디터가 이 프로젝트를 열고 있으면 에디터 메뉴 Terminus/Build/Windows 로)
 REM    Run-Standalone.bat build 2      빌드하고 2개 실행
+REM    Run-Standalone.bat buildonly    빌드만 (Build.bat)
 REM ============================================================
 
 REM --- 실행 옵션 ---
@@ -29,11 +30,13 @@ set "DO_BUILD="
 set "MODE=steam"
 for %%A in (%*) do (
     if /I "%%A"=="build" set "DO_BUILD=1"
+    if /I "%%A"=="buildonly" set "DO_BUILD=1" & set "BUILD_ONLY=1"
     if /I "%%A"=="nosteam" set "MODE=nosteam"
     if /I "%%A"=="2" set "MODE=two"
 )
 
 if defined DO_BUILD call :build || exit /b 1
+if defined BUILD_ONLY exit /b 0
 
 if not exist "%EXE%" (
     echo [오류] 빌드가 없습니다: %EXE%
