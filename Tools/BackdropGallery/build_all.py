@@ -15,7 +15,11 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 
 def img(src, name):
-    im = Image.open(src).convert("RGBA")
+    im = Image.open(src)
+    if getattr(im, "n_frames", 1) > 1:   # 움직이는 webp 는 그대로 복사
+        shutil.copy(src, f"{OUT}/img/{name}.webp")
+        return f"img/{name}.webp", im.width, im.height
+    im = im.convert("RGBA")
     im.save(f"{OUT}/img/{name}.webp", lossless=True, quality=100)
     return f"img/{name}.webp", im.width, im.height
 

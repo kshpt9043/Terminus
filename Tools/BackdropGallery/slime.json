@@ -21,17 +21,19 @@
      "tag": "베이스"
     },
     {
-     "src": "slime/base_falls.png",
+     "src": "pre:anim_base_falls.webp",
      "label": "base_falls · 슬라임 폭포와 젤리 호수",
-     "tag": "베이스 후보"
+     "tag": "베이스 후보 · 움직임"
     }
    ],
    "objects": [
     {
-     "src": "slime/pillar_lantern.png",
+     "src": "pre:anim_pillar_lantern.webp",
      "label": "등불 기둥",
      "file": "pillar_lantern",
-     "desc": "왼쪽 끝, 초록 등불 빛"
+     "desc": "왼쪽 끝, 초록 등불 빛",
+     "tag": "움직임",
+     "tagclass": "new"
     },
     {
      "src": "slime/king_statue.png",
@@ -40,16 +42,20 @@
      "desc": "오른쪽 끝, 방마다 30% 빠짐"
     },
     {
-     "src": "slime/crystal_cluster.png",
+     "src": "pre:anim_crystal_cluster.webp",
      "label": "슬라임 결정",
      "file": "crystal_cluster",
-     "desc": "가운데, 청록 빛"
+     "desc": "가운데, 청록 빛",
+     "tag": "움직임",
+     "tagclass": "new"
     },
     {
-     "src": "slime/puddle_mushrooms.png",
+     "src": "pre:anim_puddle_mushrooms.webp",
      "label": "버섯 웅덩이",
      "file": "puddle_mushrooms",
-     "desc": "앞줄, 35% 빠짐"
+     "desc": "앞줄, 35% 빠짐",
+     "tag": "움직임",
+     "tagclass": "new"
     }
    ]
   },
@@ -77,10 +83,12 @@
    ],
    "objects": [
     {
-     "src": "slime_castle/brazier.png",
+     "src": "pre:anim_brazier.webp",
      "label": "화로",
      "file": "brazier",
-     "desc": "왼쪽 끝, 초록 불"
+     "desc": "왼쪽 끝, 초록 불",
+     "tag": "움직임",
+     "tagclass": "new"
     },
     {
      "src": "slime_castle/armor.png",
@@ -89,10 +97,12 @@
      "desc": "오른쪽 끝, 30% 빠짐"
     },
     {
-     "src": "slime_castle/jelly_urn.png",
+     "src": "pre:anim_jelly_urn.webp",
      "label": "젤리 항아리",
      "file": "jelly_urn",
-     "desc": "가운데, 황록 빛"
+     "desc": "가운데, 황록 빛",
+     "tag": "움직임",
+     "tagclass": "new"
     },
     {
      "src": "slime_castle/treasure.png",
@@ -115,16 +125,22 @@
      "tag": "미리보기"
     },
     {
+     "src": "pre:anim_general_courtyard.webp",
+     "label": "슬라임 장군 · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
+    },
+    {
      "src": "slime_guardian/metal_mine.png",
      "label": "메탈 슬라임 · 은광산 동굴",
      "desc": "차가운 동굴 + 따뜻한 랜턴",
      "tag": "mon_metalslime"
     },
     {
-     "src": "slime_guardian/acid_sewer.png",
+     "src": "pre:anim_acid_sewer.webp",
      "label": "에씨드 슬라임 · 부식된 하수 동굴",
      "desc": "보라 어둠 + 탁한 노란 산성",
-     "tag": "mon_acidslime"
+     "tag": "mon_acidslime · 움직임"
     },
     {
      "src": "slime_guardian/ancient_shrine.png",
@@ -141,16 +157,16 @@
    "sub": "가디언과 같은 방식. 보스 몸 색과 반대 계열로 대비.",
    "scenes": [
     {
-     "src": "slime_boss/fusion_arena.png",
+     "src": "pre:anim_fusion_arena.webp",
      "label": "퓨전 슬라임 (1층) · 밤의 폐허 결투장",
      "desc": "보랏빛 융합 수정, 서리와 용암 금",
-     "tag": "mon_fusionslime"
+     "tag": "mon_fusionslime · 움직임"
     },
     {
-     "src": "slime_boss/king_throne.png",
+     "src": "pre:anim_king_throne.webp",
      "label": "슬라임 킹 (2층) · 붉은 왕좌의 방",
      "desc": "파란 몸 ↔ 붉은·금색 방",
-     "tag": "mon_slimeking"
+     "tag": "mon_slimeking · 움직임"
     }
    ]
   }

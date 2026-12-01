@@ -25,42 +25,42 @@
      "tag": "베이스"
     },
     {
-     "src": "lava/base_cave.png",
+     "src": "pre:anim_base_cave.webp",
      "label": "base_cave · 흑요석 동굴과 용암 폭포",
-     "tag": "베이스 후보"
+     "tag": "베이스 후보 · 움직임"
     }
    ],
    "objects": [
     {
-     "src": "lava/obsidian_spire_a.png",
+     "src": "pre:anim_obsidian_spire_a.webp",
      "label": "흑요석 첨탑 A",
      "file": "obsidian_spire_a",
      "desc": "동굴 양 끝, 유황 빛",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     },
     {
-     "src": "lava/obsidian_spire_b.png",
+     "src": "pre:anim_obsidian_spire_b.webp",
      "label": "흑요석 첨탑 B",
      "file": "obsidian_spire_b",
      "desc": "",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     },
     {
-     "src": "lava/obsidian_spire_c.png",
+     "src": "pre:anim_obsidian_spire_c.webp",
      "label": "흑요석 첨탑 C",
      "file": "obsidian_spire_c",
      "desc": "",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     },
     {
-     "src": "lava/obsidian_spire_d.png",
+     "src": "pre:anim_obsidian_spire_d.webp",
      "label": "흑요석 첨탑 D",
      "file": "obsidian_spire_d",
      "desc": "",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     }
    ],
@@ -127,35 +127,35 @@
      "tagclass": "new"
     },
     {
-     "src": "lava_temple/offering_urns_a.png",
+     "src": "pre:anim_offering_urns_a.webp",
      "label": "공물 항아리 A",
      "file": "offering_urns_a",
      "desc": "신전 양 끝, 0.65배, 촛불 빛",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     },
     {
-     "src": "lava_temple/offering_urns_b.png",
+     "src": "pre:anim_offering_urns_b.webp",
      "label": "공물 항아리 B",
      "file": "offering_urns_b",
      "desc": "",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     },
     {
-     "src": "lava_temple/offering_urns_c.png",
+     "src": "pre:anim_offering_urns_c.webp",
      "label": "공물 항아리 C",
      "file": "offering_urns_c",
      "desc": "",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     },
     {
-     "src": "lava_temple/offering_urns_d.png",
+     "src": "pre:anim_offering_urns_d.webp",
      "label": "공물 항아리 D",
      "file": "offering_urns_d",
      "desc": "",
-     "tag": "랜덤 후보",
+     "tag": "움직임",
      "tagclass": "new"
     }
    ],
@@ -180,6 +180,12 @@
      "tag": "mon_pyro_wyrm"
     },
     {
+     "src": "pre:anim_wyrm_tunnel.webp",
+     "label": "파이로 웜 · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
+    },
+    {
      "src": "pre:r2_4.png",
      "label": "애쉬 레이스 · 재 폭풍 황무지",
      "desc": "집·불 없이 잿빛 언덕과 돌이 된 고목",
@@ -190,6 +196,12 @@
      "label": "약화된 샐러맨더 · 정령 문 사당",
      "desc": "불의 정령 사당: 어두운 붉은 갈색 돌 + 붉은 포털과 화롯불",
      "tag": "mon_volcano_salamander"
+    },
+    {
+     "src": "pre:anim_salamander_gate.webp",
+     "label": "약화된 샐러맨더 · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
     }
    ]
   },
@@ -216,6 +228,12 @@
      "label": "약화된 이그니스 (2층) · 흑요석 성소",
      "desc": "불 정령 ↔ 보랏빛 균열",
      "tag": "mon_weakened_ignis"
+    },
+    {
+     "src": "pre:anim_ignis_sanctum.webp",
+     "label": "약화된 이그니스 (2층) · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
     }
    ]
   }
