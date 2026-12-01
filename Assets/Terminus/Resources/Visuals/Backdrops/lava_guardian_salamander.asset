@@ -28,8 +28,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
-    GlowColor: {r: 0.5, g: 0.8, b: 1, a: 1}
-    GlowIntensity: 0.8
+    GlowColor: {r: 1, g: 0.38, b: 0.25, a: 1}
+    GlowIntensity: 0.5
     GlowRadius: 3
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
@@ -40,8 +40,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
-    GlowColor: {r: 0.5, g: 0.8, b: 1, a: 1}
-    GlowIntensity: 0.7
+    GlowColor: {r: 1, g: 0.38, b: 0.25, a: 1}
+    GlowIntensity: 0.5
     GlowRadius: 1.8
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
@@ -52,14 +52,14 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
-    GlowColor: {r: 0.5, g: 0.8, b: 1, a: 1}
-    GlowIntensity: 0.7
+    GlowColor: {r: 1, g: 0.38, b: 0.25, a: 1}
+    GlowIntensity: 0.5
     GlowRadius: 1.8
     GlowOffset: {x: 0, y: 0}
-  AmbientColor: {r: 0.5, g: 0.6, b: 0.85, a: 1}
-  AmbientIntensity: 0.55
+  AmbientColor: {r: 0.75, g: 0.58, b: 0.52, a: 1}
+  AmbientIntensity: 0.5
   AmbientIntensityJitter: 0
   AmbientTintVariant: {r: 0, g: 0, b: 0, a: 0}
   ActorLightColor: {r: 1, g: 1, b: 1, a: 1}
   ActorLightIntensity: 1
-  BloomIntensity: 0.4
+  BloomIntensity: 0.25
