@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_salamander_fire_r
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: b837e3d44c4d5f44ca51f7b8bf29b1c4, type: 3}
+  - {fileID: 21300000, guid: c3b917a4eba396546b4b1117c367812e, type: 3}
+  - {fileID: 21300000, guid: 3827305f8980c6049bdbefabc9f36f49, type: 3}
+  - {fileID: 21300000, guid: 0e5e8882a2c563547aeae16a67c57710, type: 3}
+  - {fileID: 21300000, guid: 08c57bd1a23a9bd409d69d38c08872be, type: 3}
+  - {fileID: 21300000, guid: 4d1de892bed7ae4499f8f2a82a582b43, type: 3}
+  - {fileID: 21300000, guid: 6be06b4b9ab13ee46b57538462f09c15, type: 3}
+  - {fileID: 21300000, guid: 5306bb5119bb4f64da3dfc596613d281, type: 3}
+  - {fileID: 21300000, guid: bd2abef23272c42498a9e3a8350d5b3a, type: 3}
+  - {fileID: 21300000, guid: 86cdc324b43c0e748bdbdf7c02adb4e9, type: 3}
+  - {fileID: 21300000, guid: fac8071645c24f14e993e214f9f4080e, type: 3}
+  - {fileID: 21300000, guid: 5cc39f8a3361cd54aa3e51a7ee1fdc77, type: 3}
+  - {fileID: 21300000, guid: 745fd3b4f03dcd241bff19da71971165, type: 3}
+  - {fileID: 21300000, guid: f903e1e8db665f8448f1e575e54a27fe, type: 3}
+  - {fileID: 21300000, guid: 5eff6344a5467104e95259053f3ac583, type: 3}
+  - {fileID: 21300000, guid: 699525000e3fc0a46bae75b487e9b84c, type: 3}
+  FramesPerSecond: 12

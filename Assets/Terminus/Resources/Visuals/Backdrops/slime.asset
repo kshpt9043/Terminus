@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Terminus.Art::Terminus.Art.StageBackdrop
   ThemeName: "\uC2AC\uB77C\uC784 \uC655\uAD6D"
   Floor: 0
+  MonsterRow: 
   Base: {fileID: 21300000, guid: 0b31b70aa6183b848a2a8c5d0a2dbbb9, type: 3}
   BaseAlternates:
   - {fileID: 21300000, guid: 697744f1e87a134468f98eaa115da28f, type: 3}
@@ -28,6 +29,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0.015
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.55, g: 1, b: 0.45, a: 1}
     GlowIntensity: 0.95
     GlowRadius: 1.9
@@ -40,6 +43,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0.3
     XJitter: 0.01
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0, g: 0, b: 0, a: 0}
     GlowIntensity: 0
     GlowRadius: 0
@@ -52,6 +57,8 @@ MonoBehaviour:
     RandomFlip: 1
     SkipChance: 0
     XJitter: 0.03
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.45, g: 1, b: 0.75, a: 1}
     GlowIntensity: 0.9
     GlowRadius: 2.7
@@ -64,6 +71,8 @@ MonoBehaviour:
     RandomFlip: 1
     SkipChance: 0.35
     XJitter: 0.04
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.6, g: 1, b: 0.4, a: 1}
     GlowIntensity: 0.6
     GlowRadius: 1.1
@@ -75,3 +84,21 @@ MonoBehaviour:
   ActorLightColor: {r: 1, g: 1, b: 1, a: 1}
   ActorLightIntensity: 1
   BloomIntensity: 0.35
+  LightningBolts: []
+  LightningViewPos: {x: 0.5, y: 0.8}
+  LightningXJitter: 0.15
+  LightningInterval: {x: 4, y: 9}
+  LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
+  LightningIntensity: 1.2
+  PropAnimations:
+  - {fileID: 11400000, guid: 67a10b2ddf05ff146b8782f4629b7b6d, type: 2}
+  - {fileID: 11400000, guid: 43f08918ab49d7245bab39b1c718c098, type: 2}
+  - {fileID: 11400000, guid: dc49bfcc696c7a04da0f06dffe58af37, type: 2}
+  BaseOverlays:
+  - OnlyBase: 2
+    Pixel: {x: 176, y: 16}
+    Flipbook: {fileID: 11400000, guid: d0e4ede012f3a044abb1074cc50d4913, type: 2}
+  GlowFlicker: 0.15
+  ParticleColor: {r: 0, g: 0, b: 0, a: 0}
+  ParticleCount: 20
+  ParticleRise: 0.04

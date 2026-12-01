@@ -87,6 +87,7 @@ namespace Terminus.EditorTools
                 bg.enabled = false;   // 테마 구독 없이 직접 깔기
                 bg.transform.SetParent(root.transform, false);
                 bg.Build(backdrop, cam, seed);
+                bg.TickMotion(cam, 0f, 0f);   // 입자 자리 잡기
                 if (WithLightning) bg.ShowLightning(0f);
 
                 string[] classes = { "Fighter", "Paladin", "Engineer", "Assassin" };

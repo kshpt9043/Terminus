@@ -91,6 +91,30 @@ namespace Terminus.Art
         [Tooltip("번쩍일 때 배경에 더하는 빛 세기")]
         public float LightningIntensity = 1.2f;
 
+        [Serializable]
+        public struct BaseOverlay
+        {
+            [Tooltip("이 베이스일 때만: 1 = Base, 2 = BaseAlternates[0] ... (0 = 모든 베이스)")]
+            public int OnlyBase;
+            [Tooltip("베이스 그림에서 이 조각의 왼쪽 위 픽셀")]
+            public Vector2Int Pixel;
+            [Tooltip("베이스를 그대로 잘라 움직이게 만든 프레임들 (폭포, 포털 등)")]
+            public SpriteFlipbook Flipbook;
+        }
+
+        [Header("움직임")]
+        [Tooltip("오브젝트 그림이 이 플립북들의 첫 프레임이면 그 플립북을 반복 재생")]
+        public SpriteFlipbook[] PropAnimations;
+        [Tooltip("베이스 위에 덮어 움직이는 조각")]
+        public List<BaseOverlay> BaseOverlays = new List<BaseOverlay>();
+        [Tooltip("점광원 일렁임 (0 = 없음, 0.15 정도)")]
+        public float GlowFlicker = 0.15f;
+        [Tooltip("떠다니는 입자 색 (알파 0 = 없음). 불티 / 재 / 반딧불 등")]
+        public Color ParticleColor;
+        public int ParticleCount = 20;
+        [Tooltip("입자가 올라가는 속도 (화면 비율 / 초, 음수면 내려감)")]
+        public float ParticleRise = 0.04f;
+
         /// <summary>
         /// 배경 고르기: 구역 몬스터 전용(가디언 등)이 먼저, 그다음 이 테마 / 층 (층을 정한 것 > Floor 0). 없으면 null
         /// </summary>

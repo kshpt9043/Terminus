@@ -28,6 +28,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 1, g: 0.65, b: 0.35, a: 1}
     GlowIntensity: 0.9
     GlowRadius: 2.2
@@ -40,6 +42,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 1, g: 0.65, b: 0.35, a: 1}
     GlowIntensity: 0.9
     GlowRadius: 2.2
@@ -52,6 +56,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.6, g: 0.9, b: 1, a: 1}
     GlowIntensity: 0.5
     GlowRadius: 2
@@ -64,6 +70,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.6, g: 0.9, b: 1, a: 1}
     GlowIntensity: 0.5
     GlowRadius: 2
@@ -75,3 +83,15 @@ MonoBehaviour:
   ActorLightColor: {r: 1, g: 1, b: 1, a: 1}
   ActorLightIntensity: 1
   BloomIntensity: 0.4
+  LightningBolts: []
+  LightningViewPos: {x: 0.5, y: 0.8}
+  LightningXJitter: 0.15
+  LightningInterval: {x: 4, y: 9}
+  LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
+  LightningIntensity: 1.2
+  PropAnimations: []
+  BaseOverlays: []
+  GlowFlicker: 0.15
+  ParticleColor: {r: 0, g: 0, b: 0, a: 0}
+  ParticleCount: 20
+  ParticleRise: 0.04

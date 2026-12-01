@@ -28,6 +28,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 1, g: 0.45, b: 0.2, a: 1}
     GlowIntensity: 0.5
     GlowRadius: 2
@@ -40,6 +42,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 1, g: 0.45, b: 0.2, a: 1}
     GlowIntensity: 0.5
     GlowRadius: 2
@@ -58,3 +62,9 @@ MonoBehaviour:
   LightningInterval: {x: 4, y: 9}
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 0.9
+  PropAnimations: []
+  BaseOverlays: []
+  GlowFlicker: 0.15
+  ParticleColor: {r: 0, g: 0, b: 0, a: 0}
+  ParticleCount: 20
+  ParticleRise: 0.04

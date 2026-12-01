@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_general_torch_l
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 0a053c0fd095d104ba85db9c0f1d0bd5, type: 3}
+  - {fileID: 21300000, guid: 0ab0f7f640507864eab1fdbf3dcc8363, type: 3}
+  - {fileID: 21300000, guid: 173c737aff97cc44fb60bb902097ee97, type: 3}
+  - {fileID: 21300000, guid: 7006d0ed0f495784e91587bc50b5ce9e, type: 3}
+  - {fileID: 21300000, guid: c45356b37e1a23c44bb2d45a4ebaf503, type: 3}
+  - {fileID: 21300000, guid: 5fc47144e71b9c542ab348acf408739c, type: 3}
+  - {fileID: 21300000, guid: e28be61d5151de84db1168339b10eb96, type: 3}
+  - {fileID: 21300000, guid: 5896c71884d85a64c8ac5db2fb9658b4, type: 3}
+  - {fileID: 21300000, guid: eba118649a2a9994caec5bcb512e7af2, type: 3}
+  - {fileID: 21300000, guid: fdb14a8aab51d73459a00016d0527fdb, type: 3}
+  - {fileID: 21300000, guid: 8c7fcd024139bd14d9874bedde5ab911, type: 3}
+  - {fileID: 21300000, guid: 7f89821f5c6fbde4dbced254dd50a6d6, type: 3}
+  - {fileID: 21300000, guid: 3062addcb1bc97e4080e4c1633b82895, type: 3}
+  - {fileID: 21300000, guid: fd3d5eb138a9b284095c5fdd69cddfe5, type: 3}
+  - {fileID: 21300000, guid: 768625ccd7e6d134d8c1bbf1be957abb, type: 3}
+  - {fileID: 21300000, guid: 1293fd39c0afcc34793697cac4a529e7, type: 3}
+  FramesPerSecond: 12

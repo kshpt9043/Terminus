@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_ov_slime_falls
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 6d7fb001bac827d4788feedec4b92760, type: 3}
+  - {fileID: 21300000, guid: 535e6e3cf0c555941b2278a01dbf95ca, type: 3}
+  - {fileID: 21300000, guid: 9f78c9bd864515040b2f4a00c963496e, type: 3}
+  - {fileID: 21300000, guid: 48369bee1c6d200448896c159f243e49, type: 3}
+  - {fileID: 21300000, guid: 0f45c6498589ecf43a6d2b4b54a463da, type: 3}
+  - {fileID: 21300000, guid: 7637f68f03ac279468e24e3e8bae7424, type: 3}
+  - {fileID: 21300000, guid: 71be07f3253c2454c8510b24a2f69c98, type: 3}
+  - {fileID: 21300000, guid: 2cdd74131d5b6914884955de8fe7fe79, type: 3}
+  - {fileID: 21300000, guid: cc8906add5c56a24aabe224c2456371c, type: 3}
+  FramesPerSecond: 10

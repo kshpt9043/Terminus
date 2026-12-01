@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_king_candle_r
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 9eb874e697231bf4d865ec98185e31f7, type: 3}
+  - {fileID: 21300000, guid: c46532b0bcfacb34aaf9e13f1100773b, type: 3}
+  - {fileID: 21300000, guid: 26f2563d1b2a4b44b9c94c0f75c7bf3b, type: 3}
+  - {fileID: 21300000, guid: ffca9ec2f8e45ce4080ff6b9c3e94147, type: 3}
+  - {fileID: 21300000, guid: cb75e4c4f9c2fc245a9b2a552f17b465, type: 3}
+  - {fileID: 21300000, guid: c9993c68c88b18742a1408f6f194463b, type: 3}
+  - {fileID: 21300000, guid: d6ce6139b5fed294780a6b6658ff5d9c, type: 3}
+  - {fileID: 21300000, guid: f8fa9c97bec28214d81807780bdad754, type: 3}
+  - {fileID: 21300000, guid: 1296b4cd8cf38b34586ec5fd9e916988, type: 3}
+  - {fileID: 21300000, guid: 1be072b90b79ef345aee2edc69cd7c1c, type: 3}
+  - {fileID: 21300000, guid: 932bb13455daf6340b9fc59aabfa821c, type: 3}
+  - {fileID: 21300000, guid: ab84ca90bdff5d14b985edb42b78d1f1, type: 3}
+  - {fileID: 21300000, guid: 3db4a62767ab9b34bb43a4a6f3a9dfc5, type: 3}
+  - {fileID: 21300000, guid: 72c100ea0af965d46b6ae60966a592be, type: 3}
+  - {fileID: 21300000, guid: fe1ae55a107fa2547bf6b39155e4decc, type: 3}
+  - {fileID: 21300000, guid: fb58f8e31e25d2f41bf021ab1d68c7d4, type: 3}
+  FramesPerSecond: 12
