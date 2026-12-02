@@ -12,7 +12,7 @@ ov, props = defaultdict(list), []
 for line in open(os.path.join(HERE, "anim_export.txt"), encoding="utf-8").read().splitlines():
     c = line.split("|")
     if c[0] == "O": ov[c[2]].append(((int(c[3]), int(c[4])), float(c[5]), c[6].split(";")))
-    else: props.append((c[1], float(c[2]), c[3].split(";")))
+    elif c[0] == "P": props.append((c[1], float(c[2]), c[3].split(";")))
 
 def save(frames, ms, name):
     frames[0].save(os.path.join(OUT, f"anim_{name}.webp"), save_all=True, append_images=frames[1:], duration=ms, loop=0, lossless=True)

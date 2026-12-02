@@ -131,10 +131,10 @@
      "tag": "움직임"
     },
     {
-     "src": "slime_guardian/metal_mine.png",
+     "src": "pre:anim_metal_mine.webp",
      "label": "메탈 슬라임 · 은광산 동굴",
      "desc": "차가운 동굴 + 따뜻한 랜턴",
-     "tag": "mon_metalslime"
+     "tag": "mon_metalslime · 움직임"
     },
     {
      "src": "pre:anim_acid_sewer.webp",
