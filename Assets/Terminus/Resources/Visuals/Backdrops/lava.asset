@@ -68,21 +68,7 @@ MonoBehaviour:
   LightningInterval: {x: 4, y: 9}
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
-  Spawns:
-  - OnlyBase: 1
-    PixelMin: {x: 100, y: 198}
-    PixelMax: {x: 560, y: 206}
-    Flipbook: {fileID: 11400000, guid: eb8db7bd5fc794944899bbeee41985b4, type: 2}
-    Color: {r: 1, g: 0.6, b: 0.25, a: 1}
-    Count: 5
-    Interval: {x: 0.8, y: 2.5}
-  - OnlyBase: 2
-    PixelMin: {x: 350, y: 198}
-    PixelMax: {x: 540, y: 218}
-    Flipbook: {fileID: 11400000, guid: eb8db7bd5fc794944899bbeee41985b4, type: 2}
-    Color: {r: 1, g: 0.6, b: 0.25, a: 1}
-    Count: 5
-    Interval: {x: 0.6, y: 2}
+  Spawns: []
   PropAnimations:
   - {fileID: 11400000, guid: 07462af25bc4fc74987fa2038cb838f5, type: 2}
   - {fileID: 11400000, guid: 85c314f964feddb4ba7062806d6266e8, type: 2}

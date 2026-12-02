@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_jelly_lake_a3
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 51d4f41fcc404774185bf73190535a13, type: 3}
+  - {fileID: 21300000, guid: 581c589d7c83af445bba55c58481ece3, type: 3}
+  - {fileID: 21300000, guid: 7e24d7e96e3c3104fb747b7117cc3568, type: 3}
+  - {fileID: 21300000, guid: 2d08fbb1d2e6b3d498f91c9a82f0824f, type: 3}
+  - {fileID: 21300000, guid: 6c3551a4dbed89c47a10941072ca12cd, type: 3}
+  - {fileID: 21300000, guid: 155d99d8d60b60a4aa0b02ad6d631ab3, type: 3}
+  - {fileID: 21300000, guid: 3cbcf168e1aab3d4da344d62c0de2655, type: 3}
+  - {fileID: 21300000, guid: 87a5121aefd0cb44a9b959835f4774a0, type: 3}
+  - {fileID: 21300000, guid: 1bf13ae8f6a2b9544af4d560bde7132d, type: 3}
+  - {fileID: 21300000, guid: e61287521b7d1b54aa25aba8121aa48b, type: 3}
+  - {fileID: 21300000, guid: ada7efa5eb3992e4696224bfee5dd6ce, type: 3}
+  - {fileID: 21300000, guid: b795b1429541b2145b9f58ae2fc5a55a, type: 3}
+  - {fileID: 21300000, guid: e4a0d11c2e5b7ba478f94c2f1c89e4c2, type: 3}
+  - {fileID: 21300000, guid: e4400ba6aef04b943ad1e7996e9d19b7, type: 3}
+  - {fileID: 21300000, guid: 80378fda67688ee42972b28fbb43b99c, type: 3}
+  - {fileID: 21300000, guid: 3cf0ca05a98cefc4eb3fa6e7b797802c, type: 3}
+  - {fileID: 21300000, guid: 08f1f80caf4f28c4f828ad6c5f8f4885, type: 3}
+  - {fileID: 21300000, guid: 89c6835cecbd45e41a853d6c250243d7, type: 3}
+  - {fileID: 21300000, guid: 5fc55c6cfcff5214ab089a9c27662ffe, type: 3}
+  - {fileID: 21300000, guid: a609b1fe15184ee4e9eb1cf6159700f7, type: 3}
+  - {fileID: 21300000, guid: cbbf058ab168c7348be26e9e2f8ede6d, type: 3}
+  - {fileID: 21300000, guid: 5d12f9a5205d3e24fa9e01e87dcca5a4, type: 3}
+  - {fileID: 21300000, guid: 112a9694014e23c4ca2ae685b12c10a7, type: 3}
+  - {fileID: 21300000, guid: db01985b3976f7847a9770e777687032, type: 3}
+  FramesPerSecond: 16

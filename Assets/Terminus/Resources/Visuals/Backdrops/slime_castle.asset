@@ -107,7 +107,6 @@ MonoBehaviour:
   Spawns: []
   PropAnimations:
   - {fileID: 11400000, guid: 78a1544dcea95c749a706ce02ead229a, type: 2}
-  - {fileID: 11400000, guid: 752fa3d0a5a784a4cb729cdd12fc9fac, type: 2}
   BaseOverlays: []
   GlowFlicker: 0.15
   ParticleColor: {r: 0, g: 0, b: 0, a: 0}

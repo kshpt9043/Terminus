@@ -102,34 +102,18 @@ MonoBehaviour:
   LightningInterval: {x: 4, y: 9}
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
-  Spawns:
-  - OnlyBase: 2
-    PixelMin: {x: 35, y: 175}
-    PixelMax: {x: 185, y: 212}
-    Flipbook: {fileID: 11400000, guid: eb8db7bd5fc794944899bbeee41985b4, type: 2}
-    Color: {r: 1, g: 0.55, b: 0.25, a: 1}
-    Count: 2
-    Interval: {x: 0.8, y: 2.5}
-  - OnlyBase: 2
-    PixelMin: {x: 250, y: 175}
-    PixelMax: {x: 405, y: 212}
-    Flipbook: {fileID: 11400000, guid: eb8db7bd5fc794944899bbeee41985b4, type: 2}
-    Color: {r: 1, g: 0.55, b: 0.25, a: 1}
-    Count: 2
-    Interval: {x: 0.8, y: 2.5}
-  - OnlyBase: 2
-    PixelMin: {x: 475, y: 175}
-    PixelMax: {x: 640, y: 212}
-    Flipbook: {fileID: 11400000, guid: eb8db7bd5fc794944899bbeee41985b4, type: 2}
-    Color: {r: 1, g: 0.55, b: 0.25, a: 1}
-    Count: 2
-    Interval: {x: 0.8, y: 2.5}
+  Spawns: []
   PropAnimations:
   - {fileID: 11400000, guid: e883bdc356345f0429f2b81f64255339, type: 2}
   - {fileID: 11400000, guid: 8a51fabf3d29abd4b8b28b058fb1aa9c, type: 2}
   - {fileID: 11400000, guid: 3c44b368019d395498ea230f01a66eb0, type: 2}
   - {fileID: 11400000, guid: 509944041ad7abf4096fe2c0d4b6f761, type: 2}
-  BaseOverlays: []
+  BaseOverlays:
+  - OnlyBase: 1
+    Pixel: {x: 304, y: 108}
+    Flipbook: {fileID: 11400000, guid: bb2643213616c1643bdd585d7ee00841, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
   GlowFlicker: 0.25
   ParticleColor: {r: 0, g: 0, b: 0, a: 0}
   ParticleCount: 20
