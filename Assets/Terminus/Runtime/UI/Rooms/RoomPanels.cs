@@ -3,6 +3,7 @@
 //  - 보상 / 휴식 / 이벤트(퀘스트 방 포함) / 상점: UILayer.RoomPanel
 //  - 구출 투표: UILayer.Rescue (방 패널 위)
 // 내가 그 구역을 떠나면 (지도로 / 다른 구역) 그 구역의 패널은 닫음. Detach() 는 전부 닫고 알림을 무시
+// 다른 구역을 관전하는 동안은 내 구역 패널(구출 빼고)을 숨김 (SetSpectating. 패널이 화면을 덮어 관전 화면이 안 보였음, 12-02)
 using Terminus.Game.Client;
 using Terminus.Game.Net;
 using Terminus.UI.Common;
@@ -23,6 +24,7 @@ namespace Terminus.UI.Rooms
 
         static bool _hooked;
         static bool _attached;
+        static bool _spectating;
         static Open _reward, _rest, _event, _shop, _rescue;
 
         public static void Attach()
@@ -61,7 +63,20 @@ namespace Terminus.UI.Rooms
         {
             _hooked = false;
             _attached = false;
+            _spectating = false;
             _reward = _rest = _event = _shop = _rescue = null;
+        }
+
+        /// <summary>다른 구역을 보는 중이면 내 구역 패널(보상 / 휴식 / 이벤트 / 상점)을 숨김. 내 구역으로 돌아오면 다시 보임 (상태는 그대로)</summary>
+        public static void SetSpectating(bool spectating)
+        {
+            if (_spectating == spectating) return;
+            _spectating = spectating;
+            foreach (var open in new[] { _reward, _rest, _event, _shop })
+            {
+                if (open?.Widget != null) UiStyle.SetShown(open.Widget, !spectating);
+            }
+            if (spectating) UiTooltip.Hide();
         }
 
         static void CloseAll()
@@ -86,6 +101,7 @@ namespace Terminus.UI.Rooms
             var open = new Open { Widget = widget, TiedToArea = tiedToArea };
             var me = ClientState.Me;
             if (me != null) open.AreaIndex = me.AreaIndex;
+            if (tiedToArea && _spectating) UiStyle.SetShown(widget, false);
             UIRoot.Instance?.Show(layer, widget);
             return open;
         }

@@ -6,7 +6,7 @@
 //   Vignette (T_Map_Vignette, 화면 전체, 클릭 통과)
 //   MapTopBar (위, 높이 64)
 //   HintBox (왼쪽 아래 28 / 28): HintText 15 #E8DFCB "다음 방을 고르세요" (+ 퀘스트 한 줄, 툴팁) / HintSubText 13 #A89F8C (위 6)
-//   RelicBar (오른쪽 아래 28 / 28. WBP 에 없어서 C++ 이 만들던 것)
+//   RelicBar (오른쪽 위, 상단바 아래. WBP 에 없어서 C++ 이 만들던 것. 언리얼은 오른쪽 아래)
 // 던전 구역에 들어가면(그 구역을 보면) 화면째 숨기고, 지도로 돌아오면 다시 보임 (위젯은 그대로라 스크롤 위치도 유지)
 //
 // 언리얼 ATerminusPlayerController 가 띄우던 것도 여기서:
@@ -124,11 +124,11 @@ namespace Terminus.UI.Dungeon
             _hintSubText.style.marginTop = 6f;
             hintBox.Add(_hintSubText);
 
-            // 보유 유물 줄. 전투 HUD 와 같은 자리(오른쪽 아래)
+            // 보유 유물 줄. 오른쪽 위 상단바 아래 (전투 HUD 도 오른쪽 위, 12-02 피드백)
             _relicBar = new RelicBarWidget();
             _relicBar.style.position = Position.Absolute;
             _relicBar.style.right = 28f;
-            _relicBar.style.bottom = 28f;
+            _relicBar.style.top = RoomTopBarWidget.BarHeight + 16f;
             _mapScreen.Add(_relicBar);
 
             // ---- 다른 레이어에 붙는 화면들 (붙을 때 / 떨어질 때 같이)
@@ -222,7 +222,7 @@ namespace Terminus.UI.Dungeon
             NetBus.On<ShowEventMsg>(_ => _current?.SetRoomPanel(EventPanel, true));
             NetBus.On<CloseEventMsg>(_ => _current?.SetRoomPanel(EventPanel, false));
             NetBus.On<ShowShopMsg>(_ => _current?.SetRoomPanel(ShopPanel, true));
-            NetBus.On<CloseShopMsg>(_ => _current?.SetRoomPanel(ShopPanel, false));
+            NetBus.On<CloseShopMsg>(_ => _current?.OnShopClosed());
         }
 
         // ------------------------------------------------------------ 갱신 (스냅샷이 바뀔 때)
@@ -238,11 +238,18 @@ namespace Terminus.UI.Dungeon
             {
                 _lastMyArea = myArea;
                 AreaView.SpectateArea = -1;
+                _shopLeft = false;
             }
 
+            // 다른 구역을 관전하는 중이면 내 방 패널 / 방 상단바를 숨김 (휴식 / 이벤트 / 상점 화면이 관전 화면을 덮음)
+            bool spectating = AreaView.SpectateArea >= 0 && AreaView.SpectateArea != myArea;
+            RoomPanels.SetSpectating(spectating);
+
             // 구역 진입 / 복귀에 맞춰 지도 화면째 숨기기
+            // 상점을 먼저 나왔으면 (동료가 아직 쇼핑 중이거나 다른 방이 안 끝남) 빈 상점 방 대신 지도에서 기다림 (12-02 피드백)
             var shown = AreaView.ShownArea;
-            bool viewingArea = shown != null && shown.bInUse;
+            bool waitingOutsideShop = !spectating && _shopLeft && shown != null && shown.Room != null && shown.Room.Type == RoomType.STORE;
+            bool viewingArea = shown != null && shown.bInUse && !waitingOutsideShop;
             if (viewingArea == _mapShown)
             {
                 _mapShown = !viewingArea;
@@ -386,6 +393,15 @@ namespace Terminus.UI.Dungeon
         const int RestPanel = 0, EventPanel = 1, ShopPanel = 2;
 
         bool _panelSeenInArea;
+        bool _shopLeft;   // 내가 상점을 나옴 (구역이 끝날 때까지 지도에서 기다림)
+
+        void OnShopClosed()
+        {
+            SetRoomPanel(ShopPanel, false);
+            if (ClientState.MyArea == null) return;
+            _shopLeft = true;
+            Refresh();
+        }
 
         void SetRoomPanel(int kind, bool open)
         {
@@ -407,7 +423,8 @@ namespace Terminus.UI.Dungeon
                 _panelSeenInArea = false;
             }
 
-            bool wanted = _restOpen || _eventOpen || _shopOpen;
+            bool spectating = AreaView.SpectateArea >= 0 && ClientState.Me != null && AreaView.SpectateArea != ClientState.Me.AreaIndex;
+            bool wanted = (_restOpen || _eventOpen || _shopOpen) && !spectating;
             if (wanted && _roomTopBar.parent == null) UIRoot.Instance?.Show(UILayer.RoomTopBar, _roomTopBar);
             else if (!wanted && _roomTopBar.parent != null) _roomTopBar.RemoveFromHierarchy();
         }

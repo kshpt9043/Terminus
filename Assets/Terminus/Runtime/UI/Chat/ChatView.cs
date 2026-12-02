@@ -417,7 +417,7 @@ namespace Terminus.UI.Chat
             // 줄 하나 = 금빛 깜빡임용 바탕 + [시간][태그][이름: ][내용]
             var line = new VisualElement { pickingMode = PickingMode.Ignore };
             line.style.flexDirection = FlexDirection.Row;
-            line.style.alignItems = Align.Center;
+            line.style.alignItems = Align.FlexStart;   // 긴 말이 여러 줄이 되면 시간 / 이름은 첫 줄에
             line.style.paddingLeft = 4f;
             line.style.paddingRight = 4f;
             line.style.marginLeft = -4f;
@@ -436,10 +436,11 @@ namespace Terminus.UI.Chat
                 block.style.flexShrink = 0;
                 if (fill)
                 {
-                    // 남은 폭에 맞춰 줄고 넘치면 … (언리얼 Fill + Ellipsis). 인라인 flexShrink 0 이 USS 를 이기므로 여기서 직접
+                    // 남은 폭에 맞춰 줄고 넘치면 다음 줄로 (… 로 잘리면 못 읽음). 인라인 flexShrink 0 / NoWrap 이 USS 를 이기므로 여기서 직접
                     block.AddToClassList("ct-line-fill");
                     block.style.flexShrink = 1;
                     block.style.minWidth = 0;
+                    block.style.whiteSpace = WhiteSpace.Normal;
                 }
                 line.Add(block);
                 return block;

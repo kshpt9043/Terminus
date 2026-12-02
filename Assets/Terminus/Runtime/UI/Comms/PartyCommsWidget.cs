@@ -37,7 +37,7 @@ namespace Terminus.UI.Comms
         // 머리 위 표시를 머리보다 얼마나 더 위에 둘지 (화면 px). 몬스터 행동 예고 글자 위로 올리려고
         public float HeadScreenOffset = 30f;
 
-        // 재촉 버튼 위치 (화면 오른쪽 아래 기준). 전투 HUD 의 턴 종료 / 유물 줄 위
+        // 재촉 버튼 위치 (화면 오른쪽 아래 기준). 전투 HUD 의 턴 종료 위 (유물 줄은 오른쪽 위로 옮김)
         public Vector2 NudgeButtonPosition = new Vector2(-24f, -200f);
 
         public int FontSize = 15;
@@ -426,6 +426,31 @@ namespace Terminus.UI.Comms
             if (Now < _nextNudgeTime) return;
             _nextNudgeTime = Now + NudgeCooldown;
             NetBus.Request(new NudgeReq());
+
+            // 누른 사람에게도 눈에 띄게 (12-02 피드백: 눌러도 아무 반응이 없어 보임): 알림 글 + 채팅 한 줄 + 버튼 튕김
+            var names = string.Join(", ", FindNudgeTargets().Select(id => ClientState.NameOf(id)));
+            var text = string.IsNullOrEmpty(names) ? "재촉을 보냈습니다" : $"{names} 님을 재촉했습니다";
+            ShowToast(text);
+            ChatView.AddLocal(new ChatMsg { bSystem = true, Text = text });
+            _nudgeButton.style.scale = new Scale(new Vector3(1.25f, 1.25f, 1f));
+            _nudgeButton.schedule.Execute(() => _nudgeButton.style.scale = new Scale(Vector3.one)).StartingIn(150);
+        }
+
+        /// <summary>재촉 받을 사람 (내 구역 플레이어 턴, 나는 할 게 없고 상대는 아직 안 끝냄). 서버 판정 PartyCommsRules.GetNudgeTargets 를 스냅샷으로</summary>
+        List<ulong> FindNudgeTargets()
+        {
+            var targets = new List<ulong>();
+            var area = AreaView.ShownArea;
+            var myArea = ClientState.MyArea;
+            ulong me = ClientState.MyId;
+            if (area == null || myArea == null || area.AreaIndex != myArea.AreaIndex || area.Phase != "PlayerTurn" || !area.Occupants.Contains(me)) return targets;
+            bool meWaiting = area.EndedTurn.Contains(me) || !IsTurnOf(area, me) || !IsAlivePlayer(me);
+            if (!meWaiting) return targets;
+            foreach (var other in area.Occupants)
+            {
+                if (other != me && IsTurnOf(area, other) && !area.EndedTurn.Contains(other) && IsAlivePlayer(other)) targets.Add(other);
+            }
+            return targets;
         }
 
         // ------------------------------------------------------------ 매 틱: 머리 위 표시 / 재촉 버튼 / 알림
@@ -558,26 +583,7 @@ namespace Terminus.UI.Comms
         void UpdateNudgeButton()
         {
             // 내 구역의 플레이어 턴이고, 나는 할 게 없는데(끝냈거나 상대 편 차례이거나 쓰러짐) 아직 안 끝낸 사람이 있을 때
-            bool show = false;
-            var area = AreaView.ShownArea;
-            var myArea = ClientState.MyArea;
-            ulong me = ClientState.MyId;
-            if (area != null && myArea != null && area.AreaIndex == myArea.AreaIndex && area.Phase == "PlayerTurn" && area.Occupants.Contains(me))
-            {
-                bool meWaiting = area.EndedTurn.Contains(me) || !IsTurnOf(area, me) || !IsAlivePlayer(me);
-                if (meWaiting)
-                {
-                    foreach (var other in area.Occupants)
-                    {
-                        if (other == me) continue;
-                        if (IsTurnOf(area, other) && !area.EndedTurn.Contains(other) && IsAlivePlayer(other))
-                        {
-                            show = true;
-                            break;
-                        }
-                    }
-                }
-            }
+            bool show = FindNudgeTargets().Count > 0;
 
             UiStyle.SetShown(_nudgeButton, show);
             if (!show) return;

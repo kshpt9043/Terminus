@@ -138,6 +138,7 @@ namespace Terminus.Game
             _floor.RequestPlayerCountRefresh = () => _floor.RefreshPlayerCount(_session.Run.PartySize, _players.Values.Count(p => p.bConnected));
             _floor.MapGenerated += rooms =>
             {
+                ApplyDevRoomTypes(rooms);
                 _session.Run.SetRooms(rooms);
                 _lastMapJson = "";
             };
@@ -146,6 +147,26 @@ namespace Terminus.Game
             _floor.SystemNotice += text => _session.SystemChat(text);
             _floor.BetrayalRequested += OnBetrayalRequested;
             _floor.RunEnded += OnRunEnded;
+        }
+
+        // 개발 빌드 전용: -devrooms MONSTER,BREAK,EVENT,STORE -> 보스 방 빼고 줄마다 왼쪽부터 이 순서로 방 종류를 덮어씀 (휴식 / 이벤트 / 상점을 바로 시험)
+        static void ApplyDevRoomTypes(List<RoomNode> rooms)
+        {
+            if (!Debug.isDebugBuild) return;
+            var arg = LaunchOptions.Get("-devrooms");
+            if (string.IsNullOrWhiteSpace(arg)) return;
+            var types = new List<RoomType>();
+            foreach (var s in arg.Split(','))
+            {
+                if (System.Enum.TryParse(s.Trim(), true, out RoomType t)) types.Add(t);
+            }
+            if (types.Count == 0) return;
+            foreach (var row in rooms.Where(r => r.Type != RoomType.BOSS).GroupBy(r => r.Row))
+            {
+                int i = 0;
+                foreach (var room in row.OrderBy(r => r.Col)) room.Type = types[i++ % types.Count];
+            }
+            Debug.Log("[Dev] 방 종류 덮어씀: " + arg);
         }
 
         void BuildAreas()
