@@ -3,8 +3,8 @@
 //   [칸] (유물 / 스킬 후보일 때, Style.ShowItemSlot)
 //   설명 (14 본문)
 //   아래 한 줄 (13 흐림)
-// 판 #1B1E25 + 1px #3A3F4A, 안쪽 20. 호버 #2E333D + 어두운 금, 눌림 #23272E + 금. 비어 있는 줄은 숨김
-// 상태(SetState): Selected 금 2px + 제목 밝은 금 + 아래 줄 초록 / Highlight 밝은 금 2px + #2E333D / Danger 경고 2px
+// 판 #18172A + 1px #3E3C5C, 안쪽 20. 호버 #2E2D44 + 어두운 금, 눌림 #1F1E33 + 금. 비어 있는 줄은 숨김
+// 상태(SetState): Selected 금 2px + 제목 밝은 금 + 아래 줄 초록 / Highlight 밝은 금 2px + #2E2D44 / Danger 경고 2px
 // SetItem 으로 유물 / 스킬을 주면 카드에 올렸을 때 그 설명 툴팁이 뜸
 //
 //   var c = new ChoiceCardWidget(); c.SetTexts("휴식", "체력을 30% 회복합니다"); c.Chosen += _ => NetBus.Request(...);
@@ -33,7 +33,7 @@ namespace Terminus.UI.Common
         public bool CenterText = false;       // WBP 는 왼쪽 정렬, C++ 기본 모양은 가운데
         public float PaddingH = 20f;
         public float PaddingV = 20f;
-        public Color? NormalColor = null;     // null = #1B1E25 (호버 / 눌림 색도 테마대로)
+        public Color? NormalColor = null;     // null = #18172A (호버 / 눌림 색도 테마대로)
         public bool ShowItemSlot = false;     // SetItem 때 칸 아이콘도 보이기 (C++ 기본 모양). WBP 는 툴팁만
     }
 
@@ -150,8 +150,8 @@ namespace Terminus.UI.Common
             UiStyle.Padding(this, style.PaddingH, style.PaddingV);
             this.style.backgroundColor = style.NormalColor.HasValue ? new StyleColor(style.NormalColor.Value) : new StyleColor(StyleKeyword.Null);
 
-            _titleText.style.fontSize = style.TitleSize;
-            _descText.style.fontSize = style.DescSize;
+            UiFont.Apply(_titleText, style.TitleSize);
+            UiFont.Apply(_descText, style.DescSize);
             var align = style.CenterText ? TextAnchor.UpperCenter : TextAnchor.UpperLeft;
             _titleText.style.unityTextAlign = align;
             _descText.style.unityTextAlign = align;

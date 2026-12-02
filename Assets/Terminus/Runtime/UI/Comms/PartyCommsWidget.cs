@@ -498,7 +498,7 @@ namespace Terminus.UI.Comms
 
                 // 말풍선 (판 + 테두리, 본문 글자)
                 var bubble = new VisualElement { pickingMode = PickingMode.Ignore };
-                bubble.style.backgroundColor = UiColor.Hex("1B1E25", 0.95f);
+                bubble.style.backgroundColor = UiColor.Hex("18172A", 0.95f);
                 UiStyle.Border(bubble, 1f, UiColor.Line);
                 UiStyle.Padding(bubble, 10f, 4f);
                 bubble.style.marginTop = 1f;

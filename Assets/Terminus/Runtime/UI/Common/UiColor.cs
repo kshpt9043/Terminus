@@ -41,12 +41,12 @@ namespace Terminus.UI.Common
         // ------------------------------------------------------------ 팔레트 (스타일 가이드 보드. "이 값만 사용")
 
         // 배경 / 판
-        public static readonly Color Inset = Hex("111317");        // 칸 안쪽 / 빈 칸
-        public static readonly Color Board = Hex("1B1E25");        // 기본 판 / 툴팁
-        public static readonly Color Section = Hex("23272E");      // 섹션
-        public static readonly Color Card = Hex("262A32");         // 칸 / 카드
-        public static readonly Color Disabled = Hex("2E333D");     // 비활성 / 호버 바탕
-        public static readonly Color Line = Hex("3A3F4A");         // 테두리
+        public static readonly Color Inset = Hex("0F0E1D");        // 칸 안쪽 / 빈 칸
+        public static readonly Color Board = Hex("18172A");        // 기본 판 / 툴팁
+        public static readonly Color Section = Hex("1F1E33");      // 섹션
+        public static readonly Color Card = Hex("26253C");         // 칸 / 카드
+        public static readonly Color Disabled = Hex("2E2D44");     // 비활성 / 호버 바탕
+        public static readonly Color Line = Hex("3E3C5C");         // 테두리
 
         // 글자
         public static readonly Color TextBody = Hex("ECE3CF");     // 본문
@@ -72,6 +72,6 @@ namespace Terminus.UI.Common
         // 배경
         public static readonly Color Dim = new Color(0f, 0f, 0f, 0.7f);
         public static readonly Color DimStrong = new Color(0f, 0f, 0f, 0.8f);
-        public static readonly Color Window = Hex("111317", 0.98f);
+        public static readonly Color Window = Hex("0F0E1D", 0.98f);
     }
 }

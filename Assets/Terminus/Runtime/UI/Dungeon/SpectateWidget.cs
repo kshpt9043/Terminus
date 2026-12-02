@@ -4,7 +4,7 @@
 //  - 보던 구역이 끝나거나 내가 다시 싸워야 하면 내 구역으로 돌아옴
 // 판단 규칙 = Core DungeonAreaManager.GetSpectatableAreas 를 스냅샷(ClientState.Areas / Party)으로 (클라엔 구역 관리자가 없음)
 //
-// WBP 구조: RootBox > SpectateBar (위 70, 가운데; #1B1E25 90% + 1px #3A3F4A, 안쪽 12 / 6) > BarRow (안쪽 12 / 6)
+// WBP 구조: RootBox > SpectateBar (위 70, 가운데; #18172A 90% + 1px #3E3C5C, 안쪽 12 / 6) > BarRow (안쪽 12 / 6)
 //   LabelText "관전" 16 #C9A45C (오른쪽 10) / ButtonBox (가로, 버튼 좌우 4)
 using System;
 using System.Collections.Generic;

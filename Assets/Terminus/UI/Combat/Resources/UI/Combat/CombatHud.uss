@@ -14,9 +14,9 @@
     top: 24px;
     padding: 10px 18px 10px 18px;
     background-color: rgba(26, 24, 32, 0.82);   /* (0.010330, 0.009134, 0.014444, 0.82) */
-    border-width: 1px;
+    border-width: 3px;
     border-color: #3A3542;                       /* (0.042311, 0.035601, 0.054480) */
-    border-radius: 2px;
+    border-radius: 0;
 }
 
 /* ================================================================ [3] PhaseBand (위 가운데 760x64, 위 20) */
@@ -57,9 +57,9 @@
     bottom: 28px;
     padding: 14px;
     background-color: rgba(23, 21, 29, 0.84);   /* (0.008568, 0.007499, 0.012286, 0.84) */
-    border-width: 1px;
+    border-width: 3px;
     border-color: #3A3542;
-    border-radius: 2px;
+    border-radius: 0;
 }
 .ch-skillrow { flex-direction: row; align-items: center; }
 .ch-skillrow--second { margin-top: 12px; }
@@ -107,8 +107,8 @@
     top: -8px;
     width: 24px;
     height: 24px;
-    border-radius: 12px;
-    border-width: 2px;
+    border-radius: 0;
+    border-width: 3px;
     border-color: #0E0D12;
     align-items: center;
     justify-content: center;
@@ -237,7 +237,7 @@
     height: 7px;
     margin-top: 1px;
     background-color: #120F16;
-    border-width: 1px;
+    border-width: 3px;
     border-color: #000000;
 }
 .ch-tag-bar__chip {
@@ -298,7 +298,7 @@
     align-items: center;
     padding: 4px 9px 4px 9px;
     background-color: rgba(10, 9, 14, 0.75);
-    border-width: 1px;
+    border-width: 3px;
     border-color: rgba(232, 223, 203, 0.18);
 }
 .ch-tag-intent__icon {
@@ -314,14 +314,14 @@
 .ch-tag-ready {
     padding: 2px 8px 2px 8px;
     background-color: rgba(22, 40, 22, 0.85);    /* 선형 (0.008, 0.021, 0.008, 0.85) */
-    border-width: 1px;
+    border-width: 3px;
     border-color: #5FC45A;
 }
 
 /* 대상 선택 칸: 캐릭터 둘레 금 테두리 2px, 마우스 올리면 밝은 금 3px. 속은 비움 */
 .ch-target {
     position: absolute;
-    border-width: 2px;
+    border-width: 3px;
     border-color: #FFEDA0;
     background-color: rgba(255, 237, 160, 0.06);
 }
@@ -343,7 +343,7 @@
     max-width: 320px;
     padding: 12px 14px 12px 14px;
     background-color: rgba(23, 20, 28, 0.96);
-    border-width: 1px;
+    border-width: 3px;
     border-color: rgba(201, 165, 90, 0.6);
 }
 .ch-card__body {

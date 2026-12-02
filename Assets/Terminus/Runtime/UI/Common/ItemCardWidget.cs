@@ -117,7 +117,7 @@ namespace Terminus.UI.Common
         public void SetCaptionStyle(float width, int fontSize, Color color)
         {
             if (width > 0f) _captionText.style.width = width;
-            _captionText.style.fontSize = fontSize;
+            UiFont.Apply(_captionText, fontSize);
             _captionText.style.color = color;
         }
     }

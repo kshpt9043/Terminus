@@ -3,8 +3,8 @@
 //
 //  - 아이콘 (없으면 이름 앞 두 글자) + 이름 (SetShowName 으로 숨김)
 //  - 유물 / 스킬: 아이콘을 칸에 맞는 정사각형으로 크게, 이름은 10px. 이름이 보이면 칸을 100x128 이상으로 키움
-//  - 판 #262A32(95%) + 1px #3A3F4A 테두리, 위쪽 4px 띠 색: 유물은 등급, 스킬은 공격 / 방어 / 특수
-//    호버면 #A8894A 테두리 + #2E333D 바탕, 선택(SetSelected)이면 금 2px 테두리
+//  - 판 #26253C(95%) + 1px #3E3C5C 테두리, 위쪽 4px 띠 색: 유물은 등급, 스킬은 공격 / 방어 / 특수
+//    호버면 #A8894A 테두리 + #2E2D44 바탕, 선택(SetSelected)이면 금 2px 테두리
 //  - 마우스를 올리면 툴팁 (스킬 = SkillTooltipWidget, 유물 = RelicTooltipWidget)
 //  - 아이콘만 모드(SetIconOnly): 이름 / 테두리 / 바탕을 숨기고 아이콘만 (선택 강조는 보임). 정보는 툴팁으로 (상점)
 //  - SetUsable(false) 면 눌리지 않고 흐려짐 (전투 비용 부족, 다른 직업 유물). 빈 칸은 항상 안 눌림
@@ -42,7 +42,7 @@ namespace Terminus.UI.Common
         public static readonly Color EmptyColor = UiColor.Inset;
         /// <summary>선택 테두리 색</summary>
         public static readonly Color SelectedColor = UiColor.Gold;
-        /// <summary>WBP Background BrushColor (0.019382, 0.023153, 0.031896, 0.95) = #262A32 95%</summary>
+        /// <summary>WBP Background BrushColor (0.019382, 0.023153, 0.031896, 0.95) = #26253C 95%</summary>
         public static readonly Color BackgroundColor = UiColor.FromLinear(0.019382f, 0.023153f, 0.031896f, 0.95f);
 
         readonly VisualElement _frame;
@@ -292,7 +292,7 @@ namespace Terminus.UI.Common
             bool nameShown = NameShown;
 
             UiStyle.SetShown(_name, nameShown);
-            _name.style.fontSize = item ? ItemNameFontSize : EmptyNameFontSize;
+            UiFont.Apply(_name, item ? ItemNameFontSize : EmptyNameFontSize);
             _name.style.height = item ? new StyleLength(NameReserve) : new StyleLength(StyleKeyword.Auto);
             _name.style.marginTop = item ? IconPadding : 4f;
 

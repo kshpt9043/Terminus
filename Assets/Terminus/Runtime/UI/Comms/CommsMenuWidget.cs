@@ -4,9 +4,9 @@
 // - ESC / 메뉴 밖 클릭이면 닫힘 (PartyCommsWidget 이 판단)
 //
 // 화면 전체를 덮는 요소지만 바탕은 클릭을 통과시키고 목록만 클릭을 받음. C++ 만으로 모양을 만든 위젯 (WBP 는 빈 캔버스)
-//   판: #1B1E25 + 1px #3A3F4A, 안쪽 10 / 8
+//   판: #18172A + 1px #3E3C5C, 안쪽 10 / 8
 //   제목: FontSize - 3, 금, 굵게 (아래 6)
-//   항목: 평평한 카드 버튼 (#262A32, 안쪽 10 / 5), 최소 폭 170, "1. 문구" FontSize 본문색 왼쪽 정렬, 사이 4
+//   항목: 평평한 카드 버튼 (#26253C, 안쪽 10 / 5), 최소 폭 170, "1. 문구" FontSize 본문색 왼쪽 정렬, 사이 4
 using System;
 using System.Collections.Generic;
 using Terminus.UI.Common;

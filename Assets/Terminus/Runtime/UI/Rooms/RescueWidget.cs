@@ -39,7 +39,7 @@ namespace Terminus.UI.Rooms
             dim.AddToClassList("rescue-dim");
             Add(dim);
 
-            // [2] RescuePanel (가운데, 여백 30 / 24, #1B1E25 + #3A3F4A 테두리, 모서리 6)
+            // [2] RescuePanel (가운데, 여백 30 / 24, #18172A + #3E3C5C 테두리, 모서리 6)
             var panel = new VisualElement { name = "RescuePanel" };
             panel.AddToClassList("rescue-panel");
             Add(panel);

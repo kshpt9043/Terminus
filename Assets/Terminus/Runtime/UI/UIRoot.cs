@@ -33,7 +33,29 @@ namespace Terminus.UI
         void OnEnable()
         {
             _document = GetComponent<UIDocument>();
+            ApplyPixelScale();
             BuildLayers();
+        }
+
+        void Update()
+        {
+            if (Screen.height != _scaledHeight) ApplyPixelScale();
+        }
+
+        // 픽셀 UI 배율 (2026-12-02 결정): 화면은 1920x1080 단위로 짜여 있고, 디자인 1픽셀 = 1080p 에서 3 단위
+        // -> 배율을 1/3 단계로 내림해서 디자인 1픽셀이 늘 정수 화면 픽셀이 되게: 1080p 1, 720p 0.667, 1440p 1.333, 4K 2
+        // (예전 Scale With Screen Size 는 900p 에서 0.83 처럼 어중간한 배율이 나와 픽셀이 뭉개짐. 지금은 900p 도 0.667)
+        public static float PixelScale(int screenHeight) => Mathf.Max(1, screenHeight / 360) / 3f;
+
+        int _scaledHeight = -1;
+
+        void ApplyPixelScale()
+        {
+            _scaledHeight = Screen.height;
+            var settings = _document != null ? _document.panelSettings : null;
+            if (settings == null) return;
+            settings.scaleMode = PanelScaleMode.ConstantPixelSize;
+            settings.scale = PixelScale(Screen.height);
         }
 
         void OnDestroy()

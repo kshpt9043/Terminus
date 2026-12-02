@@ -19,7 +19,7 @@ namespace Terminus.UI.Menu
         const int Columns = 6;
         const int MinSlots = 24;
 
-        // WBP GridBox 판 (0.005605,0.006512,0.008568 = #111317) / DetailBox 판 (#1B1E25)
+        // WBP GridBox 판 (0.005605,0.006512,0.008568 = #0F0E1D) / DetailBox 판 (#18172A)
         static readonly Color GridFill = UiColor.FromLinear(0.005605f, 0.006512f, 0.008568f);
 
         readonly Label _gold;

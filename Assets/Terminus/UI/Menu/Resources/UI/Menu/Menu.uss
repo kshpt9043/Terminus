@@ -15,20 +15,18 @@
     border-width: 0;
     border-radius: 0;
     background-color: rgba(0, 0, 0, 0);
-    background-image: resource("UI/Textures/KSH/Asset/T_UI_Btn_Hex");
-    -unity-slice-left: 29;
-    -unity-slice-right: 29;
-    -unity-slice-top: 0;
-    -unity-slice-bottom: 0;
+    /* 픽셀 판 (흰 판 + 색조). 계단 모서리 + 3단 테두리 + 아래 2px 그림자 */
+    background-image: resource("UI/Pixel/Frames/plate");
+    -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 4; -unity-slice-bottom: 6; -unity-slice-scale: 3px;
     color: var(--t-text-body);
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Bold.ttf");
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     -unity-text-align: middle-center;
     white-space: nowrap;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
     transition-duration: 0s;
 }
 .tm-plate:hover { background-color: rgba(0, 0, 0, 0); color: var(--t-text-body); }
-.tm-plate:active { padding-top: 3px; }
+.tm-plate:active { padding-top: 3px; background-image: resource("UI/Pixel/Frames/plate_pressed"); }
 
 /* 빨강 (Btn_Dungeon / ReadyButton / 확인): 0.391573,0.031896,0.025187 / 호버 0.53948,.. / 눌림 0.270498,.. */
 .tm-plate--red { -unity-background-image-tint-color: #A8322C; }
@@ -46,9 +44,9 @@
 .tm-plate--teal:active { -unity-background-image-tint-color: #336A70; }
 
 /* 회색 (주점 '준비 취소' = 언리얼 CancelStyle) */
-.tm-plate--gray { -unity-background-image-tint-color: #3A3F4A; }
+.tm-plate--gray { -unity-background-image-tint-color: #3E3C5C; }
 .tm-plate--gray:hover { -unity-background-image-tint-color: #454B57; }
-.tm-plate--gray:active { -unity-background-image-tint-color: #2E333D; }
+.tm-plate--gray:active { -unity-background-image-tint-color: #2E2D44; }
 
 /* 비활성: 0.016807,0.020289,0.027321 (종류와 상관없이. 뒤에 둬서 이김) */
 .tm-plate:disabled,
@@ -56,7 +54,7 @@
 .tm-plate--amber:disabled,
 .tm-plate--teal:disabled,
 .tm-plate--gray:disabled {
-    -unity-background-image-tint-color: #23272E;
+    -unity-background-image-tint-color: #1F1E33;
     color: var(--t-text-faint);
     padding-top: 0;
 }
@@ -67,7 +65,7 @@
     padding: 0 8px 0 8px;
     border-width: 0;
     background-color: rgba(0, 0, 0, 0);
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Bold.ttf");
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     -unity-text-align: middle-center;
     white-space: nowrap;
     transition-duration: 0s;
@@ -85,12 +83,12 @@
     min-height: 40px;
     padding: 6px 12px 6px 12px;
     background-color: var(--t-inset);
-    border-width: 1px;
+    border-width: 3px;
     border-color: var(--t-line);
-    border-radius: 4px;
+    border-radius: 0;
     color: var(--t-text-body);
-    font-size: 16px;
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Regular.ttf");
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     -unity-text-align: middle-left;
 }
 .tm-input:hover > .unity-base-text-field__input { border-color: var(--t-gold-pressed); }
@@ -104,8 +102,8 @@
     height: 20px;
     background-color: var(--t-inset);
     border-color: var(--t-line);
-    border-width: 1px;
-    border-radius: 3px;
+    border-width: 3px;
+    border-radius: 0;
     -unity-background-image-tint-color: var(--t-gold-hover);
 }
 .tm-check:hover .unity-toggle__checkmark { border-color: var(--t-gold); }
@@ -122,29 +120,29 @@
     margin: 0 0 8px 0;
     padding: 14px 24px 14px 24px;
     min-height: 64px;
-    background-color: #1B1E25;
-    border-width: 2px;
-    border-color: #2E333D;
-    border-radius: 4px;
+    background-color: #18172A;
+    border-width: 3px;
+    border-color: #2E2D44;
+    border-radius: 0;
     transition-duration: 0s;
 }
-.tm-room-entry:hover { background-color: #1B1E25; border-color: var(--t-gold); }
+.tm-room-entry:hover { background-color: #18172A; border-color: var(--t-gold); }
 .tm-room-entry:active { background-color: #16181E; }
-.tm-room-entry:disabled { background-color: #14161A; border-color: #2E333D; opacity: 0.6; }
+.tm-room-entry:disabled { background-color: #14161A; border-color: #2E2D44; opacity: 0.6; }
 
 /* 잠김 표시 (Border LockMark: 흰 바탕 + 아주 어두운 글자) */
 .tm-lock {
     margin-right: 12px;
     padding: 2px 8px 2px 8px;
     background-color: var(--t-text-sub);
-    border-radius: 3px;
+    border-radius: 0;
     color: #12191A;
     font-size: 12px;
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Bold.ttf");
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri11Bold_Raster.asset");
 }
 
 /* 스크롤 막대 어둡게 */
 .tm-scroll .unity-scroller--vertical { width: 10px; }
-.tm-scroll .unity-scroller__slider .unity-base-slider__dragger { background-color: var(--t-line); border-width: 0; border-radius: 4px; }
+.tm-scroll .unity-scroller__slider .unity-base-slider__dragger { background-color: var(--t-line); border-width: 0; border-radius: 0; }
 .tm-scroll .unity-scroller__slider .unity-base-slider__tracker { background-color: rgba(0, 0, 0, 0.25); border-width: 0; }
 .tm-scroll .unity-repeat-button { display: none; }

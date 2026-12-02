@@ -21,8 +21,8 @@ namespace Terminus.UI.Common
     /// <summary>평평한 버튼 바탕</summary>
     public enum FlatKind
     {
-        Board,  // WBP 의 취소 / 보조 버튼 (#1B1E25 판, 호버 #2E333D + 금 테두리)
-        Card,   // C++ MakeFlatButtonStyle 기본 (#262A32 판)
+        Board,  // WBP 의 취소 / 보조 버튼 (#18172A 판, 호버 #2E2D44 + 금 테두리)
+        Card,   // C++ MakeFlatButtonStyle 기본 (#26253C 판)
     }
 
     public static class UiStyle
@@ -68,7 +68,7 @@ namespace Terminus.UI.Common
         {
             var l = new Label(text ?? "");
             l.AddToClassList("tc-text");
-            l.style.fontSize = size;
+            UiFont.Apply(l, size);
             l.style.color = color ?? UiColor.TextBody;
             l.style.unityTextAlign = align;
             l.style.whiteSpace = WhiteSpace.NoWrap;   // 언리얼 MakeText 는 줄바꿈 없음 (WrapText 가 켬)
@@ -124,7 +124,7 @@ namespace Terminus.UI.Common
             var b = onClick != null ? new Button(onClick) : new Button();
             b.text = label ?? "";
             StyleHex(b, kind);
-            if (fontSize != Subtitle) b.style.fontSize = fontSize;
+            UiFont.Apply(b, fontSize);
             return b;
         }
 
@@ -147,7 +147,7 @@ namespace Terminus.UI.Common
             var b = onClick != null ? new Button(onClick) : new Button();
             b.text = label ?? "";
             StyleFlat(b, kind, fill);
-            if (fontSize != Body) b.style.fontSize = fontSize;
+            UiFont.Apply(b, fontSize);
             return b;
         }
 
@@ -162,6 +162,8 @@ namespace Terminus.UI.Common
             button.AddToClassList("tc-flat");
             button.EnableInClassList("tc-flat--card", kind == FlatKind.Card);
             button.style.backgroundColor = fill.HasValue ? new StyleColor(fill.Value) : new StyleColor(StyleKeyword.Null);
+            // 바탕색을 직접 주면 픽셀 판 텍스처를 끄고 그 색 (텍스처가 색을 가림)
+            button.style.backgroundImage = fill.HasValue ? new StyleBackground(StyleKeyword.None) : new StyleBackground(StyleKeyword.Null);
         }
 
         // 버튼만 따로 쓰일 때도 스타일이 먹게 (이미 Common 시트가 조상에 있으면 겹쳐도 무해)
@@ -179,17 +181,18 @@ namespace Terminus.UI.Common
             return dim;
         }
 
-        /// <summary>가운데 판 (6px 둥근 모서리 + 1px #3A3F4A 테두리). fill 이 없으면 #1B1E25</summary>
+        /// <summary>가운데 판 (6px 둥근 모서리 + 1px #3E3C5C 테두리). fill 이 없으면 #18172A</summary>
         public static VisualElement Panel(float padH = 24f, float padV = 24f, Color? fill = null)
         {
             var p = new VisualElement();
             Use(p, "Common");
             p.AddToClassList("tc-panel");
+            // 판은 픽셀 9-slice 텍스처 (Common.uss). 바탕색 대신 카드색이면 카드 판
+            if (fill.HasValue && fill.Value == UiColor.Card) p.AddToClassList("tc-panel--card");
             p.style.paddingLeft = padH;
             p.style.paddingRight = padH;
             p.style.paddingTop = padV;
             p.style.paddingBottom = padV;
-            if (fill.HasValue) p.style.backgroundColor = fill.Value;
             return p;
         }
 
@@ -261,9 +264,11 @@ namespace Terminus.UI.Common
             e.style.paddingBottom = v;
         }
 
+        /// <summary>테두리. 두께는 디자인 픽셀(1080p 에서 3) 단위로 맞춤: 0 이 아니면 3 / 6 / 9 ...</summary>
         public static void Border(VisualElement e, float width, Color color)
         {
             if (e == null) return;
+            width = PixelLine(width);
             e.style.borderLeftWidth = width;
             e.style.borderRightWidth = width;
             e.style.borderTopWidth = width;
@@ -274,13 +279,26 @@ namespace Terminus.UI.Common
             e.style.borderBottomColor = color;
         }
 
+        /// <summary>픽셀 UI (2026-12-02): 둥근 모서리를 쓰지 않음. 부르는 곳은 그대로 두고 여기서 0 으로</summary>
         public static void Radius(VisualElement e, float r)
         {
             if (e == null) return;
-            e.style.borderTopLeftRadius = r;
-            e.style.borderTopRightRadius = r;
-            e.style.borderBottomLeftRadius = r;
-            e.style.borderBottomRightRadius = r;
+            e.style.borderTopLeftRadius = 0f;
+            e.style.borderTopRightRadius = 0f;
+            e.style.borderBottomLeftRadius = 0f;
+            e.style.borderBottomRightRadius = 0f;
+        }
+
+        /// <summary>선 두께를 디자인 픽셀 배수로 (1080p 단위 3 = 디자인 1px)</summary>
+        public static float PixelLine(float width) => width <= 0f ? 0f : Mathf.Max(3f, Mathf.Round(width / 3f) * 3f);
+
+        /// <summary>뒤를 어둡게 (반투명 대신 2x2 디더 무늬, Common.uss .tc-dither)</summary>
+        public static void Dither(VisualElement e)
+        {
+            if (e == null) return;
+            UseOn(e);
+            e.style.backgroundColor = new StyleColor(Color.clear);
+            e.AddToClassList("tc-dither");
         }
     }
 }

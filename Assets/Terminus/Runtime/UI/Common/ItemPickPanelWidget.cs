@@ -58,7 +58,7 @@ namespace Terminus.UI.Common
         }
 
         /// <summary>
-        /// 화면 가운데 떠 있는 판(#1B1E25, 여백 28/22)에 담아 만듦 (AttachFloatingPickPanel).
+        /// 화면 가운데 떠 있는 판(#18172A, 여백 28/22)에 담아 만듦 (AttachFloatingPickPanel).
         /// host 를 화면에 붙여 두면 패널을 열고 닫을 때 같이 보이고 숨음. host 는 화면 전체를 덮는 투명 칸 (판 밖은 클릭이 통과)
         /// </summary>
         public static ItemPickPanelWidget CreateFloating(out VisualElement host)

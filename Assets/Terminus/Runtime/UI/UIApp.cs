@@ -34,7 +34,9 @@ namespace Terminus.UI
             var go = new GameObject("UIRoot");
             go.SetActive(false);
             var doc = go.AddComponent<UIDocument>();
-            doc.panelSettings = Resources.Load<PanelSettings>("UI/TerminusPanelSettings");
+            // 복사본에 배율을 씀 (원본 에셋을 플레이 중에 바꾸면 .asset 파일에 저장돼 버림). 배율은 UIRoot.ApplyPixelScale
+            var settings = Resources.Load<PanelSettings>("UI/TerminusPanelSettings");
+            doc.panelSettings = settings != null ? Object.Instantiate(settings) : null;
             if (doc.panelSettings == null) Debug.LogError("[UI] Resources/UI/TerminusPanelSettings 없음 (메뉴 Terminus/Setup/Build Project Assets)");
             go.AddComponent<UIRoot>();
             go.SetActive(true);

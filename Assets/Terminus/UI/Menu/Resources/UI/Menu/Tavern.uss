@@ -11,15 +11,15 @@
     height: 96px;
     margin: 0;
     padding: 0;
-    background-color: #262A32;
+    background-color: #26253C;
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0.4);
     border-radius: 0;
     transition-duration: 0s;
 }
-.tm-classbtn:hover { background-color: #2E333D; border-color: #8D8778; }
+.tm-classbtn:hover { background-color: #2E2D44; border-color: #8D8778; }
 .tm-classbtn:active { background-color: #1F232B; border-color: rgba(0, 0, 0, 0.4); }
-.tm-classbtn:disabled { background-color: #1B1E25; border-color: rgba(0, 0, 0, 0.4); opacity: 1; }
+.tm-classbtn:disabled { background-color: #18172A; border-color: rgba(0, 0, 0, 0.4); opacity: 1; }
 
 /* 선택 표시 (T_UI_SelectGlow 128x128, Margin 0.25 = 32px) */
 .tm-classglow {
@@ -47,8 +47,8 @@
     -unity-slice-bottom: 8;
     -unity-background-image-tint-color: var(--t-gold);
     color: var(--t-gold-hover);
-    font-size: 14px;
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Bold.ttf");
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri11Bold_Raster.asset");
     -unity-text-align: middle-center;
     transition-duration: 0s;
 }
@@ -63,17 +63,17 @@
     justify-content: center;
     align-items: center;
     padding: 0 21px 0 21px;
-    background-color: #1B1E25;
-    border-width: 2px;
-    border-color: #2E333D;
-    border-radius: 4px;
+    background-color: #18172A;
+    border-width: 3px;
+    border-color: #2E2D44;
+    border-radius: 0;
 }
 .tm-slot-mine {
     position: absolute;
     left: 11px; top: 4px; right: 11px; bottom: 4px;
-    border-width: 2px;
+    border-width: 3px;
     border-color: var(--t-gold);
-    border-radius: 4px;
+    border-radius: 0;
 }
 .tm-slot-empty {
     position: absolute;
@@ -92,9 +92,9 @@
 .tm-passive {
     padding: 12px 14px 12px 14px;
     background-color: rgba(201, 164, 92, 0.08);
-    border-width: 1px;
+    border-width: 3px;
     border-color: var(--t-gold);
-    border-radius: 4px;
+    border-radius: 0;
 }
 
 /* 초상이 있는 직업 버튼: 네모 칸 없이 그림만, 호버 때 밝게 */

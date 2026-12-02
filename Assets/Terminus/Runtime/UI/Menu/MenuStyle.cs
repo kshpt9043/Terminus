@@ -17,7 +17,7 @@ namespace Terminus.UI.Menu
         Red,    // 던전 입장 / 준비 / 확인 / 열기 (#A8322C)
         Amber,  // 이어하기 (#A88100)
         Teal,   // 주점 / 출발 / 주점 열기 (#3F7F86)
-        Gray,   // 준비 취소 (언리얼 CancelStyle #3A3F4A)
+        Gray,   // 준비 취소 (언리얼 CancelStyle #3E3C5C)
     }
 
     public static class MenuStyle
@@ -54,7 +54,7 @@ namespace Terminus.UI.Menu
             b.text = label ?? "";
             b.AddToClassList("tm-plate");
             SetPlateKind(b, kind);
-            b.style.fontSize = fontSize;
+            UiFont.Apply(b, fontSize);
             return b;
         }
 
@@ -75,17 +75,17 @@ namespace Terminus.UI.Menu
             b.AddToClassList("tm-textbtn");
             if (color.HasValue) b.style.color = color.Value;
             else b.AddToClassList("tm-textbtn--hover-gold");   // 인라인 색은 :hover 를 이기므로 클래스로
-            b.style.fontSize = fontSize;
+            UiFont.Apply(b, fontSize);
             return b;
         }
 
-        /// <summary>JSY WBP 의 평평한 버튼 (#262A32 판, 6px 모서리, 호버 금 테두리, 안쪽 24 / 10)</summary>
+        /// <summary>JSY WBP 의 평평한 버튼 (#26253C 판, 6px 모서리, 호버 금 테두리, 안쪽 24 / 10)</summary>
         public static Button FlatButton(string label, Action onClick = null, int fontSize = UiStyle.Body)
         {
             return UiStyle.FlatButton(label, onClick, fontSize, FlatKind.Card);
         }
 
-        /// <summary>둥근 판 (WBP Border DrawAs=RoundedBox: #1B1E25 + 테두리 #3A3F4A)</summary>
+        /// <summary>둥근 판 (WBP Border DrawAs=RoundedBox: #18172A + 테두리 #3E3C5C)</summary>
         public static VisualElement RoundPanel(float borderWidth = 2f, float radius = 6f, Color? fill = null)
         {
             var p = new VisualElement();
@@ -135,7 +135,7 @@ namespace Terminus.UI.Menu
             var text = t.Q<Label>(className: "unity-toggle__text");
             if (text != null)
             {
-                text.style.fontSize = fontSize;
+                UiFont.Apply(text, fontSize);
                 text.style.color = color;
             }
             return t;

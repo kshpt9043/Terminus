@@ -33,7 +33,8 @@ namespace Terminus.UI.Menu
             pickingMode = PickingMode.Position;
 
             // [1] 어둡게 (0.7) + [2] 760 x 600 창
-            var dim = MenuStyle.FullScreen(UiColor.Dim);
+            var dim = MenuStyle.FullScreen();
+            UiStyle.Dither(dim);
             dim.style.alignItems = Align.Center;
             dim.style.justifyContent = Justify.Center;
             Add(dim);
@@ -163,7 +164,7 @@ namespace Terminus.UI.Menu
             SlotName = summary.SlotName;
             MenuStyle.Use(this, "Menu", "MenuWindows");
 
-            // [0] 판 #262A32 + 1px #3A3F4A, 6px 모서리, 안쪽 14 / 10
+            // [0] 판 #26253C + 1px #3E3C5C, 6px 모서리, 안쪽 14 / 10
             style.flexDirection = FlexDirection.Row;
             style.alignItems = Align.Center;
             style.backgroundColor = UiColor.Card;

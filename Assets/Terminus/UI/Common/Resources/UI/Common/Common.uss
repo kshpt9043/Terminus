@@ -19,14 +19,12 @@
     border-radius: 0;
     background-color: rgba(0, 0, 0, 0);
     -unity-background-image-tint-color: rgb(255, 255, 255);
-    -unity-slice-left: 36;
-    -unity-slice-right: 36;
-    -unity-slice-top: 0;
-    -unity-slice-bottom: 0;
-    -unity-slice-scale: 0.5px;
+    /* 픽셀 판 (흰 판을 종류색으로 칠함). 계단 모서리 + 3단 테두리 + 아래 2px 그림자, 디자인 1px = 3 */
+    background-image: resource("UI/Pixel/Frames/plate");
+    -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 4; -unity-slice-bottom: 6; -unity-slice-scale: 3px;
     color: var(--t-text-body);
-    font-size: 17px;
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Bold.ttf");
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     -unity-text-align: middle-center;
     letter-spacing: 2px;
     white-space: nowrap;
@@ -35,48 +33,53 @@
 .tc-hex:hover { background-color: rgba(0, 0, 0, 0); color: var(--t-text-body); }
 .tc-hex:active { background-color: rgba(0, 0, 0, 0); color: var(--t-text-sub); padding-top: 13px; padding-bottom: 11px; }
 
-.tc-hex--primary { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Primary_Normal"); }
-.tc-hex--primary:hover { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Primary_Hover"); }
-.tc-hex--primary:active { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Primary_Pressed"); }
+.tc-hex--primary { -unity-background-image-tint-color: #A8322C; }
+.tc-hex--primary:hover { -unity-background-image-tint-color: #C9493F; }
+.tc-hex--primary:active { -unity-background-image-tint-color: #8E2A25; }
 
-.tc-hex--secondary { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Secondary_Normal"); }
-.tc-hex--secondary:hover { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Secondary_Hover"); }
-.tc-hex--secondary:active { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Secondary_Pressed"); }
+.tc-hex--secondary { -unity-background-image-tint-color: #3F7F86; }
+.tc-hex--secondary:hover { -unity-background-image-tint-color: #57A0A6; }
+.tc-hex--secondary:active { -unity-background-image-tint-color: #336A70; }
 
-.tc-hex--currency { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Gold_Normal"); }
-.tc-hex--currency:hover { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Gold_Hover"); }
-.tc-hex--currency:active { background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Gold_Pressed"); }
+.tc-hex--currency { -unity-background-image-tint-color: #A88100; }
+.tc-hex--currency:hover { -unity-background-image-tint-color: #D1A41C; }
+.tc-hex--currency:active { -unity-background-image-tint-color: #816200; }
+
+.tc-hex:active { background-image: resource("UI/Pixel/Frames/plate_pressed"); }
 
 /* 비활성은 종류와 상관없이 한 장 (뒤에 둬서 이김) */
 .tc-hex--primary:disabled,
 .tc-hex--secondary:disabled,
 .tc-hex--currency:disabled {
-    background-image: resource("UI/Textures/UI/Textures/Common/T_UI_Hex_Disabled");
+    background-image: resource("UI/Pixel/Frames/plate");
+    -unity-background-image-tint-color: #2E2D44;
     color: var(--t-text-faint);
     padding-top: 12px;
     padding-bottom: 12px;
 }
 
 /* ================================================================ 평평한 버튼 (MakeFlatButtonStyle / WBP 취소 버튼)
- * 6px 둥근 판 + 1px 테두리. 호버 #2E333D + 금 테두리, 눌림 #23272E + 어두운 금, 안쪽 24 / 10
+ * 6px 둥근 판 + 1px 테두리. 호버 #2E2D44 + 금 테두리, 눌림 #1F1E33 + 어두운 금, 안쪽 24 / 10
  */
 .tc-flat {
     margin: 0;
     padding: 10px 24px 10px 24px;
-    background-color: var(--t-board);
-    border-width: 1px;
-    border-color: var(--t-line);
-    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    background-image: resource("UI/Pixel/Frames/flat");
+    -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 4; -unity-slice-bottom: 6; -unity-slice-scale: 3px;
     color: var(--t-text-body);
-    font-size: 16px;
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     -unity-text-align: middle-center;
     white-space: nowrap;
     transition-duration: 0s;
 }
-.tc-flat:hover { background-color: var(--t-disabled); border-color: var(--t-gold); color: var(--t-text-body); }
-.tc-flat:active { background-color: var(--t-section); border-color: var(--t-gold-pressed); color: var(--t-text-sub); padding-top: 11px; padding-bottom: 9px; }
-.tc-flat:disabled { background-color: var(--t-disabled); border-color: var(--t-line); color: var(--t-text-faint); }
-.tc-flat--card { background-color: var(--t-card); }
+.tc-flat--card { background-image: resource("UI/Pixel/Frames/flat_card"); }
+.tc-flat:hover { background-image: resource("UI/Pixel/Frames/flat_hover"); color: var(--t-gold-hover); }
+.tc-flat:active { background-image: resource("UI/Pixel/Frames/flat_pressed"); color: var(--t-text-sub); padding-top: 13px; padding-bottom: 7px; }
+.tc-flat:disabled { background-image: resource("UI/Pixel/Frames/flat_disabled"); color: var(--t-text-faint); }
 
 /* ================================================================ 판 */
 
@@ -85,15 +88,27 @@
     left: 0; top: 0; right: 0; bottom: 0;
     align-items: center;
     justify-content: center;
-    background-color: var(--t-dim);
+    /* 반투명 대신 2x2 디더 (디자인 1px = 3) */
+    background-color: rgba(0, 0, 0, 0);
+    background-image: resource("UI/Pixel/Frames/dither");
+    background-repeat: repeat;
+    background-size: 6px 6px;
+}
+.tc-dither {
+    background-image: resource("UI/Pixel/Frames/dither");
+    background-repeat: repeat;
+    background-size: 6px 6px;
 }
 
 .tc-panel {
-    background-color: var(--t-board);
-    border-width: 1px;
-    border-color: var(--t-line);
-    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    background-image: resource("UI/Pixel/Frames/panel");
+    -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 4; -unity-slice-bottom: 6; -unity-slice-scale: 3px;
 }
+.tc-panel--card { background-image: resource("UI/Pixel/Frames/panel_card"); }
+.tc-panel--gold { background-image: resource("UI/Pixel/Frames/panel_gold"); }
 
 /* 금 구분선 (T_UI_GoldDivider 256x4, 양 끝이 흐려짐). 카드 안 = 1px 어두운 금, 제목 아래 = 2px 금 */
 .tc-divider {
@@ -117,9 +132,10 @@
 
 /* SetGameTooltip: 판 #17141C 96% + 테두리 #C9A55A 60%, 안쪽 14 / 10 */
 .tc-gametip {
-    background-color: rgba(23, 20, 28, 0.96);
-    border-width: 1px;
-    border-color: rgba(201, 165, 90, 0.6);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    background-image: resource("UI/Pixel/Frames/panel_tip");
+    -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 4; -unity-slice-bottom: 6; -unity-slice-scale: 3px;
     padding: 10px 14px 10px 14px;
 }
 .tc-gametip__body { max-width: 300px; }
@@ -131,8 +147,8 @@
 
 .tc-slot__frame {
     flex-grow: 1;
-    border-width: 1px;
-    border-radius: 4px;
+    border-width: 3px;
+    border-radius: 0;
     padding-top: 4px;   /* 위쪽 4px 띠 (테두리 두께는 따로) */
     overflow: hidden;
 }
@@ -158,7 +174,8 @@
     left: 0; top: 0; right: 0; bottom: 0;
     margin: 0;
     padding: 0;
-    font-size: 15px;
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri11_Raster.asset");
     color: var(--t-text-body);
     -unity-text-align: middle-center;
 }
@@ -168,6 +185,7 @@
     margin: 0;
     padding: 0;
     font-size: 10px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     color: var(--t-text-body);
     -unity-text-align: upper-center;
     white-space: normal;
@@ -184,7 +202,7 @@
 .tc-itemcard { flex-direction: column; align-items: center; }
 .tc-itemcard__slot { align-self: center; }
 .tc-itemcard__caption { margin-top: 4px; align-self: center; -unity-text-align: upper-center; }
-.tc-itemcard__action { margin-top: 4px; align-self: center; font-size: 13px; }
+.tc-itemcard__action { margin-top: 4px; align-self: center; font-size: 12px; -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri11_Raster.asset"); }
 
 /* ================================================================ 고르기 패널 (ItemPickPanelWidget = WBP_ItemPickPanel) */
 
@@ -202,14 +220,14 @@
 .tc-pickpanel-host__plate { flex-shrink: 0; }
 
 /* ================================================================ 선택지 카드 (ChoiceCardWidget = WBP_ChoiceCard)
- * 판 #1B1E25 + 1px #3A3F4A, 6px 둥근 모서리. 호버 #2E333D + 어두운 금, 눌림 #23272E + 금
+ * 판 #18172A + 1px #3E3C5C, 6px 둥근 모서리. 호버 #2E2D44 + 어두운 금, 눌림 #1F1E33 + 금
  */
 .tc-choice {
     flex-direction: column;
     background-color: var(--t-board);
-    border-width: 1px;
+    border-width: 3px;
     border-color: var(--t-line);
-    border-radius: 6px;
+    border-radius: 0;
     padding: 20px;
 }
 .tc-choice:hover { background-color: var(--t-disabled); border-color: var(--t-gold-pressed); }
@@ -220,11 +238,11 @@
 .tc-choice__desc { margin-top: 0; }
 .tc-choice__footer { margin-top: 0; }
 
-.tc-choice--selected { border-width: 2px; border-color: var(--t-gold); }
+.tc-choice--selected { border-width: 3px; border-color: var(--t-gold); }
 .tc-choice--selected:hover { border-color: var(--t-gold); }
-.tc-choice--highlight { border-width: 2px; border-color: var(--t-gold-hover); background-color: var(--t-disabled); }
+.tc-choice--highlight { border-width: 3px; border-color: var(--t-gold-hover); background-color: var(--t-disabled); }
 .tc-choice--highlight:hover { border-color: var(--t-gold-hover); }
-.tc-choice--danger { border-width: 2px; border-color: var(--t-alert); }
+.tc-choice--danger { border-width: 3px; border-color: var(--t-alert); }
 .tc-choice--danger:hover { border-color: var(--t-alert); }
 .tc-choice--selected:active,
 .tc-choice--highlight:active,
@@ -254,7 +272,7 @@
     flex-direction: column;
 }
 
-.tc-popup__title { font-size: 22px; }
+.tc-popup__title { font-size: 24px; -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri11_Raster.asset"); }
 .tc-popup__message {
     flex-grow: 1;
     align-self: center;
@@ -262,8 +280,8 @@
     max-width: 100%;
 }
 .tc-popup__buttons { align-self: flex-end; flex-direction: row; align-items: center; }
-.tc-popup__confirm { font-size: 17px; }
-.tc-popup__cancel { font-size: 16px; }
+.tc-popup__confirm { font-size: 20px; -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset"); }
+.tc-popup__cancel { font-size: 20px; -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset"); }
 
 /* ================================================================ 로딩 (LoadingScreenWidget = WBP_Loading / WBP_LoadingLight) */
 

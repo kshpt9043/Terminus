@@ -16,8 +16,8 @@
     padding: 0;
     margin: 0;
     color: #ECE3CF;
-    font-size: 14px;
-    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/NotoSansKR-Regular.ttf");
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri11_Raster.asset");
     --unity-cursor-color: #ECE3CF;
     --unity-selection-color: rgba(201, 164, 92, 0.45);
 }

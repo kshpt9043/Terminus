@@ -5,6 +5,7 @@
         "Terminus.Core",
         "Terminus.Art",
         "Terminus.Game",
+        "Terminus.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

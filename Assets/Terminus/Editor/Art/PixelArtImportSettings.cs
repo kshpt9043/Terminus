@@ -20,6 +20,14 @@ namespace Terminus.Art.EditorTools
         // 새 픽셀아트 UI (세력 심볼 / 깃발 / 프레임). UiTextures.Load("UI/Pixel/...") 로 읽음
         public const string PixelUiRoot = "Assets/Terminus/Resources/UI/Pixel/";
 
+        // 지도 화면 텍스처는 픽셀 그림 (2026-12-02: 종이 / X / 링 / 동그라미를 2배 기준으로 픽셀화, 방 아이콘은 원래 32px 픽셀).
+        // 빛 효과(Glow / SoftDot / Vignette)만 부드럽게
+        public const string MapTextureRoot = UiTextureRoot + "UI/Textures/Map/";
+
+        public static bool IsPixelMapTexture(string path) =>
+            path.StartsWith(MapTextureRoot)
+            && !path.Contains("T_Map_Glow") && !path.Contains("T_Map_SoftDot") && !path.Contains("T_Map_Vignette");
+
         void OnPreprocessTexture()
         {
             if (assetPath.StartsWith(PixelUiRoot))
@@ -40,7 +48,7 @@ namespace Terminus.Art.EditorTools
                 var ui = (TextureImporter)assetImporter;
                 ui.textureType = TextureImporterType.Sprite;
                 ui.spriteImportMode = SpriteImportMode.Single;
-                ui.filterMode = FilterMode.Bilinear;
+                ui.filterMode = IsPixelMapTexture(assetPath) ? FilterMode.Point : FilterMode.Bilinear;
                 ui.textureCompression = TextureImporterCompression.Uncompressed;
                 ui.mipmapEnabled = false;
                 ui.alphaIsTransparency = true;

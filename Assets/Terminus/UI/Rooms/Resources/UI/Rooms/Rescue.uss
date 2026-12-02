@@ -9,17 +9,17 @@
     background-color: rgba(0, 0, 0, 0.7);
 }
 
-/* [2] RescuePanel: 가운데, 여백 30 / 24, (0.010960, 0.012983, 0.018500) = #1B1E25, 테두리 #3A3F4A, 모서리 6 */
+/* [2] RescuePanel: 가운데, 여백 30 / 24, (0.010960, 0.012983, 0.018500) = #18172A, 테두리 #3E3C5C, 모서리 6 */
 .rescue-panel {
     position: absolute;
     left: 50%;
     top: 50%;
     translate: -50% -50%;
     padding: 24px 30px 24px 30px;
-    background-color: #1B1E25;
-    border-width: 1px;
-    border-color: #3A3F4A;
-    border-radius: 6px;
+    background-color: #18172A;
+    border-width: 3px;
+    border-color: #3E3C5C;
+    border-radius: 0;
     flex-direction: column;
     align-items: stretch;
 }
@@ -28,27 +28,27 @@
 .rescue-timer { margin-top: 6px; }
 .rescue-options { margin-top: 22px; flex-direction: column; }
 
-/* 선택지 버튼: Normal #262A32 / 테두리 #3A3F4A, Hovered #2E333D + 어두운 금, Pressed #23272E + 금, 여백 20 */
+/* 선택지 버튼: Normal #26253C / 테두리 #3E3C5C, Hovered #2E2D44 + 어두운 금, Pressed #1F1E33 + 금, 여백 20 */
 .rescue-option {
     margin: 0;
     padding: 20px;
-    background-color: #262A32;
-    border-width: 1px;
-    border-color: #3A3F4A;
-    border-radius: 6px;
+    background-color: #26253C;
+    border-width: 3px;
+    border-color: #3E3C5C;
+    border-radius: 0;
     transition-duration: 0s;
 }
 .rescue-option:hover {
-    background-color: #2E333D;
+    background-color: #2E2D44;
     border-color: #A8894A;
 }
 .rescue-option:active {
-    background-color: #23272E;
+    background-color: #1F1E33;
     border-color: #C9A45C;
 }
 .rescue-option:disabled {
-    background-color: #2E333D;
-    border-color: #3A3F4A;
+    background-color: #2E2D44;
+    border-color: #3E3C5C;
 }
 .rescue-option--first { margin-bottom: 12px; }
 

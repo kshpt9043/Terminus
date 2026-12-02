@@ -3,7 +3,7 @@
  */
 
 /* ================================================================ 스킬 툴팁 (SkillTooltipWidget = WBP_SkillTooltip)
- * [본 판 320 | 상태이상 창] 가로 줄. 판 #1B1E25 + 1px #3A3F4A, 6px 둥근 모서리, 안쪽 16
+ * [본 판 320 | 상태이상 창] 가로 줄. 판 #18172A + 1px #3E3C5C, 6px 둥근 모서리, 안쪽 16
  */
 .tc-skilltip { flex-direction: row; align-items: flex-start; }
 
@@ -12,9 +12,9 @@
     flex-shrink: 0;
     flex-direction: column;
     background-color: var(--t-board);
-    border-width: 1px;
+    border-width: 3px;
     border-color: var(--t-line);
-    border-radius: 6px;
+    border-radius: 0;
     padding: 16px;
 }
 
@@ -26,29 +26,29 @@
     margin-left: 6px;
     flex-shrink: 0;
     background-color: var(--t-board);
-    border-width: 1px;
+    border-width: 3px;
     border-color: var(--t-line);
-    border-radius: 6px;
+    border-radius: 0;
     padding: 12px 14px 12px 14px;
 }
 .tc-skilltip__statustext { max-width: 240px; }
 
 /* ================================================================ 스킬 카드 (SkillCardWidget = WBP_SkillCard 300x400)
- * 버튼 여백 20 + 줄 여백 8 = 안쪽 28. 호버 #2E333D + 어두운 금, 눌림 #23272E + 금
+ * 버튼 여백 20 + 줄 여백 8 = 안쪽 28. 호버 #2E2D44 + 어두운 금, 눌림 #1F1E33 + 금
  */
 .tc-skillcard {
     flex-shrink: 0;
     flex-direction: column;
     background-color: var(--t-board);
-    border-width: 1px;
+    border-width: 3px;
     border-color: var(--t-line);
-    border-radius: 6px;
+    border-radius: 0;
     padding: 28px;
 }
 .tc-skillcard:hover { background-color: var(--t-disabled); border-color: var(--t-gold-pressed); }
 .tc-skillcard:active { background-color: var(--t-section); border-color: var(--t-gold); }
 .tc-skillcard--selected,
-.tc-skillcard--selected:hover { border-width: 2px; border-color: var(--t-gold); }
+.tc-skillcard--selected:hover { border-width: 3px; border-color: var(--t-gold); }
 .tc-skillcard--disabled,
 .tc-skillcard--disabled:hover,
 .tc-skillcard--disabled:active { background-color: var(--t-disabled); border-color: var(--t-line); opacity: 0.6; }
