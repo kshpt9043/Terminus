@@ -100,9 +100,31 @@ namespace Terminus.Art
             public Vector2Int Pixel;
             [Tooltip("베이스를 그대로 잘라 움직이게 만든 프레임들 (폭포, 포털 등)")]
             public SpriteFlipbook Flipbook;
+            [Tooltip("0 보다 크면 프레임 대신 이 조각(밝게 만든 그림 한 장)이 천천히 나타났다 옅어짐. 값 = 빠르기 (0.3 정도). 포털처럼 그림이 흔들리면 어지러운 곳에")]
+            public float Pulse;
+            [Tooltip("(최소, 최대) 초. 0 보다 크면 Pulse 대신 가끔씩 '두근' 하고 밝아졌다 가라앉음 (간격은 매번 이 범위에서)")]
+            public Vector2 BeatInterval;
+        }
+
+        [Serializable]
+        public struct Spawn
+        {
+            [Tooltip("이 베이스일 때만 (0 = 모든 베이스)")]
+            public int OnlyBase;
+            [Tooltip("베이스 그림에서 생기는 범위 (왼쪽 위 / 오른쪽 아래 픽셀)")]
+            public Vector2Int PixelMin, PixelMax;
+            [Tooltip("한 번 재생하고 사라지는 짧은 그림 (보글보글 터지는 방울, 반짝임)")]
+            public SpriteFlipbook Flipbook;
+            public Color Color;
+            [Tooltip("동시에 있을 수 있는 개수")]
+            public int Count;
+            [Tooltip("하나가 끝나고 다음이 생기기까지 초 (최소, 최대). 제각각이라 같은 박자로 안 터짐")]
+            public Vector2 Interval;
         }
 
         [Header("움직임")]
+        [Tooltip("범위 안 아무 데서나 가끔씩 생겼다 사라지는 것 (방울, 반짝임)")]
+        public List<Spawn> Spawns = new List<Spawn>();
         [Tooltip("오브젝트 그림이 이 플립북들의 첫 프레임이면 그 플립북을 반복 재생")]
         public SpriteFlipbook[] PropAnimations;
         [Tooltip("베이스 위에 덮어 움직이는 조각")]

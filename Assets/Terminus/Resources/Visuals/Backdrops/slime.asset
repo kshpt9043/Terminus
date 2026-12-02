@@ -90,6 +90,7 @@ MonoBehaviour:
   LightningInterval: {x: 4, y: 9}
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
+  Spawns: []
   PropAnimations:
   - {fileID: 11400000, guid: 67a10b2ddf05ff146b8782f4629b7b6d, type: 2}
   - {fileID: 11400000, guid: 43f08918ab49d7245bab39b1c718c098, type: 2}
@@ -98,6 +99,8 @@ MonoBehaviour:
   - OnlyBase: 2
     Pixel: {x: 176, y: 16}
     Flipbook: {fileID: 11400000, guid: d0e4ede012f3a044abb1074cc50d4913, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
   GlowFlicker: 0.15
   ParticleColor: {r: 0, g: 0, b: 0, a: 0}
   ParticleCount: 20

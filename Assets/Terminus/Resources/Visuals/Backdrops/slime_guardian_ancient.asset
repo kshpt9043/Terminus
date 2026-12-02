@@ -47,6 +47,7 @@ MonoBehaviour:
   LightningInterval: {x: 4, y: 9}
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
+  Spawns: []
   PropAnimations: []
   BaseOverlays: []
   GlowFlicker: 0.15

@@ -32,6 +32,13 @@ namespace Terminus.Game.Client
         float _nextBolt;
         float _boltT = -1f;
 
+        // 가끔씩 생겼다 사라지는 것 (방울, 반짝임)
+        sealed class SpawnState { public SpriteRenderer Sr; public FlipbookPlayer Player; public StageBackdrop.Spawn Spawn; public Sprite Base; public float Wait; }
+        readonly List<SpawnState> _spawns = new List<SpawnState>();
+        readonly List<(SpriteRenderer sr, float speed, float phase)> _pulses = new List<(SpriteRenderer, float, float)>();
+        sealed class BeatState { public SpriteRenderer Sr; public Vector2 Interval; public float Next, Since; }
+        readonly List<BeatState> _beats = new List<BeatState>();
+
         // 움직임: 점광원 일렁임 / 떠다니는 입자
         readonly List<(Light2D light, float baseIntensity, float phase)> _flickers = new List<(Light2D, float, float)>();
         readonly List<(SpriteRenderer sr, Vector2 view, float life, float age, float speed)> _motes = new List<(SpriteRenderer, Vector2, float, float, float)>();
@@ -129,6 +136,9 @@ namespace Terminus.Game.Client
             _boltT = -1f;
             _flickers.Clear();
             _motes.Clear();
+            _spawns.Clear();
+            _pulses.Clear();
+            _beats.Clear();
             if (backdrop == null || cam == null) return;
             _shownAspect = cam.aspect;
 
@@ -181,7 +191,25 @@ namespace Terminus.Game.Client
                         // 베이스 피벗(가운데) 기준 위치, 베이스 배율 1 단위
                         osr.transform.localPosition = new Vector3((ov.Pixel.x + w * 0.5f - baseSprite.rect.width * 0.5f) / ppu,
                                                                   (baseSprite.rect.height * 0.5f - ov.Pixel.y - h * 0.5f) / ppu, 0f);
-                        osr.gameObject.AddComponent<FlipbookPlayer>().Play(ov.Flipbook, true);
+                        if (ov.BeatInterval.x > 0f) _beats.Add(new BeatState { Sr = osr, Interval = ov.BeatInterval, Next = Random.Range(1f, ov.BeatInterval.y) });
+                        else if (ov.Pulse > 0f) _pulses.Add((osr, ov.Pulse, Random.value * 100f));
+                        else osr.gameObject.AddComponent<FlipbookPlayer>().Play(ov.Flipbook, true);
+                    }
+
+                if (backdrop.Spawns != null)
+                    foreach (var sp in backdrop.Spawns)
+                    {
+                        if (sp.Flipbook == null || sp.Flipbook.FrameCount == 0) continue;
+                        if (sp.OnlyBase > 0 && sp.OnlyBase != basePick + 1) continue;
+                        for (int i = 0; i < sp.Count; ++i)
+                        {
+                            var ssr = MakeSprite("Spawn", sp.Flipbook.Frames[0], -98);
+                            ssr.transform.SetParent(sr.transform, false);   // 베이스 자식: 배율 / 뒤집기를 같이 받음
+                            ssr.color = sp.Color;
+                            ssr.enabled = false;
+                            // 처음 기다림도 제각각이라 시작부터 박자가 안 맞음
+                            _spawns.Add(new SpawnState { Sr = ssr, Player = ssr.gameObject.AddComponent<FlipbookPlayer>(), Spawn = sp, Base = baseSprite, Wait = Random.Range(0f, sp.Interval.y) });
+                        }
                     }
             }
 
@@ -350,6 +378,36 @@ namespace Terminus.Game.Client
         /// <summary>점광원 일렁임 + 입자 이동. t = 지금 시각, dt = 지난 프레임부터 (미리보기에서도 부름)</summary>
         public void TickMotion(Camera cam, float t, float dt)
         {
+            // 천천히, 고르지 않게 밝아졌다 옅어짐 (노이즈라 박자가 일정하지 않음)
+            // 두근: 간격이 매번 달라 박자가 안 생김. 쿵(0.0s) - 쿵(0.35s) 하고 1초쯤 가라앉음
+            foreach (var bt in _beats)
+            {
+                if (bt.Sr == null) continue;
+                bt.Since += dt;
+                if (bt.Since >= bt.Next) { bt.Since = 0f; bt.Next = Random.Range(bt.Interval.x, bt.Interval.y); }
+                float s = bt.Since;
+                float k = Mathf.Exp(-s * 5f) + 0.6f * (s > 0.35f ? Mathf.Exp(-(s - 0.35f) * 4f) : 0f);
+                bt.Sr.color = new Color(1f, 1f, 1f, Mathf.Clamp01(0.08f + 0.8f * k));
+            }
+            foreach (var (psr, speed, phase) in _pulses)
+                if (psr != null) psr.color = new Color(1f, 1f, 1f, 0.1f + 0.6f * Mathf.PerlinNoise(t * speed + phase, phase));
+
+            foreach (var st in _spawns)
+            {
+                if (st.Sr == null || st.Player.IsPlaying) continue;
+                st.Sr.enabled = false;
+                st.Wait -= dt;
+                if (st.Wait > 0f) continue;
+                // 범위 안 아무 데나 (베이스 피벗 기준, 베이스 배율 1 단위)
+                var b = st.Base;
+                float ppu = b.pixelsPerUnit;
+                float px = Random.Range(st.Spawn.PixelMin.x, st.Spawn.PixelMax.x), py = Random.Range(st.Spawn.PixelMin.y, st.Spawn.PixelMax.y);
+                st.Sr.transform.localPosition = new Vector3((px - b.rect.width * 0.5f) / ppu, (b.rect.height * 0.5f - py) / ppu, 0f);
+                st.Sr.enabled = true;
+                st.Player.Play(st.Spawn.Flipbook, false);
+                st.Wait = Random.Range(st.Spawn.Interval.x, st.Spawn.Interval.y);
+            }
+
 
             foreach (var (light, baseI, phase) in _flickers)
                 if (light != null) light.intensity = baseI * (1f + _flickerAmount * (Mathf.PerlinNoise(t * 4f + phase, phase) * 2f - 1f));

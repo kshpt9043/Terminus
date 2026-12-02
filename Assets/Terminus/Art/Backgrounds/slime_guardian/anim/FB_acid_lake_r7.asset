@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_acid_lake_r7
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 7aaedfc1aca6a944899d7012b5548ea5, type: 3}
+  - {fileID: 21300000, guid: 81e8edcaafb658644be6f885a735a54c, type: 3}
+  - {fileID: 21300000, guid: 7ef45f7901acffc4a92d7b90ad411902, type: 3}
+  - {fileID: 21300000, guid: d80d8b572bfc5ec49a2270d9a1b22d31, type: 3}
+  - {fileID: 21300000, guid: 91bfdbc754ef6e343a4b5ac95dbca8cd, type: 3}
+  - {fileID: 21300000, guid: 13c63664df7ac03499646149531d9354, type: 3}
+  - {fileID: 21300000, guid: 0f36245b90a420c40b86b790be77c7d8, type: 3}
+  - {fileID: 21300000, guid: 0f5578d140a01ca49aa1ecf7f97607e2, type: 3}
+  - {fileID: 21300000, guid: 00d03685b40cf4340a64f58c3df5091c, type: 3}
+  - {fileID: 21300000, guid: d4f282da7ddb7c24f906b062aa7bcedb, type: 3}
+  - {fileID: 21300000, guid: be9b557e1480961499984a7c95ffec1b, type: 3}
+  - {fileID: 21300000, guid: 0c7aec9be4f4caf4c8471f463ff7cc37, type: 3}
+  FramesPerSecond: 8
