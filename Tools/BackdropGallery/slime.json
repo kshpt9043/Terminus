@@ -28,12 +28,10 @@
    ],
    "objects": [
     {
-     "src": "pre:anim_pillar_lantern.webp",
+     "src": "slime/pillar_lantern.png",
      "label": "등불 기둥",
      "file": "pillar_lantern",
-     "desc": "왼쪽 끝, 초록 등불 빛",
-     "tag": "움직임",
-     "tagclass": "new"
+     "desc": "왼쪽 끝, 초록 등불 빛"
     },
     {
      "src": "slime/king_statue.png",
@@ -97,12 +95,10 @@
      "desc": "오른쪽 끝, 30% 빠짐"
     },
     {
-     "src": "pre:anim_jelly_urn.webp",
+     "src": "slime_castle/jelly_urn.png",
      "label": "젤리 항아리",
      "file": "jelly_urn",
-     "desc": "가운데, 황록 빛",
-     "tag": "움직임",
-     "tagclass": "new"
+     "desc": "가운데, 황록 빛"
     },
     {
      "src": "slime_castle/treasure.png",

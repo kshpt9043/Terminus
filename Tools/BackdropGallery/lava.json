@@ -20,9 +20,9 @@
      "tag": "미리보기"
     },
     {
-     "src": "pre:anim_base.webp",
+     "src": "lava/base.png",
      "label": "base · 해 질 녘 화산재 평원",
-     "tag": "베이스 · 움직임"
+     "tag": "베이스"
     },
     {
      "src": "pre:anim_base_cave.webp",
@@ -83,14 +83,14 @@
      "tag": "미리보기"
     },
     {
-     "src": "lava_temple/base.png",
+     "src": "pre:anim_temple_base.webp",
      "label": "base · 불의 신전과 제단",
-     "tag": "베이스"
+     "tag": "베이스 · 움직임"
     },
     {
-     "src": "pre:anim_base_arches.webp",
+     "src": "lava_temple/base_arches.png",
      "label": "base_arches · 용암 위 아치 회랑",
-     "tag": "베이스 후보 · 움직임"
+     "tag": "베이스 후보"
     }
    ],
    "objects": [
@@ -216,12 +216,6 @@
      "label": "볼카누스 (1층) · 밤의 칼데라",
      "desc": "평소",
      "tag": "mon_vulcanus"
-    },
-    {
-     "src": "pre:anim_vulcanus_caldera.webp",
-     "label": "볼카누스 · 움직이는 모습",
-     "desc": "배경만 (캐릭터 없이)",
-     "tag": "움직임"
     },
     {
      "src": "pre:r2_6.png",
