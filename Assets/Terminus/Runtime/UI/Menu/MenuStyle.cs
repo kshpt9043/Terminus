@@ -100,7 +100,9 @@ namespace Terminus.UI.Menu
         {
             var v = new VisualElement { pickingMode = picking };
             v.AddToClassList("tm-fill");
-            if (fill.HasValue) v.style.backgroundColor = fill.Value;
+            // 반투명 덮개는 디더 무늬로 (픽셀 UI). 거의 불투명한 판은 그 색 그대로
+            if (fill.HasValue && fill.Value.a > 0f && fill.Value.a < 0.9f) UiStyle.Dither(v);
+            else if (fill.HasValue) v.style.backgroundColor = fill.Value;
             return v;
         }
 

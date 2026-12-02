@@ -12,7 +12,7 @@
 .ct-input > .unity-base-text-field__input,
 .ct-input .unity-text-field__input {
     background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
+    border-width: 0; background-image: none;
     padding: 0;
     margin: 0;
     color: #ECE3CF;
@@ -24,7 +24,7 @@
 .ct-input:focus > .unity-base-text-field__input,
 .ct-input:hover > .unity-base-text-field__input {
     background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
+    border-width: 0; background-image: none;
 }
 
 /* 메시지 목록: 스크롤바 없음 (WBP ScrollBarVisibility Collapsed) */

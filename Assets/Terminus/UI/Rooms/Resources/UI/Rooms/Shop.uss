@@ -14,7 +14,7 @@
     padding: 10px 24px 10px 24px;
     background-color: #26253C;
     border-width: 3px;
-    border-color: #3E3C5C;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     color: #ECE3CF;
     font-size: 20px;
@@ -24,12 +24,12 @@
 }
 .shop-leave:hover {
     background-color: #2E2D44;
-    border-color: #C9A45C;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     color: #ECE3CF;
 }
 .shop-leave:active {
     background-color: #1F1E33;
-    border-color: #A8894A;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_a8894aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     padding-top: 11px;
     padding-bottom: 9px;
 }

@@ -264,7 +264,8 @@ namespace Terminus.UI.Common
             e.style.paddingBottom = v;
         }
 
-        /// <summary>테두리. 두께는 디자인 픽셀(1080p 에서 3) 단위로 맞춤: 0 이 아니면 3 / 6 / 9 ...</summary>
+        /// <summary>테두리 = 픽셀 프레임 (2026-12-03). 두께 자리는 디자인 픽셀(1080p 에서 3) 단위로 비워 두고(레이아웃 그대로),
+        /// 그 위에 EdgeFrame 텍스처(계단 모서리 + 테두리색 1px + 안쪽 위 밝은 줄 + 안쪽 아래 어두운 줄)를 깐다. 바탕색은 그대로</summary>
         public static void Border(VisualElement e, float width, Color color)
         {
             if (e == null) return;
@@ -273,10 +274,54 @@ namespace Terminus.UI.Common
             e.style.borderRightWidth = width;
             e.style.borderTopWidth = width;
             e.style.borderBottomWidth = width;
-            e.style.borderLeftColor = color;
-            e.style.borderRightColor = color;
-            e.style.borderTopColor = color;
-            e.style.borderBottomColor = color;
+            var clear = new StyleColor(Color.clear);
+            e.style.borderLeftColor = clear;
+            e.style.borderRightColor = clear;
+            e.style.borderTopColor = clear;
+            e.style.borderBottomColor = clear;
+
+            if (width <= 0f || color.a <= 0f)
+            {
+                e.style.backgroundImage = new StyleBackground(StyleKeyword.Null);
+                return;
+            }
+            e.style.backgroundImage = new StyleBackground(EdgeFrame(color));
+            e.style.unitySliceLeft = 2;
+            e.style.unitySliceRight = 2;
+            e.style.unitySliceTop = 2;
+            e.style.unitySliceBottom = 2;
+            e.style.unitySliceScale = 3f;
+        }
+
+        static readonly Dictionary<Color32, Texture2D> EdgeFrames = new Dictionary<Color32, Texture2D>();
+
+        /// <summary>6x6 픽셀 프레임 (가운데 투명, 9-slice 2px). USS 쪽 Resources/UI/Pixel/Frames/gen/e_*.png 와 같은 그림</summary>
+        public static Texture2D EdgeFrame(Color edge)
+        {
+            Color32 key = edge;
+            if (EdgeFrames.TryGetValue(key, out var cached) && cached != null) return cached;
+            var tex = new Texture2D(6, 6, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = "EdgeFrame" };
+            var px = new Color32[36];
+            var hi = new Color32(255, 255, 255, 41);
+            var lo = new Color32(0, 0, 0, 97);
+            for (int y = 0; y < 6; y++)
+            for (int x = 0; x < 6; x++)
+            {
+                int top = 5 - y;   // 텍스처는 아래가 0 줄
+                bool corner = (x == 0 || x == 5) && (top == 0 || top == 5);
+                Color32 c = new Color32(0, 0, 0, 0);
+                if (!corner)
+                {
+                    if (x == 0 || x == 5 || top == 0 || top == 5) c = key;
+                    else if (top == 1) c = hi;
+                    else if (top == 4) c = lo;
+                }
+                px[y * 6 + x] = c;
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, false);
+            EdgeFrames[key] = tex;
+            return tex;
         }
 
         /// <summary>픽셀 UI (2026-12-02): 둥근 모서리를 쓰지 않음. 부르는 곳은 그대로 두고 여기서 0 으로</summary>

@@ -13,13 +13,13 @@
     padding: 0;
     background-color: #26253C;
     border-width: 3px;
-    border-color: rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_00000066"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     transition-duration: 0s;
 }
-.tm-classbtn:hover { background-color: #2E2D44; border-color: #8D8778; }
-.tm-classbtn:active { background-color: #1F232B; border-color: rgba(0, 0, 0, 0.4); }
-.tm-classbtn:disabled { background-color: #18172A; border-color: rgba(0, 0, 0, 0.4); opacity: 1; }
+.tm-classbtn:hover { background-color: #2E2D44; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_8d8778ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tm-classbtn:active { background-color: #1F232B; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_00000066"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tm-classbtn:disabled { background-color: #18172A; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_00000066"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; opacity: 1; }
 
 /* 선택 표시 (T_UI_SelectGlow 128x128, Margin 0.25 = 32px) */
 .tm-classglow {
@@ -65,14 +65,14 @@
     padding: 0 21px 0 21px;
     background-color: #18172A;
     border-width: 3px;
-    border-color: #2E2D44;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_2e2d44ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
 }
 .tm-slot-mine {
     position: absolute;
     left: 11px; top: 4px; right: 11px; bottom: 4px;
     border-width: 3px;
-    border-color: var(--t-gold);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
 }
 .tm-slot-empty {
@@ -93,7 +93,7 @@
     padding: 12px 14px 12px 14px;
     background-color: rgba(201, 164, 92, 0.08);
     border-width: 3px;
-    border-color: var(--t-gold);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
 }
 

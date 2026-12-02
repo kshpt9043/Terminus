@@ -10,7 +10,7 @@
     flex-direction: column;
     background-color: var(--t-board);
     border-width: 3px;
-    border-color: var(--t-line);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     padding: 10px 12px 10px 12px;
 }
@@ -27,7 +27,7 @@
     padding: 8px;
     background-color: rgb(35, 32, 42);
     border-width: 3px;
-    border-color: rgb(20, 18, 26);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_14121aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
 }
 .tc-relicbar__box { flex-direction: row; align-items: center; }
 

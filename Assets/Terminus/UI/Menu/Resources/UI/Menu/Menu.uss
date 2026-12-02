@@ -84,15 +84,15 @@
     padding: 6px 12px 6px 12px;
     background-color: var(--t-inset);
     border-width: 3px;
-    border-color: var(--t-line);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     color: var(--t-text-body);
     font-size: 20px;
     -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
     -unity-text-align: middle-left;
 }
-.tm-input:hover > .unity-base-text-field__input { border-color: var(--t-gold-pressed); }
-.tm-input:focus > .unity-base-text-field__input { border-color: var(--t-gold); }
+.tm-input:hover > .unity-base-text-field__input { border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_a8894aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tm-input:focus > .unity-base-text-field__input { border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 .tm-input .unity-base-text-field__input--placeholder { color: var(--t-text-faint); }
 
 /* ================================================================ 체크 칸 */
@@ -106,7 +106,7 @@
     border-radius: 0;
     -unity-background-image-tint-color: var(--t-gold-hover);
 }
-.tm-check:hover .unity-toggle__checkmark { border-color: var(--t-gold); }
+.tm-check:hover .unity-toggle__checkmark { border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 .tm-check .unity-toggle__text { margin-left: 8px; }
 .tm-check:disabled { opacity: 0.5; }
 
@@ -122,13 +122,13 @@
     min-height: 64px;
     background-color: #18172A;
     border-width: 3px;
-    border-color: #2E2D44;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_2e2d44ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     transition-duration: 0s;
 }
-.tm-room-entry:hover { background-color: #18172A; border-color: var(--t-gold); }
+.tm-room-entry:hover { background-color: #18172A; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 .tm-room-entry:active { background-color: #16181E; }
-.tm-room-entry:disabled { background-color: #14161A; border-color: #2E2D44; opacity: 0.6; }
+.tm-room-entry:disabled { background-color: #14161A; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_2e2d44ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; opacity: 0.6; }
 
 /* 잠김 표시 (Border LockMark: 흰 바탕 + 아주 어두운 글자) */
 .tm-lock {

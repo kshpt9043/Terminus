@@ -226,31 +226,31 @@
     flex-direction: column;
     background-color: var(--t-board);
     border-width: 3px;
-    border-color: var(--t-line);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     padding: 20px;
 }
-.tc-choice:hover { background-color: var(--t-disabled); border-color: var(--t-gold-pressed); }
-.tc-choice:active { background-color: var(--t-section); border-color: var(--t-gold); }
+.tc-choice:hover { background-color: var(--t-disabled); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_a8894aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tc-choice:active { background-color: var(--t-section); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 
 .tc-choice__title { white-space: normal; }
 .tc-choice__slot { margin-top: 8px; }
 .tc-choice__desc { margin-top: 0; }
 .tc-choice__footer { margin-top: 0; }
 
-.tc-choice--selected { border-width: 3px; border-color: var(--t-gold); }
-.tc-choice--selected:hover { border-color: var(--t-gold); }
-.tc-choice--highlight { border-width: 3px; border-color: var(--t-gold-hover); background-color: var(--t-disabled); }
-.tc-choice--highlight:hover { border-color: var(--t-gold-hover); }
-.tc-choice--danger { border-width: 3px; border-color: var(--t-alert); }
-.tc-choice--danger:hover { border-color: var(--t-alert); }
+.tc-choice--selected { border-width: 3px; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tc-choice--selected:hover { border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tc-choice--highlight { border-width: 3px; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_e6c47aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; background-color: var(--t-disabled); }
+.tc-choice--highlight:hover { border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_e6c47aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tc-choice--danger { border-width: 3px; border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c23b33ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tc-choice--danger:hover { border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c23b33ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 .tc-choice--selected:active,
 .tc-choice--highlight:active,
-.tc-choice--danger:active { background-color: var(--t-section); border-color: var(--t-gold-pressed); }
+.tc-choice--danger:active { background-color: var(--t-section); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_a8894aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 
 .tc-choice--disabled,
 .tc-choice--disabled:hover,
-.tc-choice--disabled:active { background-color: var(--t-disabled); border-color: var(--t-line); }
+.tc-choice--disabled:active { background-color: var(--t-disabled); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 .tc-choice--disabled > .tc-text { opacity: 0.5; }
 
 /* ================================================================ 확인 팝업 (ConfirmPopupWidget = WBP_ConfirmPopup)

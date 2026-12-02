@@ -25,8 +25,9 @@ namespace Terminus.Art.EditorTools
         public const string MapTextureRoot = UiTextureRoot + "UI/Textures/Map/";
 
         public static bool IsPixelMapTexture(string path) =>
-            path.StartsWith(MapTextureRoot)
-            && !path.Contains("T_Map_Glow") && !path.Contains("T_Map_SoftDot") && !path.Contains("T_Map_Vignette");
+            (path.StartsWith(MapTextureRoot)
+             && !path.Contains("T_Map_Glow") && !path.Contains("T_Map_SoftDot") && !path.Contains("T_Map_Vignette"))
+            || path.Contains("/Combat/T_Orb_");   // 에너지 구슬 = 9x9 픽셀 보석 (2026-12-03)
 
         void OnPreprocessTexture()
         {

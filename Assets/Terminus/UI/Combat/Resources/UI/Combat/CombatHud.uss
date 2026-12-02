@@ -15,7 +15,7 @@
     padding: 10px 18px 10px 18px;
     background-color: rgba(26, 24, 32, 0.82);   /* (0.010330, 0.009134, 0.014444, 0.82) */
     border-width: 3px;
-    border-color: #3A3542;                       /* (0.042311, 0.035601, 0.054480) */
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3a3542ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;                       /* (0.042311, 0.035601, 0.054480) */
     border-radius: 0;
 }
 
@@ -58,7 +58,7 @@
     padding: 14px;
     background-color: rgba(23, 21, 29, 0.84);   /* (0.008568, 0.007499, 0.012286, 0.84) */
     border-width: 3px;
-    border-color: #3A3542;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3a3542ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
 }
 .ch-skillrow { flex-direction: row; align-items: center; }
@@ -109,7 +109,7 @@
     height: 24px;
     border-radius: 0;
     border-width: 3px;
-    border-color: #0E0D12;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_0e0d12ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     align-items: center;
     justify-content: center;
 }
@@ -299,7 +299,7 @@
     padding: 4px 9px 4px 9px;
     background-color: rgba(10, 9, 14, 0.75);
     border-width: 3px;
-    border-color: rgba(232, 223, 203, 0.18);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_e8dfcb2e"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
 }
 .ch-tag-intent__icon {
     width: 28px;
@@ -315,20 +315,20 @@
     padding: 2px 8px 2px 8px;
     background-color: rgba(22, 40, 22, 0.85);    /* 선형 (0.008, 0.021, 0.008, 0.85) */
     border-width: 3px;
-    border-color: #5FC45A;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_5fc45aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
 }
 
 /* 대상 선택 칸: 캐릭터 둘레 금 테두리 2px, 마우스 올리면 밝은 금 3px. 속은 비움 */
 .ch-target {
     position: absolute;
     border-width: 3px;
-    border-color: #FFEDA0;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_ffeda0ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     background-color: rgba(255, 237, 160, 0.06);
 }
 .ch-target:hover,
 .ch-target--hot {
     border-width: 3px;
-    border-color: #FFF6D0;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_fff6d0ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     background-color: rgba(255, 246, 208, 0.14);
 }
 .ch-target:active { background-color: rgba(255, 246, 208, 0.2); }
@@ -344,7 +344,7 @@
     padding: 12px 14px 12px 14px;
     background-color: rgba(23, 20, 28, 0.96);
     border-width: 3px;
-    border-color: rgba(201, 165, 90, 0.6);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a55a99"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
 }
 .ch-card__body {
     margin-top: 8px;

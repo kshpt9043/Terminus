@@ -36,6 +36,18 @@ namespace Terminus.Tests
         [TestCase(300, 1f / 3f)]
         public void PixelScale_IsWholeDesignPixels(int height, float expected) => Assert.AreEqual(expected, UIRoot.PixelScale(height), 1e-5f);
 
+        [Test]
+        public void EdgeFrame_HasNotchedCornersAndEdgeColor()
+        {
+            var edge = new UnityEngine.Color32(201, 164, 92, 255);
+            var tex = UiStyle.EdgeFrame(edge);
+            Assert.AreEqual(6, tex.width);
+            Assert.AreEqual(0, ((UnityEngine.Color32)tex.GetPixel(0, 0)).a, "꼭짓점은 비움");
+            Assert.AreEqual(edge, (UnityEngine.Color32)tex.GetPixel(0, 2), "왼쪽 변 = 테두리색");
+            Assert.AreEqual(0, ((UnityEngine.Color32)tex.GetPixel(2, 2)).a, "가운데는 투명 (바탕색이 칠함)");
+            Assert.AreSame(tex, UiStyle.EdgeFrame(edge), "같은 색은 캐시");
+        }
+
         [TestCase("Galmuri11_Raster")]
         [TestCase("Galmuri11Bold_Raster")]
         [TestCase("Galmuri9_Raster")]

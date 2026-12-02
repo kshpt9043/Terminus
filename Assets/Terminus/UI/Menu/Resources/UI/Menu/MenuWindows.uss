@@ -10,5 +10,5 @@
 
 /* 창고 첫 화면 카드 (WBP RelicTabButton: 호버 테두리 0.391572,.. = 어두운 금, 눌림 테두리 금, 안쪽 20) */
 .tc-flat.tm-hubcard { padding: 20px; white-space: normal; }
-.tc-flat.tm-hubcard:hover { background-color: var(--t-disabled); border-color: var(--t-gold-pressed); }
-.tc-flat.tm-hubcard:active { background-color: var(--t-section); border-color: var(--t-gold); padding: 20px; }
+.tc-flat.tm-hubcard:hover { background-color: var(--t-disabled); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_a8894aff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
+.tc-flat.tm-hubcard:active { background-color: var(--t-section); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; padding: 20px; }

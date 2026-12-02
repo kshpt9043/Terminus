@@ -154,11 +154,11 @@
 .unity-base-text-field__input {
     background-color: var(--t-inset);
     color: var(--t-text-body);
-    border-color: var(--t-line);
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     -unity-font-definition: url("project://database/Assets/Terminus/UI/Fonts/Galmuri9_Raster.asset");
 }
 .unity-base-field__label { color: var(--t-text-sub); min-width: 120px; }
-.unity-toggle__checkmark { background-color: var(--t-inset); border-color: var(--t-line); }
+.unity-toggle__checkmark { background-color: var(--t-inset); border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px; }
 
 /* ---------------------------------------------------------------- 갈무리 크기별 글꼴 (UiFont.Apply 가 붙임) */
 /* 다른 USS 의 한 클래스 규칙보다 이기도록 .t-layer 아래로 (레이어 = UIRoot 가 만든 칸) */
