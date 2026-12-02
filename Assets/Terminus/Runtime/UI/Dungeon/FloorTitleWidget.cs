@@ -27,9 +27,19 @@ namespace Terminus.UI.Dungeon
             pickingMode = PickingMode.Position;
             RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
 
+            // 템플릿 6.12: 화면 전체 대신 가운데 띠만 디더로 어둡게 + 위아래 금 1px 줄
             var dim = new VisualElement { name = "FloorTitleDim", pickingMode = PickingMode.Ignore };
-            DungeonStyle.Fill(dim);
-            dim.style.backgroundColor = new Color(0f, 0f, 0f, 0.75f);
+            dim.style.position = Position.Absolute;
+            dim.style.left = 0;
+            dim.style.right = 0;
+            dim.style.top = new Length(50, LengthUnit.Percent);
+            dim.style.height = 300;
+            dim.style.marginTop = -150;
+            UiStyle.Dither(dim);
+            dim.style.borderTopWidth = 3;
+            dim.style.borderBottomWidth = 3;
+            dim.style.borderTopColor = UiColor.GoldPressed;
+            dim.style.borderBottomColor = UiColor.GoldPressed;
             Add(dim);
 
             var column = new VisualElement { name = "FloorTitleColumn", pickingMode = PickingMode.Ignore };
@@ -38,14 +48,16 @@ namespace Terminus.UI.Dungeon
             column.style.justifyContent = Justify.Center;
             Add(column);
 
-            _titleText = UiStyle.Text("", 40, UiColor.FromLinear(0.838799f, 0.768151f, 0.623960f), TextAnchor.MiddleCenter);
+            _titleText = UiStyle.Text("", 60, UiColor.GoldHover, TextAnchor.MiddleCenter, true);
+            _titleText.style.letterSpacing = 9f;
+            _titleText.style.textShadow = new TextShadow { offset = new Vector2(0f, 6f), blurRadius = 0f, color = Color.black };
             column.Add(_titleText);
 
-            _subtitleText = UiStyle.Text("", 22, UiColor.FromLinear(0.584078f, 0.371238f, 0.107023f), TextAnchor.MiddleCenter);
+            _subtitleText = UiStyle.Text("", 24, UiColor.FromLinear(0.584078f, 0.371238f, 0.107023f), TextAnchor.MiddleCenter, true);
             _subtitleText.style.marginTop = 8f;
             column.Add(_subtitleText);
 
-            _noteText = UiStyle.Text("", 16, UiColor.FromLinear(0.158961f, 0.450786f, 0.215861f), TextAnchor.MiddleCenter);
+            _noteText = UiStyle.Text("", 20, UiColor.FromLinear(0.158961f, 0.450786f, 0.215861f), TextAnchor.MiddleCenter);
             _noteText.style.marginTop = 18f;
             column.Add(_noteText);
 

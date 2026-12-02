@@ -60,7 +60,8 @@ namespace Terminus.UI.Rooms
             Add(content);
 
             // [3] TitleText 40 (0.584078, 0.371238, 0.107023) = #C9A45C
-            _titleText = UiStyle.Text("전투 승리!", 40, UiColor.Gold, TextAnchor.MiddleCenter, true);
+            _titleText = UiStyle.Text("전투 승리!", 40, UiColor.GoldHover, TextAnchor.MiddleCenter, true);
+            _titleText.style.textShadow = new TextShadow { offset = new Vector2(0f, 3f), blurRadius = 0f, color = Color.black };
             _titleText.name = "TitleText";
             content.Add(_titleText);
 

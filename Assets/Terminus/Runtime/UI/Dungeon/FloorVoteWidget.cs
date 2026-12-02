@@ -37,7 +37,7 @@ namespace Terminus.UI.Dungeon
 
             var dim = new VisualElement { name = "FloorVoteDim", pickingMode = PickingMode.Ignore };
             DungeonStyle.Fill(dim);
-            dim.style.backgroundColor = new Color(0f, 0f, 0f, 0.8f);
+            UiStyle.Dither(dim);   // 템플릿 6.22: 반투명 대신 디더
             Add(dim);
 
             var column = new VisualElement { name = "FloorVoteColumn", pickingMode = PickingMode.Ignore };

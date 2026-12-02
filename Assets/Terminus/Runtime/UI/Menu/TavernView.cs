@@ -74,9 +74,9 @@ namespace Terminus.UI.Menu
             Add(topFade);
 
             // [3] 제목 (왼쪽 60, 세로 가운데 63)
-            _title = MenuStyle.Text("주점", 22, UiColor.TextBody, true);
+            _title = MenuStyle.Text("주점", 36, UiColor.GoldHover);
             Abs(_title);
-            _title.style.left = 60;
+            _title.style.left = 48;
             _title.style.top = 63;
             _title.style.translate = new Translate(0, Length.Percent(-50));
             _title.style.textShadow = new TextShadow { offset = new Vector2(0f, 3f), color = new Color(0f, 0f, 0f, 0.6f) };
@@ -88,10 +88,12 @@ namespace Terminus.UI.Menu
             topRight.style.top = 63;
             topRight.style.translate = new Translate(0, Length.Percent(-50));
             Add(topRight);
-            _invite = new Button(() => RoomDirectory.InviteFriends()) { text = "+ 친구 초대" };
-            _invite.AddToClassList("tm-invite");
+            // 템플릿 6.4: 친구 초대 = 보조(청록) 작은 판
+            _invite = UiStyle.HexButton("+ 친구 초대", HexKind.Secondary, () => RoomDirectory.InviteFriends(), 12);
+            _invite.style.minWidth = 180;
             _invite.style.width = 180;
-            _invite.style.height = 69;
+            _invite.style.minHeight = 48;
+            _invite.style.height = 48;
             _invite.style.marginRight = 15;
             topRight.Add(_invite);
             _slotPanel = UiStyle.Row();
@@ -123,14 +125,20 @@ namespace Terminus.UI.Menu
             _illustration.style.bottom = 12;
             illustArea.Add(_illustration);
 
-            // [13] 정보 (왼쪽 960, 위 192, 864 x 700)
-            var info = Abs(UiStyle.Column());
-            info.style.left = 960;
-            info.style.top = 192;
-            info.style.width = 864;
-            info.style.height = 700;
-            Add(info);
-            _classTitle = MenuStyle.Text("", 54, UiColor.TextBody, true);
+            // 템플릿 6.4: 직업 고르기 + 정보를 돌 판 하나에 (위: 직업 버튼 줄, 아래: 이름 / 세력 / 패시브 / 스킬 / 설명)
+            var infoPanel = Abs(UiStyle.Panel(36f, 27f));
+            infoPanel.style.left = 930;
+            infoPanel.style.top = 150;
+            infoPanel.style.width = 930;
+            Add(infoPanel);
+            _classButtonBox = UiStyle.Row();
+            _classButtonBox.style.justifyContent = Justify.FlexStart;
+            _classButtonBox.style.alignItems = Align.FlexEnd;
+            _classButtonBox.style.marginBottom = 18;
+            infoPanel.Add(_classButtonBox);
+            var info = UiStyle.Column();
+            infoPanel.Add(info);
+            _classTitle = MenuStyle.Text("", 48, UiColor.GoldHover);
             _classTitle.style.textShadow = new TextShadow { offset = new Vector2(0f, 4f), color = new Color(0f, 0f, 0f, 0.6f) };
             info.Add(_classTitle);
             // 세력 줄: 심볼 64 + 이름
@@ -171,23 +179,16 @@ namespace Terminus.UI.Menu
             MenuStyle.Background(bottomFade, "/Game/KSH/Asset/T_UI_Fade");
             Add(bottomFade);
 
-            // [23] 나가기 (왼쪽 60, 아래에서 90 가운데)
-            _leave = MenuStyle.TextButton("나가기", OnLeave, 19, UiColor.TextAux);
+            // 나가기 (왼쪽 60, 아래에서 90 가운데) = 평평한 버튼
+            _leave = MenuStyle.FlatButton("나가기", OnLeave, 20);
             Abs(_leave);
             _leave.style.left = 60;
             _leave.style.bottom = 90;
-            _leave.style.height = 50;
+            _leave.style.height = 54;
             _leave.style.translate = new Translate(0, Length.Percent(50));
             Add(_leave);
 
-            // [26] 직업 버튼 (아래 가운데, 24 위)
-            _classButtonBox = Abs(UiStyle.Row());
-            _classButtonBox.style.left = 0;
-            _classButtonBox.style.right = 0;
-            _classButtonBox.style.bottom = 24;
-            _classButtonBox.style.justifyContent = Justify.Center;
-            _classButtonBox.style.alignItems = Align.FlexEnd;
-            Add(_classButtonBox);
+            // 직업 버튼 (정보 판 위 줄, 위에서 만듦)
             for (int i = 0; i < CharacterNames.ClassCount; ++i)
             {
                 var c = (CharacterClass)i;

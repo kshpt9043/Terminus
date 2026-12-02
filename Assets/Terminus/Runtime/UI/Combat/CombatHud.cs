@@ -152,7 +152,7 @@ namespace Terminus.UI.Combat
             _phaseLineBottom = new VisualElement { name = "PhaseLineBottom", pickingMode = PickingMode.Ignore };
             _phaseLineBottom.AddToClassList("ch-phaseband__line");
             _phaseLineBottom.AddToClassList("ch-phaseband__line--bottom");
-            _phaseText = UiStyle.Text("", 28, UiColor.Hex("FFEDA0"), TextAnchor.MiddleCenter, true);
+            _phaseText = UiStyle.Text("", 36, UiColor.Hex("FFEDA0"), TextAnchor.MiddleCenter, true);
             _phaseText.name = "PhaseText";
             _phaseText.pickingMode = PickingMode.Ignore;
             _phaseText.AddToClassList("ch-phasetext");
@@ -200,7 +200,7 @@ namespace Terminus.UI.Combat
             _endTurnButton.RegisterCallback<PointerLeaveEvent>(_ => _endTurnHovered = false);
             _endTurnSeal = new VisualElement { name = "EndTurnSeal", pickingMode = PickingMode.Ignore };
             _endTurnSeal.AddToClassList("ch-endturn__seal");
-            _endTurnLabel = UiStyle.Text("턴 종료", 26, UiColor.Hex("F0E8D6"), TextAnchor.MiddleCenter, true);
+            _endTurnLabel = UiStyle.Text("턴 종료", 24, UiColor.Hex("F0E8D6"), TextAnchor.MiddleCenter, true);
             _endTurnLabel.name = "EndTurnLabel";
             _endTurnLabel.pickingMode = PickingMode.Ignore;
             _endTurnLabel.AddToClassList("ch-endturn__label");

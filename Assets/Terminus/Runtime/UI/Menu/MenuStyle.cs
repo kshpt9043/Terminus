@@ -95,6 +95,18 @@ namespace Terminus.UI.Menu
             return p;
         }
 
+        /// <summary>골드 칩 (템플릿: 어두운 바탕 + 금 테두리 + 금 글자). 글자 하나를 칩 모양으로</summary>
+        public static Label GoldChip(Label l)
+        {
+            if (l == null) return null;
+            l.style.backgroundColor = UiColor.Hex("06050D");
+            UiStyle.Border(l, 3f, UiColor.GoldPressed);
+            UiStyle.Padding(l, 15f, 6f);
+            l.style.color = UiColor.GoldHover;
+            UiFont.Apply(l, 20);
+            return l;
+        }
+
         /// <summary>화면 전체 덮개 (position absolute 0 0 0 0)</summary>
         public static VisualElement FullScreen(Color? fill = null, PickingMode picking = PickingMode.Position)
         {

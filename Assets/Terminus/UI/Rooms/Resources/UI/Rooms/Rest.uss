@@ -8,6 +8,13 @@
     position: absolute;
     left: 485px;
     top: 213px;
+    /* 픽셀 UI: 그림 위 글자가 읽히게 판을 깖 (템플릿 판 문법) */
+    background-color: rgba(24, 23, 42, 0.92);
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    background-image: resource("UI/Pixel/Frames/gen/e_a8894aff");
+    -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
+    padding: 12px 36px 15px 36px;
 }
 
 /* [3] MessageText (484, 364). WBP 는 줄바꿈 없이 그대로 (글 안의 줄바꿈만) */
@@ -15,6 +22,13 @@
     position: absolute;
     left: 484px;
     top: 364px;
+    /* 픽셀 UI: 그림 위 글자가 읽히게 판을 깖 (템플릿 판 문법) */
+    background-color: rgba(24, 23, 42, 0.92);
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff");
+    -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
+    padding: 15px 30px 15px 30px;
 }
 
 /* [2] OptionBox (506.4, 592) 내용 크기. 선택지 520x74 이상, 아래 12 */

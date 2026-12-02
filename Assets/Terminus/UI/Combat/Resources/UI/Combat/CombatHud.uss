@@ -24,8 +24,8 @@
     position: absolute;
     top: 20px;
     left: 50%;
-    width: 760px;
-    height: 64px;
+    width: 1140px;   /* 템플릿 6.13: 760x44 (720p) */
+    height: 66px;
     translate: -50% 0;
     align-items: center;
     justify-content: center;
@@ -33,7 +33,7 @@
 .ch-phaseband__fill {
     position: absolute;
     left: 0; top: 0; right: 0; bottom: 0;
-    background-image: resource("UI/Textures/UI/Textures/Combat/T_Combat_BandFill");
+    background-image: resource("UI/Pixel/Frames/white");   /* 픽셀 UI: 끝이 흐려지는 그림 대신 단색 (색은 단계별 색조) */
     -unity-background-scale-mode: stretch-to-fill;
     -unity-background-image-tint-color: rgba(64, 50, 18, 0.88);
 }
@@ -41,14 +41,14 @@
     position: absolute;
     left: 0;
     right: 0;
-    height: 2px;
-    background-image: resource("UI/Textures/UI/Textures/Combat/T_Combat_BandLine");
+    height: 3px;
+    background-image: resource("UI/Pixel/Frames/white");
     -unity-background-scale-mode: stretch-to-fill;
     -unity-background-image-tint-color: #FFD978;
 }
 .ch-phaseband__line--top { top: 0; }
 .ch-phaseband__line--bottom { bottom: 0; }
-.ch-phasetext { letter-spacing: 4px; }   /* LetterSpacing 140 (1/1000 em) x 28 */
+.ch-phasetext { letter-spacing: 9px; }   /* LetterSpacing 140 (1/1000 em) x 28 */
 
 /* ================================================================ [8] SkillPanel (왼쪽 아래 28, -28) */
 .ch-skillpanel {
@@ -159,27 +159,29 @@
     border-width: 0;
     border-radius: 0;
     background-color: rgba(0, 0, 0, 0);
-    background-image: resource("UI/Textures/UI/Textures/Combat/T_EndTurn_Normal");
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    -unity-slice-left: 33;
-    -unity-slice-right: 33;
-    -unity-slice-top: 0;
-    -unity-slice-bottom: 0;
-    -unity-slice-scale: 0.5px;
+    /* 픽셀 UI: 주 행동 색 판 (흰 판 + 빨강 색조, 계단 모서리 + 3단 테두리 + 그림자) */
+    background-image: resource("UI/Pixel/Frames/plate");
+    -unity-background-image-tint-color: #A8322C;
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 6;
+    -unity-slice-scale: 3px;
     transition-duration: 0s;
 }
 .ch-endturn:hover {
     background-color: rgba(0, 0, 0, 0);
-    background-image: resource("UI/Textures/UI/Textures/Combat/T_EndTurn_Hover");
+    -unity-background-image-tint-color: #C9493F;
 }
 .ch-endturn:active {
     background-color: rgba(0, 0, 0, 0);
-    background-image: resource("UI/Textures/UI/Textures/Combat/T_EndTurn_Normal");
-    padding-top: 2px;
+    background-image: resource("UI/Pixel/Frames/plate_pressed");
+    -unity-background-image-tint-color: #8E2A25;
+    padding-top: 3px;
 }
 .ch-endturn:disabled {
     background-color: rgba(0, 0, 0, 0);
-    background-image: resource("UI/Textures/UI/Textures/Combat/T_EndTurn_Disabled");
+    -unity-background-image-tint-color: #2E2D44;
     padding-top: 0;
     opacity: 1;
 }

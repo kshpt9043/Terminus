@@ -42,6 +42,13 @@
     translate: -220px -50%;
     flex-direction: column;
     align-items: flex-start;
+    /* 템플릿 6.17: 진열은 돌 판 위 (그림 위 글자 / 가격이 읽히게) */
+    padding: 24px 30px 18px 30px;
+    background-color: rgba(24, 23, 42, 0.9);
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff");
+    -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
 }
 
 /* 랩 박스 (진열 칸) */

@@ -1,4 +1,5 @@
-// 원형 로딩 표시 (언리얼 UCircularThrobber 자리: 점 6개가 원을 그리며 돎)
+// 로딩 표시 (언리얼 UCircularThrobber 자리). 픽셀 UI 템플릿 6.10 (2026-12-03):
+// 돌아가는 원 대신 보석 4개가 차례로 켜짐 (회전하면 픽셀이 뭉개짐). 보석 = 전투 에너지 구슬 그림 (9x9 픽셀)
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -6,45 +7,39 @@ namespace Terminus.UI.Common
 {
     public sealed class Throbber : VisualElement
     {
-        /// <summary>한 바퀴 도는 시간 (초). 언리얼 기본 Period 0.75</summary>
+        /// <summary>한 바퀴(보석 전부 켜졌다 꺼짐) 시간 (초)</summary>
         public float Period = 0.75f;
 
-        readonly VisualElement _wheel;
+        readonly VisualElement[] _gems;
+        readonly Texture2D _on, _off;
         IVisualElementScheduledItem _tick;
         float _startTime;
+        int _shown = -1;
 
-        /// <param name="radius">원 반지름 (언리얼 Radius). 칸 크기 = 2 x radius</param>
-        public Throbber(float radius = 28f, int pieces = 6, Color? color = null)
+        /// <param name="radius">예전 원 반지름. 보석 한 개 크기 = radius (디자인 픽셀 3 배수로 맞춤)</param>
+        public Throbber(float radius = 28f, int pieces = 4, Color? color = null)
         {
             pickingMode = PickingMode.Ignore;
-            style.width = radius * 2f;
-            style.height = radius * 2f;
+            style.flexDirection = FlexDirection.Row;
             style.flexShrink = 0;
+            style.alignItems = Align.Center;
 
-            _wheel = new VisualElement { pickingMode = PickingMode.Ignore };
-            _wheel.style.position = Position.Absolute;
-            _wheel.style.left = 0;
-            _wheel.style.top = 0;
-            _wheel.style.right = 0;
-            _wheel.style.bottom = 0;
-            Add(_wheel);
-
-            float dot = Mathf.Max(4f, radius * 0.3f);
-            var c = color ?? UiColor.TextSub;
+            _on = UiTextures.LoadUnreal("/Game/UI/Textures/Combat/T_Orb_Energy");
+            _off = UiTextures.LoadUnreal("/Game/UI/Textures/Combat/T_Orb_EnergyEmpty");
+            float size = Mathf.Max(18f, Mathf.Round(radius * 0.9f / 9f) * 9f);   // 9px 보석의 정수 배
+            pieces = Mathf.Max(2, pieces);
+            _gems = new VisualElement[pieces];
             for (int i = 0; i < pieces; ++i)
             {
-                float a = i * Mathf.PI * 2f / pieces;
-                var d = new VisualElement { pickingMode = PickingMode.Ignore };
-                d.style.position = Position.Absolute;
-                d.style.width = dot;
-                d.style.height = dot;
-                d.style.left = radius + Mathf.Cos(a) * (radius - dot * 0.5f) - dot * 0.5f;
-                d.style.top = radius + Mathf.Sin(a) * (radius - dot * 0.5f) - dot * 0.5f;
-                UiStyle.Radius(d, dot * 0.5f);
-                d.style.backgroundColor = c;
-                d.style.opacity = 0.25f + 0.75f * (i + 1) / pieces;   // 꼬리가 흐려지게
-                _wheel.Add(d);
+                var g = new VisualElement { pickingMode = PickingMode.Ignore };
+                g.style.width = size;
+                g.style.height = size;
+                g.style.marginLeft = i == 0 ? 0 : size * 0.33f;
+                if (color.HasValue) g.style.unityBackgroundImageTintColor = color.Value;
+                _gems[i] = g;
+                Add(g);
             }
+            Show(0);
 
             RegisterCallback<AttachToPanelEvent>(_ => Start());
             RegisterCallback<DetachFromPanelEvent>(_ => _tick?.Pause());
@@ -53,14 +48,26 @@ namespace Terminus.UI.Common
         void Start()
         {
             _startTime = Time.realtimeSinceStartup;
-            if (_tick == null) _tick = schedule.Execute(Spin).Every(16);
+            if (_tick == null) _tick = schedule.Execute(Step).Every(50);
             else _tick.Resume();
         }
 
-        void Spin()
+        void Step()
         {
             float t = (Time.realtimeSinceStartup - _startTime) / Mathf.Max(0.05f, Period);
-            _wheel.style.rotate = new Rotate(new Angle((t % 1f) * 360f, AngleUnit.Degree));
+            Show(Mathf.FloorToInt((t % 1f) * (_gems.Length + 1)));
+        }
+
+        // 앞에서부터 count 개 켬
+        void Show(int count)
+        {
+            if (count == _shown) return;
+            _shown = count;
+            for (int i = 0; i < _gems.Length; ++i)
+            {
+                var tex = i < count ? _on : _off;
+                _gems[i].style.backgroundImage = tex != null ? new StyleBackground(tex) : new StyleBackground(StyleKeyword.None);
+            }
         }
     }
 }

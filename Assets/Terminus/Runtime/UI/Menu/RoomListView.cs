@@ -70,32 +70,33 @@ namespace Terminus.UI.Menu
             dim.style.justifyContent = Justify.Center;
             Add(dim);
 
-            var window = MenuStyle.RoundPanel(2f, 6f);
-            window.style.width = 960;
-            window.style.height = 720;
-            UiStyle.Padding(window, 36, 36);
+            // 템플릿 6.3: 돌 판 (주점 열기 / 비밀번호 창은 금 판)
+            var window = UiStyle.Panel(36f, 33f);
+            window.style.width = 1050;
+            window.style.height = 780;
             dim.Add(window);
 
             // [5] 위: 제목 / + 주점 열기 / 새로고침 / 닫기
             var header = UiStyle.Row();
             window.Add(header);
-            var title = MenuStyle.Text("주점 찾기", 22, UiColor.TextBody, true);
+            var title = MenuStyle.Text("주점 찾기", 36, UiColor.GoldHover);
             title.style.flexGrow = 1;
             header.Add(title);
 
             _openCreate = MenuStyle.PlateButton("+ 주점 열기", PlateKind.Teal, OpenCreate, 20);
-            _openCreate.style.width = 200;
-            _openCreate.style.height = 60;
+            _openCreate.style.width = 210;
+            _openCreate.style.height = 54;
             _openCreate.style.marginLeft = 18;
             header.Add(_openCreate);
 
-            _refresh = MenuStyle.TextButton("새로고침", Refresh, 18, UiColor.TextBody);
-            _refresh.style.marginLeft = 18;
-            _refresh.style.height = 60;
+            _refresh = MenuStyle.FlatButton("새로고침", Refresh, 12);
+            _refresh.style.marginLeft = 12;
+            _refresh.style.height = 48;
             header.Add(_refresh);
 
-            _close = MenuStyle.TextButton("닫기", Close, 18, UiColor.TextBody);
-            _close.style.height = 60;
+            _close = MenuStyle.FlatButton("닫기", Close, 12);
+            _close.style.marginLeft = 12;
+            _close.style.height = 48;
             header.Add(_close);
 
             // [14] 상태 줄
@@ -135,7 +136,7 @@ namespace Terminus.UI.Menu
             // [17] 주점 열기 창
             _createPanel = MakeInnerPanel(640, out var create);
             Add(_createPanel);
-            create.Add(MenuStyle.Text("주점 열기", 22, UiColor.TextBody, true));
+            create.Add(MenuStyle.Text("주점 열기", 36, UiColor.GoldHover));
             create.Add(FieldLabel("주점 이름", 14, 24));
             _roomName = MenuStyle.Input("", "비우면 무작위 이름", RunSession.MaxRoomNameLength);
             _roomName.style.marginTop = 6;
@@ -154,7 +155,8 @@ namespace Terminus.UI.Menu
             createButtons.style.marginTop = 24;
             createButtons.style.alignSelf = Align.FlexEnd;
             create.Add(createButtons);
-            var createCancel = MenuStyle.TextButton("취소", CloseCreate, 15, UiColor.TextAux);
+            var createCancel = MenuStyle.FlatButton("취소", CloseCreate, 12);
+            createCancel.style.height = 48;
             createCancel.style.marginRight = 18;
             createButtons.Add(createCancel);
             _createConfirm = MenuStyle.PlateButton("열기", PlateKind.Red, ConfirmCreate, 19);
@@ -165,7 +167,7 @@ namespace Terminus.UI.Menu
             // [35] 비밀번호 창
             _passwordPanel = MakeInnerPanel(560, out var pw);
             Add(_passwordPanel);
-            pw.Add(MenuStyle.Text("비밀번호", 22, UiColor.TextBody, true));
+            pw.Add(MenuStyle.Text("비밀번호", 36, UiColor.GoldHover));
             _joinPassword = MenuStyle.Input("", "영문 / 숫자 1~16자", 16, true);
             _joinPassword.style.marginTop = 6;
             pw.Add(_joinPassword);
@@ -176,7 +178,8 @@ namespace Terminus.UI.Menu
             pwButtons.style.marginTop = 24;
             pwButtons.style.alignSelf = Align.FlexEnd;
             pw.Add(pwButtons);
-            var pwCancel = MenuStyle.TextButton("취소", ClosePassword, 15, UiColor.TextAux);
+            var pwCancel = MenuStyle.FlatButton("취소", ClosePassword, 12);
+            pwCancel.style.height = 48;
             pwCancel.style.marginRight = 18;
             pwButtons.Add(pwCancel);
             var pwConfirm = MenuStyle.PlateButton("입장", PlateKind.Red, ConfirmPassword, 19);
@@ -209,9 +212,9 @@ namespace Terminus.UI.Menu
             overlay.style.alignItems = Align.Center;
             overlay.style.justifyContent = Justify.Center;
             overlay.style.display = DisplayStyle.None;
-            var panel = MenuStyle.RoundPanel(2f, 6f);
+            var panel = UiStyle.Panel(36f, 36f);
+            panel.AddToClassList("tc-panel--gold");
             panel.style.width = width;
-            UiStyle.Padding(panel, 36, 36);
             overlay.Add(panel);
             column = panel;
             return overlay;

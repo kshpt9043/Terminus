@@ -18,7 +18,7 @@
     padding: 24px 30px 24px 30px;
     background-color: #18172A;
     border-width: 3px;
-    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3e3c5cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c23b33ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
     border-radius: 0;
     flex-direction: column;
     align-items: stretch;

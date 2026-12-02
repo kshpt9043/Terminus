@@ -48,8 +48,9 @@ namespace Terminus.UI.Menu
             dim.style.alignItems = Align.Center;
             dim.style.justifyContent = Justify.Center;
             Add(dim);
-            var panel = MenuStyle.RoundPanel(1f, 6f);
-            UiStyle.Padding(panel, 30, 24);
+            // 템플릿 6.23: 금 판 + 모서리 못
+            var panel = UiStyle.Panel(36f, 30f);
+            panel.AddToClassList("tc-panel--gold");
             dim.Add(panel);
             var root = UiStyle.Column();
             root.style.width = 760;

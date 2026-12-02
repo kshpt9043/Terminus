@@ -46,70 +46,79 @@ namespace Terminus.UI.Menu
             AddToClassList("tm-fill");
             pickingMode = PickingMode.Position;
 
-            // [2] 배경 / [3] 위 그림자 (T_UI_Fade 를 위아래 뒤집어 위 78px)
+            // 픽셀 UI 템플릿 6.1 (2026-12-03): 오른쪽에 슬라임 왕국 그림, 왼쪽을 어둡게 해서 로고 + 버튼 열
             var bg = MenuStyle.FullScreen(null, PickingMode.Ignore);
-            MenuStyle.Background(bg, "/Game/KSH/Asset/T_UI_BG_Main");
+            var backdrop = Resources.Load<Terminus.Art.StageBackdrop>(Terminus.Art.StageBackdrop.ResourceFolder + "/slime");
+            if (backdrop != null && backdrop.Base != null)
+            {
+                bg.style.backgroundImage = new StyleBackground(backdrop.Base);
+                bg.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+                bg.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Bottom);
+            }
+            else MenuStyle.Background(bg, "/Game/KSH/Asset/T_UI_BG_Main");
             Add(bg);
-            var topFade = new VisualElement { pickingMode = PickingMode.Ignore };
-            topFade.style.position = Position.Absolute;
-            topFade.style.left = 0;
-            topFade.style.right = 0;
-            topFade.style.top = 0;
-            topFade.style.height = 78;
-            topFade.style.scale = new Scale(new Vector2(1f, -1f));
-            MenuStyle.Background(topFade, "/Game/KSH/Asset/T_UI_Fade");
-            Add(topFade);
+            // 왼쪽 34% 는 거의 검게, 60% 까지 옅어짐 (계단 3단: 픽셀 그림 위라 부드러운 그라데이션 대신)
+            AddShade(0f, 34f, 0.94f);
+            AddShade(34f, 39f, 0.78f);
+            AddShade(39f, 44f, 0.62f);
+            AddShade(44f, 49f, 0.46f);
+            AddShade(49f, 54f, 0.3f);
+            AddShade(54f, 60f, 0.15f);
 
-            // [4] 우상단 골드 (오른쪽 36, 위 39)
+            // 우상단 골드 칩 (어두운 바탕 + 금 테두리)
             var goldBox = UiStyle.Row();
             goldBox.pickingMode = PickingMode.Ignore;
             goldBox.style.position = Position.Absolute;
-            goldBox.style.right = 36;
-            goldBox.style.top = 39;
+            goldBox.style.right = 42;
+            goldBox.style.top = 36;
+            goldBox.style.backgroundColor = UiColor.Hex("06050D");
+            UiStyle.Border(goldBox, 3f, UiColor.GoldPressed);
+            UiStyle.Padding(goldBox, 15f, 9f);
             var coin = new Image { image = UiTextures.Load(UiTextures.Coin), pickingMode = PickingMode.Ignore };
-            coin.style.width = 33;
-            coin.style.height = 33;
+            coin.style.width = 30;
+            coin.style.height = 30;
             goldBox.Add(coin);
-            _goldText = MenuStyle.Text("", 19, UiColor.GoldHover, true);
-            _goldText.style.marginLeft = 12;
-            UiStyle.AddShadow(_goldText, 0.5f);
+            _goldText = MenuStyle.Text("", 20, UiColor.GoldHover);
+            _goldText.style.marginLeft = 9;
             goldBox.Add(_goldText);
             Add(goldBox);
 
-            // [7] 제목 (가운데, 위 138) + 금 줄
+            // 로고 (왼쪽 108, 위 135): 금 글자 + 아래 6 진한 금 그림자
             var titleBox = UiStyle.Column();
             titleBox.pickingMode = PickingMode.Ignore;
             titleBox.style.position = Position.Absolute;
-            titleBox.style.left = 0;
-            titleBox.style.right = 0;
-            titleBox.style.top = 138;
-            titleBox.style.alignItems = Align.Center;
-            var title = MenuStyle.Text("TERMINUS", 74, UiColor.TextBody, true, TextAnchor.MiddleCenter);
-            title.style.letterSpacing = 4.5f;   // LetterSpacing 60 (1/1000 em)
-            UiStyle.AddShadow(title, 0.7f);
+            titleBox.style.left = 108;
+            titleBox.style.top = 135;
+            var title = MenuStyle.Text("TERMINUS", 60, UiColor.GoldHover, true);
+            title.style.letterSpacing = 9f;
+            title.style.textShadow = new TextShadow { offset = new Vector2(0f, 6f), blurRadius = 0f, color = UiColor.Hex("5E4720") };
             titleBox.Add(title);
-            var goldLine = new Image { image = UiTextures.Load(UiTextures.GoldLine), pickingMode = PickingMode.Ignore };
-            goldLine.style.width = 256;
-            goldLine.style.height = 4;
-            titleBox.Add(goldLine);
+            var sub = MenuStyle.Text("4인 협동 던전", 20, UiColor.TextAux);
+            sub.style.letterSpacing = 6f;
+            sub.style.marginTop = 24;
+            titleBox.Add(sub);
             Add(titleBox);
 
-            // [10] 메뉴 (가운데, 위 417, 폭 510)
+            // 버튼 열 (왼쪽 108, 위 375, 폭 390, 사이 21). 던전 입장만 주 행동, 나머지는 평평한 버튼
             var menuBox = UiStyle.Column();
             menuBox.style.position = Position.Absolute;
-            menuBox.style.top = 417;
-            menuBox.style.left = new Length(50, LengthUnit.Percent);
-            menuBox.style.width = 510;
-            menuBox.style.marginLeft = -255;
+            menuBox.style.top = 375;
+            menuBox.style.left = 108;
+            menuBox.style.width = 390;
             menuBox.style.alignItems = Align.Stretch;
             Add(menuBox);
 
             _dungeon = AddPlate(menuBox, "던전 입장", PlateKind.Red, OnDungeonClicked);
-            _continue = AddPlate(menuBox, "이어하기", PlateKind.Amber, OnContinueClicked);
-            _tavern = AddPlate(menuBox, "주점 입장", PlateKind.Teal, OnTavernClicked);
-            AddTextButton(menuBox, "거점", OnBaseClicked, UiColor.TextBody);
-            AddTextButton(menuBox, "창고", OnStorageClicked, UiColor.TextBody);
-            AddTextButton(menuBox, "게임 종료", OnQuitClicked, null);
+            _continue = AddMenuButton(menuBox, "이어하기", OnContinueClicked);
+            _tavern = AddMenuButton(menuBox, "주점 입장", OnTavernClicked);
+            AddMenuButton(menuBox, "거점", OnBaseClicked);
+            AddMenuButton(menuBox, "창고", OnStorageClicked);
+            var quit = AddMenuButton(menuBox, "게임 종료", OnQuitClicked);
+            UiFont.Apply(quit, 12);
+            quit.style.width = 210;
+            quit.style.height = 42;
+            quit.style.marginTop = 15;
+            quit.style.alignSelf = Align.FlexStart;
 
             // 유니티 추가: 왼쪽 아래 이름 / 네트워크 모드
             var netBox = UiStyle.Column();
@@ -181,19 +190,37 @@ namespace Terminus.UI.Menu
 
         static Button AddPlate(VisualElement box, string label, PlateKind kind, System.Action onClick)
         {
-            var b = MenuStyle.PlateButton(label, kind, onClick, 27);
-            b.style.height = 87;
-            b.style.marginBottom = 12;
+            var b = MenuStyle.PlateButton(label, kind, onClick, 36);
+            b.style.height = 72;
+            b.style.marginBottom = 21;
+            b.style.unityTextAlign = TextAnchor.MiddleLeft;
+            b.style.paddingLeft = 30;
             box.Add(b);
             return b;
         }
 
-        static Button AddTextButton(VisualElement box, string label, System.Action onClick, Color? color)
+        static Button AddMenuButton(VisualElement box, string label, System.Action onClick)
         {
-            var b = MenuStyle.TextButton(label, onClick, 22, color);
-            b.style.height = 66;
+            var b = MenuStyle.FlatButton(label, onClick, 20);
+            b.style.height = 54;
+            b.style.marginBottom = 21;
+            b.style.unityTextAlign = TextAnchor.MiddleLeft;
+            b.style.paddingLeft = 30;
             box.Add(b);
             return b;
+        }
+
+        // 왼쪽 띠 하나 (가로 from% ~ to%) 를 검게 alpha 만큼
+        void AddShade(float from, float to, float alpha)
+        {
+            var v = new VisualElement { pickingMode = PickingMode.Ignore };
+            v.style.position = Position.Absolute;
+            v.style.top = 0;
+            v.style.bottom = 0;
+            v.style.left = new Length(from, LengthUnit.Percent);
+            v.style.width = new Length(to - from, LengthUnit.Percent);
+            v.style.backgroundColor = new Color(11f / 255f, 10f / 255f, 23f / 255f, alpha);
+            Add(v);
         }
 
         // ------------------------------------------------------------ 붙음 / 떨어짐 (언리얼 NativeConstruct / NativeDestruct)

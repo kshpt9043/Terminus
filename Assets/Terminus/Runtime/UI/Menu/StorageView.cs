@@ -58,7 +58,7 @@ namespace Terminus.UI.Menu
             _hub = Fill(UiStyle.Column());
             _hub.style.alignItems = Align.Center;
             stage.Add(_hub);
-            _hub.Add(MenuStyle.Text("창고", UiStyle.ScreenTitle, UiColor.TextBody, true, TextAnchor.MiddleCenter));
+            _hub.Add(MenuStyle.Text("창고", UiStyle.ScreenTitle, UiColor.GoldHover, false, TextAnchor.MiddleCenter));
             var cards = UiStyle.Row();
             cards.style.flexGrow = 1;
             cards.style.alignItems = Align.Center;
@@ -72,7 +72,7 @@ namespace Terminus.UI.Menu
             _list = Fill(UiStyle.Column());
             _list.style.alignItems = Align.Center;
             stage.Add(_list);
-            _listTitle = MenuStyle.Text("", UiStyle.ScreenTitle, UiColor.TextBody, true, TextAnchor.MiddleCenter);
+            _listTitle = MenuStyle.Text("", UiStyle.ScreenTitle, UiColor.GoldHover, false, TextAnchor.MiddleCenter);
             _list.Add(_listTitle);
             _count = MenuStyle.Text("", 13, UiColor.TextAux, true, TextAnchor.MiddleCenter);
             _count.style.marginTop = 6;
@@ -104,12 +104,14 @@ namespace Terminus.UI.Menu
             _grid.style.width = Columns * (ItemSlotWidget.DefaultSize.x + 12f);
             scroll.Add(_grid);
 
-            var detail = MenuStyle.RoundPanel(1f, 6f);
-            detail.style.width = 280;
+            // 템플릿 6.6: 상세 = 금 판
+            var detail = UiStyle.Panel(21f, 21f);
+            detail.AddToClassList("tc-panel--gold");
+            detail.style.width = 330;
             detail.style.marginLeft = 16;
             UiStyle.Padding(detail, 14, 14);
             body.Add(detail);
-            _detailName = MenuStyle.Wrap("", 17, UiColor.TextBody, true);
+            _detailName = MenuStyle.Wrap("", 24, UiColor.TextBody);
             detail.Add(_detailName);
             _detailInfo = MenuStyle.Wrap("", 13, UiColor.TextAux, true);
             _detailInfo.style.marginTop = 4;
@@ -124,7 +126,7 @@ namespace Terminus.UI.Menu
             corner.style.right = 0;
             corner.style.top = 0;
             stage.Add(corner);
-            _gold = MenuStyle.Text("", 15, UiColor.Gold, true);
+            _gold = MenuStyle.GoldChip(MenuStyle.Text("", 15, UiColor.Gold, true));
             corner.Add(_gold);
             _closeButton = CornerButton("돌아가기", Close);
             corner.Add(_closeButton);

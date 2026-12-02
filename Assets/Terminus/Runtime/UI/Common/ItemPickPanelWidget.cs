@@ -68,6 +68,7 @@ namespace Terminus.UI.Common
             UiStyle.Use(host, "Common");
             host.AddToClassList("tc-pickpanel-host");
             var plate = UiStyle.Panel(28f, 22f);
+            plate.AddToClassList("tc-panel--gold");   // 템플릿 6.15
             plate.AddToClassList("tc-pickpanel-host__plate");
             plate.Add(panel);
             host.Add(plate);

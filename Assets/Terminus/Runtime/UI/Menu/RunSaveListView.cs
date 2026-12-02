@@ -39,20 +39,23 @@ namespace Terminus.UI.Menu
             dim.style.justifyContent = Justify.Center;
             Add(dim);
 
-            var window = MenuStyle.RoundPanel(1f, 6f);
-            window.style.width = 760;
-            window.style.height = 600;
-            UiStyle.Padding(window, 20, 20);
+            // 템플릿 6.2: 금 판 + 모서리 못
+            var window = UiStyle.Panel(45f, 39f);
+            window.AddToClassList("tc-panel--gold");
+            window.style.width = 1080;
+            window.style.height = 780;
             dim.Add(window);
 
             // [5] 제목 / 닫기
             var header = UiStyle.Row();
             header.style.marginBottom = 14;
             window.Add(header);
-            var title = MenuStyle.Text("이어하기", 22, UiColor.TextBody, true);
+            var title = MenuStyle.Text("이어하기", 36, UiColor.GoldHover);
             title.style.flexGrow = 1;
             header.Add(title);
-            header.Add(MenuStyle.FlatButton("닫기", Close));
+            var close = MenuStyle.FlatButton("닫기", Close, 12);
+            close.style.height = 42;
+            header.Add(close);
 
             // [9] 상태 (경고색) / [10] 빈 목록 안내 / [11] 목록
             _status = MenuStyle.Wrap("", 15, UiColor.Alert, true);
@@ -168,9 +171,11 @@ namespace Terminus.UI.Menu
             style.flexDirection = FlexDirection.Row;
             style.alignItems = Align.Center;
             style.backgroundColor = UiColor.Card;
-            UiStyle.Border(this, 1f, UiColor.Line);
-            UiStyle.Radius(this, 6f);
-            UiStyle.Padding(this, 14, 10);
+            UiStyle.Border(this, 3f, UiColor.Line);
+            UiStyle.Padding(this, 21, 15);
+            // 올림 = 한 단계 밝게 (템플릿 6.2)
+            RegisterCallback<PointerEnterEvent>(_ => style.backgroundColor = UiColor.Disabled);
+            RegisterCallback<PointerLeaveEvent>(_ => style.backgroundColor = UiColor.Card);
 
             var info = UiStyle.Column();
             info.style.flexGrow = 1;
@@ -178,18 +183,21 @@ namespace Terminus.UI.Menu
             Add(info);
 
             var name = string.IsNullOrEmpty(summary.RoomName) ? "이름 없는 던전" : summary.RoomName;
-            info.Add(MenuStyle.Text(name, 17, UiColor.Gold, true));
-            info.Add(Line(RunSaveService.DescribeTitle(summary), 15, UiColor.TextSub));
-            info.Add(Line(RunSaveService.DescribePlayers(summary), 15, UiColor.TextBody));
-            info.Add(Line(summary.SavedAtTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture), 13, UiColor.TextFaint));
+            info.Add(MenuStyle.Text(name, 24, UiColor.TextBody, true));
+            info.Add(Line(RunSaveService.DescribeTitle(summary), 20, UiColor.TextSub));
+            info.Add(Line(RunSaveService.DescribePlayers(summary) + " · 저장 시각 " + summary.SavedAtTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture), 12, UiColor.TextAux));
 
             // [7] 불러오기 = 붉은 육각 / [9] 삭제 = 평평한 버튼
-            var load = UiStyle.HexButton("불러오기", HexKind.Primary, () => LoadClicked?.Invoke(SlotName), UiStyle.Body);
-            load.style.minWidth = 160;
-            load.style.marginLeft = 12;
-            load.style.marginRight = 6;
+            // 템플릿: 불러오기 = 보조(청록) 작은 판 / 삭제 = 작은 평평한 버튼
+            var load = UiStyle.HexButton("불러오기", HexKind.Secondary, () => LoadClicked?.Invoke(SlotName), 12);
+            load.style.minWidth = 150;
+            load.style.minHeight = 42;
+            load.style.marginLeft = 18;
+            load.style.marginRight = 9;
             Add(load);
-            Add(MenuStyle.FlatButton("삭제", () => DeleteClicked?.Invoke(SlotName)));
+            var del = MenuStyle.FlatButton("삭제", () => DeleteClicked?.Invoke(SlotName), 12);
+            del.style.height = 42;
+            Add(del);
         }
 
         static Label Line(string text, int size, Color color)

@@ -56,7 +56,7 @@ namespace Terminus.UI.Menu
             column.style.bottom = 0;
             column.style.alignItems = Align.Center;
             stage.Add(column);
-            _title = MenuStyle.Text("거점", UiStyle.ScreenTitle, UiColor.TextBody, true, TextAnchor.MiddleCenter);
+            _title = MenuStyle.Text("거점", UiStyle.ScreenTitle, UiColor.GoldHover, false, TextAnchor.MiddleCenter);
             column.Add(_title);
             _message = MenuStyle.Text("", UiStyle.Aux, UiColor.TextFaint, true, TextAnchor.MiddleCenter);
             _message.style.marginTop = 8;
@@ -73,7 +73,7 @@ namespace Terminus.UI.Menu
             corner.style.right = 0;
             corner.style.top = 0;
             stage.Add(corner);
-            _gold = MenuStyle.Text("", 15, UiColor.Gold, true);
+            _gold = MenuStyle.GoldChip(MenuStyle.Text("", 15, UiColor.Gold, true));
             corner.Add(_gold);
             corner.Add(CornerButton("돌아가기", Back));
             _mainMenu = CornerButton("메인화면", Close);
@@ -267,7 +267,7 @@ namespace Terminus.UI.Menu
                 body.style.height = CardSize.y * 0.8f;
                 card.Add(body);
 
-                var nameText = MenuStyle.Text(skill != null ? skill.DisplayName_KR : $"기본 스킬 {i + 1}", 20, UiColor.Gold, true, TextAnchor.MiddleCenter);
+                var nameText = MenuStyle.Text(skill != null ? skill.DisplayName_KR : $"기본 스킬 {i + 1}", 24, UiColor.GoldHover, true, TextAnchor.MiddleCenter);
                 body.Add(nameText);
 
                 string effect = skill == null ? ""
