@@ -29,11 +29,13 @@ namespace Terminus.Tests
         public void FaceClass_MatchesGalmuriGrid(int crisp, string face) => Assert.AreEqual(face, UiFont.FaceClass(crisp));
 
         [TestCase(720, 2f / 3f)]
-        [TestCase(900, 2f / 3f)]
+        [TestCase(700, 2f / 3f)]       // 720 바로 아래도 0.333 으로 안 떨어짐 (글자 사라짐 방지)
+        [TestCase(900, 900f / 1080f)]  // 1080 미만은 화면에 맞춰 부드럽게
         [TestCase(1080, 1f)]
+        [TestCase(1200, 1f)]
         [TestCase(1440, 4f / 3f)]
         [TestCase(2160, 2f)]
-        [TestCase(300, 1f / 3f)]
+        [TestCase(300, 2f / 3f)]
         public void PixelScale_IsWholeDesignPixels(int height, float expected) => Assert.AreEqual(expected, UIRoot.PixelScale(height), 1e-5f);
 
         [Test]

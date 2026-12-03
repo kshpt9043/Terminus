@@ -40,22 +40,62 @@ namespace Terminus.UI
         void Update()
         {
             if (Screen.height != _scaledHeight) ApplyPixelScale();
+            ApplyFontFilter();   // 한글은 동적 아틀라스라 새 아틀라스 장이 생길 수 있음
         }
 
+        void OnDisable() => SetFontFilter(FilterMode.Point);   // 에디터에서 에셋 텍스처에 Bilinear 가 남지 않게
+
         // 픽셀 UI 배율 (2026-12-02 결정): 화면은 1920x1080 단위로 짜여 있고, 디자인 1픽셀 = 1080p 에서 3 단위
-        // -> 배율을 1/3 단계로 내림해서 디자인 1픽셀이 늘 정수 화면 픽셀이 되게: 1080p 1, 720p 0.667, 1440p 1.333, 4K 2
-        // (예전 Scale With Screen Size 는 900p 에서 0.83 처럼 어중간한 배율이 나와 픽셀이 뭉개짐. 지금은 900p 도 0.667)
-        public static float PixelScale(int screenHeight) => Mathf.Max(1, screenHeight / 360) / 3f;
+        // -> 1080p 이상: 1/3 단계로 내림해서 디자인 1픽셀이 늘 정수 화면 픽셀 (1080p 1, 1440p 1.333, 4K 2)
+        // -> 1080p 미만 (2026-12-03): 어차피 정수가 안 맞으니 화면에 맞춰 부드럽게 (높이/1080), 0.667 아래로는 안 내림
+        //    (예전엔 720 미만이면 0.333 으로 떨어져 12px 글자가 4px -> 아예 안 보였음)
+        public static float PixelScale(int screenHeight) =>
+            screenHeight >= 1080 ? screenHeight / 360 / 3f : Mathf.Max(2f / 3f, screenHeight / 1080f);
 
         int _scaledHeight = -1;
+        float _scale = 1f;
 
         void ApplyPixelScale()
         {
             _scaledHeight = Screen.height;
+            _scale = PixelScale(Screen.height);
             var settings = _document != null ? _document.panelSettings : null;
             if (settings == null) return;
             settings.scaleMode = PanelScaleMode.ConstantPixelSize;
-            settings.scale = PixelScale(Screen.height);
+            settings.scale = _scale;
+        }
+
+        // 갈무리 래스터 글꼴은 점 필터: 1배보다 작게 그리면 픽셀 줄을 건너뛰어 획이 사라짐 -> 1 미만에서만 Bilinear (살짝 흐려도 보임)
+        int _filteredAtlases = -1;
+        FilterMode _fontFilter = FilterMode.Point;
+
+        void ApplyFontFilter()
+        {
+            var want = _scale < 1f ? FilterMode.Bilinear : FilterMode.Point;
+            int atlases = 0;
+            foreach (var fa in RasterFonts()) atlases += fa.atlasTextures != null ? fa.atlasTextures.Length : 0;
+            if (want == _fontFilter && atlases == _filteredAtlases) return;
+            _filteredAtlases = atlases;
+            SetFontFilter(want);
+        }
+
+        void SetFontFilter(FilterMode mode)
+        {
+            _fontFilter = mode;
+            foreach (var fa in RasterFonts())
+                foreach (var tex in fa.atlasTextures)
+                    if (tex != null) tex.filterMode = mode;
+        }
+
+        static readonly List<UnityEngine.TextCore.Text.FontAsset> _rasterFonts = new List<UnityEngine.TextCore.Text.FontAsset>();
+
+        // USS 가 불러온 갈무리 _Raster 글꼴들 (처음 찾은 뒤 캐시, 못 찾았으면 다음 프레임에 다시)
+        static List<UnityEngine.TextCore.Text.FontAsset> RasterFonts()
+        {
+            if (_rasterFonts.Count > 0) return _rasterFonts;
+            foreach (var fa in Resources.FindObjectsOfTypeAll<UnityEngine.TextCore.Text.FontAsset>())
+                if (fa.name.EndsWith("_Raster")) _rasterFonts.Add(fa);
+            return _rasterFonts;
         }
 
         void OnDestroy()

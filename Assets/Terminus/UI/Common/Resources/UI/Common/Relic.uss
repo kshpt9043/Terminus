@@ -18,12 +18,12 @@
 .tc-relictip__desc { margin-top: 8px; }
 
 /* ================================================================ 보유 유물 줄 (RelicBarWidget = WBP_RelicBar)
- * "유물 N" (13, #A89F8C, 오른쪽) 아래 판 #23202A + 1px #14121A, 안쪽 8
+ * "유물 N" (13, #A89F8C, 왼쪽) 아래 판 #23202A + 1px #14121A, 안쪽 8
  */
-.tc-relicbar { flex-direction: column; align-items: flex-end; }
-.tc-relicbar__count { margin-bottom: 8px; align-self: flex-end; }
+.tc-relicbar { flex-direction: column; align-items: flex-start; }
+.tc-relicbar__count { margin-bottom: 8px; align-self: flex-start; }
 .tc-relicbar__tray {
-    align-self: flex-end;
+    align-self: flex-start;
     padding: 8px;
     background-color: rgb(35, 32, 42);
     border-width: 3px;

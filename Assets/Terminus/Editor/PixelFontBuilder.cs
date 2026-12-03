@@ -19,10 +19,11 @@ namespace Terminus.EditorTools
         public static void Build()
         {
             var noto = Make("NotoSansKR-Regular", "NotoSansKR_Fallback", 48, GlyphRenderMode.SDFAA, 6);
-            var g11 = Make("Galmuri11", "Galmuri11_Raster", 12, GlyphRenderMode.RASTER_HINTED, 1);
-            var g11b = Make("Galmuri11-Bold", "Galmuri11Bold_Raster", 12, GlyphRenderMode.RASTER_HINTED, 1);
-            var g9 = Make("Galmuri9", "Galmuri9_Raster", 10, GlyphRenderMode.RASTER_HINTED, 1);
-            var g7 = Make("Galmuri7", "Galmuri7_Raster", 8, GlyphRenderMode.RASTER_HINTED, 1);
+            // 여백 4: 1080p 미만에선 아틀라스를 Bilinear 로 줄여 그림 (UIRoot) -> 여백 1 이면 옆 글자 가장자리가 점선처럼 비침
+            var g11 = Make("Galmuri11", "Galmuri11_Raster", 12, GlyphRenderMode.RASTER_HINTED, 4);
+            var g11b = Make("Galmuri11-Bold", "Galmuri11Bold_Raster", 12, GlyphRenderMode.RASTER_HINTED, 4);
+            var g9 = Make("Galmuri9", "Galmuri9_Raster", 10, GlyphRenderMode.RASTER_HINTED, 4);
+            var g7 = Make("Galmuri7", "Galmuri7_Raster", 8, GlyphRenderMode.RASTER_HINTED, 4);
 
             SetFallback(g11, noto);
             SetFallback(g11b, g11, noto);

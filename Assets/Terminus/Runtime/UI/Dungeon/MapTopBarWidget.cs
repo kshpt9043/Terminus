@@ -152,14 +152,17 @@ namespace Terminus.UI.Dungeon
             UiStyle.SetTextIfChanged(_currencyText, currency.ToString("N0", CultureInfo.InvariantCulture));
         }
 
-        void HandleExitClicked()
+        void HandleExitClicked() => ConfirmLeave("던전을 나가시겠습니까?");
+
+        /// <summary>확인 팝업 후 메인 화면으로 (상단바 나가기 / 전투 HUD 전투 포기)</summary>
+        public static void ConfirmLeave(string title)
         {
             // 방장이 나가면 세션이 닫혀 다른 사람도 같이 끝남
             bool hostWithOthers = ClientState.IAmHost && ClientState.Party.Players.Count(p => p.bConnected) > 1;
             string message = hostWithOthers
                 ? "메인 화면으로 돌아갑니다.\n방장이 나가면 다른 플레이어도 모두 게임이 끝납니다."
                 : "메인 화면으로 돌아갑니다.\n이번 진행은 사라집니다.";
-            ConfirmPopupWidget.Show("던전을 나가시겠습니까?", message, NetworkRoot.LeaveToMenu, "나가기", "취소");
+            ConfirmPopupWidget.Show(title, message, NetworkRoot.LeaveToMenu, "나가기", "취소");
         }
     }
 }

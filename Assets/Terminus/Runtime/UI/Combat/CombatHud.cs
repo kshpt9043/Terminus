@@ -6,7 +6,9 @@
 //  - 위 가운데: 턴 띠 760x64 (양끝이 흐려지는 띠 + 위아래 금선). 내 턴 / 기다림 / 적의 턴 / 배신자의 턴 / 승리 / 패배마다 색이 다름
 //  - 왼쪽 아래 판: 에너지 / 스킬 에너지 구슬 + 칸 92x84 (오른쪽 위 비용 원, 왼쪽 위 층 마름모, 강화 +N)
 //  - 아래 가운데: 안내 판 (대상 고르기 / 드래그 / 예약)
-//  - 오른쪽 아래: 유물 줄, 턴 종료 판 (봉랍 + 글자, 내 턴 아니면 "대기 중…"), 스탯 줄
+//  - 왼쪽 위 방 판 아래: 유물 줄 (12-03 피드백)
+//  - 오른쪽 위: 지도 보기 / 전투 포기 (12-03 피드백). 지도 보기 = 전투 HUD 를 숨기고 지도 화면을 띄움 (DungeonView 가 MapPeek 을 봄)
+//  - 오른쪽 아래: 턴 종료 판 (봉랍 + 글자, 내 턴 아니면 "대기 중…"), 스탯 줄
 //  - 캐릭터 / 몬스터를 따라다니는 표시 (TagLayer): 머리 위 행동 예고 / "대기", 발밑 보호막 4px + 체력 7px + 숫자 + 상태이상 칸,
 //    대상 선택 칸, 몬스터 정보 카드(툴팁), 동료의 행동 계획 / 예상 피해 (언리얼은 UPartyCommsWidget 이 그렸음)
 //
@@ -55,6 +57,12 @@ namespace Terminus.UI.Combat
         readonly VisualElement _statusRow;
         readonly RelicBarWidget _relicBar;
         readonly VisualElement _debugRow;
+        readonly VisualElement _corner;       // 오른쪽 위 지도 / 전투 포기 (지도를 보는 동안에도 보여야 해서 _content 밖)
+        readonly Button _mapButton;
+
+        /// <summary>전투 중에 지도를 보는 중 (DungeonView 가 지도 화면을 띄움)</summary>
+        public bool MapPeek { get; private set; }
+        public event System.Action MapPeekChanged;
 
         // ---- 그림
         readonly Texture2D _orbEnergy, _orbEnergyEmpty, _orbSkill, _orbSkillEmpty, _seal, _sealOff;
@@ -229,6 +237,15 @@ namespace Terminus.UI.Combat
             UiStyle.SetShown(_debugRow, false);
             _content.Add(_debugRow);
 
+            // 오른쪽 위: 지도 보기 / 전투 포기 (확인 팝업 후 메인 메뉴로)
+            _corner = new VisualElement { name = "Corner", pickingMode = PickingMode.Ignore };
+            _corner.AddToClassList("ch-corner");
+            _mapButton = UiStyle.FlatButton("지도", () => SetMapPeek(!MapPeek), UiStyle.Aux);
+            _corner.Add(_mapButton);
+            _corner.Add(UiStyle.FlatButton("전투 포기", () => Terminus.UI.Dungeon.MapTopBarWidget.ConfirmLeave("전투를 포기하시겠습니까?"), UiStyle.Aux));
+            UiStyle.SetShown(_corner, false);
+            Add(_corner);
+
             BuildSkillSlots(RunPlayer.NumEnhanceSkills);
             RegisterInput();
 
@@ -364,7 +381,9 @@ namespace Terminus.UI.Combat
             {
                 _visible = true;
                 UiStyle.SetShown(_content, true);
+                UiStyle.SetShown(_corner, true);
             }
+            if (MapPeek) return;   // 지도를 보는 중엔 HUD 갱신 안 함
 
             BuildFrame(area);
 
@@ -382,11 +401,24 @@ namespace Terminus.UI.Combat
         void HideHud()
         {
             _visible = false;
+            SetMapPeek(false);
+            UiStyle.SetShown(_corner, false);
             CancelTargeting();
             ClearDeclaredPlan();
             ClearCombatPlan();
             UiStyle.SetShown(_content, false);
             UpdateCatcher();
+        }
+
+        void SetMapPeek(bool peek)
+        {
+            if (peek == MapPeek) return;
+            MapPeek = peek;
+            if (peek) CancelTargeting();
+            UiStyle.SetShown(_content, _visible && !peek);
+            _corner.EnableInClassList("ch-corner--peek", peek);
+            _mapButton.text = peek ? "전투로" : "지도";
+            MapPeekChanged?.Invoke();
         }
 
         void BuildFrame(AreaInfo area)

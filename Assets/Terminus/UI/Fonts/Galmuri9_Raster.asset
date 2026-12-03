@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Galmuri9_Raster
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.TextCore.Text.FontAsset
   m_Version: 1.1.0
-  m_Material: {fileID: 1814999309652090166}
+  m_Material: {fileID: 5223171364391015812}
   m_SourceFontFileGUID: 74105dc2002f3dc449c4c03001ed72b1
   m_ShowObsoleteProperties: 0
   m_fontAssetCreationEditorSettings:
@@ -64,14 +64,14 @@ MonoBehaviour:
   m_GlyphTable: []
   m_CharacterTable: []
   m_AtlasTextures:
-  - {fileID: 6371429269524829650}
+  - {fileID: 7279492652815528832}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 1
   m_GetFontFeatures: 1
   m_ClearDynamicDataOnBuild: 1
   m_AtlasWidth: 1024
   m_AtlasHeight: 1024
-  m_AtlasPadding: 1
+  m_AtlasPadding: 4
   m_AtlasRenderMode: 4122
   m_UsedGlyphRects: []
   m_FreeGlyphRects:
@@ -116,7 +116,7 @@ MonoBehaviour:
   m_BoldStyleSpacing: 7
   m_ItalicStyleSlant: 35
   m_TabMultiple: 10
---- !u!21 &1814999309652090166
+--- !u!21 &5223171364391015812
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -140,7 +140,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _MainTex:
-        m_Texture: {fileID: 6371429269524829650}
+        m_Texture: {fileID: 7279492652815528832}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -148,7 +148,7 @@ Material:
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!28 &6371429269524829650
+--- !u!28 &7279492652815528832
 Texture2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

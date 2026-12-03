@@ -124,15 +124,16 @@ namespace Terminus.UI.Dungeon
             _hintSubText.style.marginTop = 6f;
             hintBox.Add(_hintSubText);
 
-            // 보유 유물 줄. 오른쪽 위 상단바 아래 (전투 HUD 도 오른쪽 위, 12-02 피드백)
+            // 보유 유물 줄. 왼쪽 위 상단바 아래 (전투 HUD 도 왼쪽 위, 12-03 피드백)
             _relicBar = new RelicBarWidget();
             _relicBar.style.position = Position.Absolute;
-            _relicBar.style.right = 28f;
+            _relicBar.style.left = 28f;
             _relicBar.style.top = RoomTopBarWidget.BarHeight + 16f;
             _mapScreen.Add(_relicBar);
 
             // ---- 다른 레이어에 붙는 화면들 (붙을 때 / 떨어질 때 같이)
             _combatHud = new CombatHud();
+            _combatHud.MapPeekChanged += Refresh;
             _spectate = new SpectateWidget();
             _spectate.ViewChanged += Refresh;
             _roomTopBar = new RoomTopBarWidget();
@@ -249,7 +250,7 @@ namespace Terminus.UI.Dungeon
             // 상점을 먼저 나왔으면 (동료가 아직 쇼핑 중이거나 다른 방이 안 끝남) 빈 상점 방 대신 지도에서 기다림 (12-02 피드백)
             var shown = AreaView.ShownArea;
             bool waitingOutsideShop = !spectating && _shopLeft && shown != null && shown.Room != null && shown.Room.Type == RoomType.STORE;
-            bool viewingArea = shown != null && shown.bInUse && !waitingOutsideShop;
+            bool viewingArea = shown != null && shown.bInUse && !waitingOutsideShop && !_combatHud.MapPeek;   // 전투 중 '지도' 버튼
             if (viewingArea == _mapShown)
             {
                 _mapShown = !viewingArea;
