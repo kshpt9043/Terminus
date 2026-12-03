@@ -102,3 +102,19 @@
 .tm-classbtn--portrait:active,
 .tm-classbtn--portrait:disabled { background-color: rgba(0, 0, 0, 0); border-width: 0; -unity-background-image-tint-color: #D8D8D8; }
 .tm-classbtn--portrait:hover { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: #FFFFFF; }
+
+/* 노션 배치 (2026-12-03): 넓은 직업 버튼 (초상 + 이름) + 고른 버튼 금 테두리 */
+.tm-classbtn--wide {
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px 0 18px;
+}
+.tm-classsel {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_c9a45cff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;
+}

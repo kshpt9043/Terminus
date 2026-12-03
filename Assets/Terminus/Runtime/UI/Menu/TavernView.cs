@@ -73,22 +73,24 @@ namespace Terminus.UI.Menu
             MenuStyle.Background(topFade, "/Game/KSH/Asset/T_UI_Fade");
             Add(topFade);
 
-            // [3] 제목 (왼쪽 60, 세로 가운데 63)
-            _title = MenuStyle.Text("주점", 36, UiColor.GoldHover);
+            // 노션 "캐릭터 선택 UI" 배치 (2026-12-03, 1920x1080 단위):
+            //  제목 위 가운데 / 왼쪽 판 = 일러스트, 오른쪽 판 = 위 설명 · 아래 패시브 (둘 다 705 x 480, 위 144)
+            //  그 아래 직업 버튼 한 줄 (위 660) / 맨 아래 오른쪽 시작하기 (멀티 = 준비 완료 + 출발, 왼쪽에 동료 칸)
+            _title = MenuStyle.Text("주점", 36, UiColor.GoldHover, false, TextAnchor.MiddleCenter);
             Abs(_title);
-            _title.style.left = 48;
-            _title.style.top = 63;
+            _title.style.left = 0;
+            _title.style.right = 0;
+            _title.style.top = 51;
             _title.style.translate = new Translate(0, Length.Percent(-50));
             _title.style.textShadow = new TextShadow { offset = new Vector2(0f, 3f), color = new Color(0f, 0f, 0f, 0.6f) };
             Add(_title);
 
-            // [4] 오른쪽 위: 친구 초대 + 플레이어 칸 4개 (오른쪽 60, 세로 가운데 63)
+            // 오른쪽 위: 친구 초대 + 나가기 (멀티)
             var topRight = Abs(UiStyle.Row());
             topRight.style.right = 60;
-            topRight.style.top = 63;
+            topRight.style.top = 51;
             topRight.style.translate = new Translate(0, Length.Percent(-50));
             Add(topRight);
-            // 템플릿 6.4: 친구 초대 = 보조(청록) 작은 판
             _invite = UiStyle.HexButton("+ 친구 초대", HexKind.Secondary, () => RoomDirectory.InviteFriends(), 12);
             _invite.style.minWidth = 180;
             _invite.style.width = 180;
@@ -96,27 +98,25 @@ namespace Terminus.UI.Menu
             _invite.style.height = 48;
             _invite.style.marginRight = 15;
             topRight.Add(_invite);
-            _slotPanel = UiStyle.Row();
-            topRight.Add(_slotPanel);
-            for (int i = 0; i < MaxSlots; ++i)
-            {
-                var slot = new PlayerSlotView();
-                _slots.Add(slot);
-                _slotPanel.Add(slot);
-            }
+            _leave = MenuStyle.FlatButton("나가기", OnLeave, 20);
+            _leave.style.height = 48;
+            topRight.Add(_leave);
 
-            // [9] 일러스트 자리 (왼쪽 120, 위 165, 720 x 705): 바닥 그림자 + 일러스트 (아래 가운데)
-            var illustArea = Abs(new VisualElement { pickingMode = PickingMode.Ignore });
-            illustArea.style.left = 120;
-            illustArea.style.top = 165;
-            illustArea.style.width = 720;
-            illustArea.style.height = 705;
+            // 왼쪽 판: 일러스트 (금 판, 바닥 그림자 + 그림은 아래 가운데. 판 위로 조금 넘쳐도 됨)
+            var illustArea = Abs(UiStyle.Panel(0f, 0f));
+            illustArea.AddToClassList("tc-panel--gold");
+            illustArea.pickingMode = PickingMode.Ignore;
+            illustArea.style.left = PanelLeft;
+            illustArea.style.top = PanelTop;
+            illustArea.style.width = IllustW;
+            illustArea.style.height = IllustH;
+            illustArea.style.overflow = Overflow.Visible;
             Add(illustArea);
             var floorShadow = Abs(new Image { image = UiTextures.LoadUnreal("/Game/KSH/Asset/T_UI_FloorShadow"), pickingMode = PickingMode.Ignore });
-            floorShadow.style.width = 540;
-            floorShadow.style.height = 54;
-            floorShadow.style.left = 90;
-            floorShadow.style.bottom = 0;
+            floorShadow.style.width = 450;
+            floorShadow.style.height = FloorShadowH;
+            floorShadow.style.left = (IllustW - 450) / 2f;
+            floorShadow.style.bottom = FloorGap;
             illustArea.Add(floorShadow);
             _illustration = Abs(new Image { scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore });
             _illustration.style.left = 0;
@@ -125,50 +125,51 @@ namespace Terminus.UI.Menu
             _illustration.style.bottom = 12;
             illustArea.Add(_illustration);
 
-            // 템플릿 6.4: 직업 고르기 + 정보를 돌 판 하나에 (위: 직업 버튼 줄, 아래: 이름 / 세력 / 패시브 / 스킬 / 설명)
-            var infoPanel = Abs(UiStyle.Panel(36f, 27f));
-            infoPanel.style.left = 930;
-            infoPanel.style.top = 150;
-            infoPanel.style.width = 930;
+            // 오른쪽 판: 위 = 이름 / 세력 / 스탯 / 기본 스킬 / 설명, 아래 = 패시브
+            var infoPanel = Abs(UiStyle.Panel(0f, 0f));
+            infoPanel.style.left = PanelLeft + IllustW + PanelGap;
+            infoPanel.style.top = PanelTop;
+            infoPanel.style.width = IllustW;
+            infoPanel.style.height = IllustH;
             Add(infoPanel);
-            _classButtonBox = UiStyle.Row();
-            _classButtonBox.style.justifyContent = Justify.FlexStart;
-            _classButtonBox.style.alignItems = Align.FlexEnd;
-            _classButtonBox.style.marginBottom = 18;
-            infoPanel.Add(_classButtonBox);
             var info = UiStyle.Column();
+            info.style.flexGrow = 1;
+            info.style.flexShrink = 1;
+            info.style.overflow = Overflow.Hidden;
+            UiStyle.Padding(info, 30, 21);
             infoPanel.Add(info);
-            _classTitle = MenuStyle.Text("", 48, UiColor.GoldHover);
-            _classTitle.style.textShadow = new TextShadow { offset = new Vector2(0f, 4f), color = new Color(0f, 0f, 0f, 0.6f) };
-            info.Add(_classTitle);
-            // 세력 줄: 심볼 64 + 이름
-            var factionRow = UiStyle.Row();
-            factionRow.style.alignItems = Align.Center;
-            info.Add(factionRow);
-            _factionEmblem = UiTextures.Emblem("", 64);
+            var nameRow = UiStyle.Row();
+            nameRow.style.alignItems = Align.Center;
+            info.Add(nameRow);
+            _classTitle = MenuStyle.Text("", 36, UiColor.GoldHover);
+            _classTitle.style.textShadow = new TextShadow { offset = new Vector2(0f, 3f), color = new Color(0f, 0f, 0f, 0.6f) };
+            _classTitle.style.marginRight = 18;
+            nameRow.Add(_classTitle);
+            _factionEmblem = UiTextures.Emblem("", 48);
             _factionEmblem.style.marginRight = 4;
-            factionRow.Add(_factionEmblem);
+            nameRow.Add(_factionEmblem);
             _faction = MenuStyle.Text("", 15, UiColor.Gold, true);
-            UiStyle.Padding(_faction, 6, 6);
-            factionRow.Add(_faction);
-            _stats = MenuStyle.Text("", 17, UiColor.TextBody, true);
-            _stats.style.marginTop = 12;
+            nameRow.Add(_faction);
+            _stats = MenuStyle.Text("", 15, UiColor.TextBody, true);
+            _stats.style.marginTop = 9;
             info.Add(_stats);
-            var passiveFrame = new VisualElement();
-            passiveFrame.AddToClassList("tm-passive");
-            passiveFrame.style.marginTop = 27;
-            passiveFrame.style.marginBottom = 21;
-            info.Add(passiveFrame);
-            passiveFrame.Add(MenuStyle.Text("패시브", 15, UiColor.GoldHover, true));
-            _passive = MenuStyle.Wrap("", 19, UiColor.TextBody, true);
-            _passive.style.marginTop = 6;
-            passiveFrame.Add(_passive);
             _skills = MenuStyle.Wrap("", 14, UiColor.TextBody, true);
-            _skills.style.marginTop = 24;
+            _skills.style.marginTop = 15;
             info.Add(_skills);
             _description = MenuStyle.Wrap("", 15, UiColor.TextSub, true);
-            _description.style.marginTop = 24;
+            _description.style.marginTop = 15;
             info.Add(_description);
+            var passiveFrame = new VisualElement();
+            passiveFrame.AddToClassList("tm-passive");
+            passiveFrame.style.flexShrink = 0;
+            passiveFrame.style.marginLeft = 18;
+            passiveFrame.style.marginRight = 18;
+            passiveFrame.style.marginBottom = 18;
+            infoPanel.Add(passiveFrame);
+            passiveFrame.Add(MenuStyle.Text("패시브", 15, UiColor.GoldHover, true));
+            _passive = MenuStyle.Wrap("", 15, UiColor.TextBody, true);
+            _passive.style.marginTop = 6;
+            passiveFrame.Add(_passive);
 
             // [22] 아래 그림자 (180px)
             var bottomFade = Abs(new VisualElement { pickingMode = PickingMode.Ignore });
@@ -179,16 +180,13 @@ namespace Terminus.UI.Menu
             MenuStyle.Background(bottomFade, "/Game/KSH/Asset/T_UI_Fade");
             Add(bottomFade);
 
-            // 나가기 (왼쪽 60, 아래에서 90 가운데) = 평평한 버튼
-            _leave = MenuStyle.FlatButton("나가기", OnLeave, 20);
-            Abs(_leave);
-            _leave.style.left = 60;
-            _leave.style.bottom = 90;
-            _leave.style.height = 54;
-            _leave.style.translate = new Translate(0, Length.Percent(50));
-            Add(_leave);
-
-            // 직업 버튼 (정보 판 위 줄, 위에서 만듦)
+            // 직업 버튼 한 줄 (판 두 개 폭에 고르게)
+            _classButtonBox = Abs(UiStyle.Row());
+            _classButtonBox.style.left = PanelLeft;
+            _classButtonBox.style.top = 660;
+            _classButtonBox.style.width = IllustW * 2 + PanelGap;
+            _classButtonBox.style.justifyContent = Justify.SpaceBetween;
+            Add(_classButtonBox);
             for (int i = 0; i < CharacterNames.ClassCount; ++i)
             {
                 var c = (CharacterClass)i;
@@ -200,35 +198,45 @@ namespace Terminus.UI.Menu
                 _classButtonBox.Add(button);
             }
 
-            // [27] 오른쪽 아래: 준비 / 출발 (오른쪽 60, 아래에서 90 가운데)
+            // 맨 아래 왼쪽: 동료 칸 4개 (멀티)
+            _slotPanel = Abs(UiStyle.Row());
+            _slotPanel.style.left = PanelLeft - 15;
+            _slotPanel.style.top = 801;
+            Add(_slotPanel);
+            for (int i = 0; i < MaxSlots; ++i)
+            {
+                var slot = new PlayerSlotView();
+                slot.style.width = 255;
+                _slots.Add(slot);
+                _slotPanel.Add(slot);
+            }
+
+            // 맨 아래 오른쪽: 준비 / 출발 (싱글 = 시작하기만)
             var actionBox = Abs(UiStyle.Row());
-            actionBox.style.right = 60;
-            actionBox.style.bottom = 90;
-            actionBox.style.translate = new Translate(0, Length.Percent(50));
+            actionBox.style.right = PanelLeft;
+            actionBox.style.top = 801;
             Add(actionBox);
             _ready = MenuStyle.PlateButton("준비 완료", PlateKind.Red, OnReadyClicked, 19);
-            _ready.style.width = 255;
+            _ready.style.width = 240;
             _ready.style.height = 84;
-            _ready.style.marginRight = 21;
+            _ready.style.marginRight = 18;
             actionBox.Add(_ready);
             _start = MenuStyle.PlateButton("출발", PlateKind.Teal, OnStartClicked, 19);
-            _start.style.width = 255;
+            _start.style.width = 240;
             _start.style.height = 84;
             actionBox.Add(_start);
 
-            // [34] 기다림 안내 (오른쪽 60, 아래 150 위)
+            // 기다림 안내 / 하드 모드 (시작 버튼 아래)
             _wait = MenuStyle.Text("", 16, UiColor.TextAux, true, TextAnchor.MiddleRight);
             Abs(_wait);
-            _wait.style.right = 60;
-            _wait.style.bottom = 150;
+            _wait.style.right = PanelLeft;
+            _wait.style.top = 906;
             _wait.style.display = DisplayStyle.None;
             Add(_wait);
-
-            // 하드 모드 (유니티 추가 배치: 출발 버튼 위)
             _hardMode = MenuStyle.Check("하드 모드 (죽으면 들고 간 창고 유물이 창고에서 사라짐)", false, 15, UiColor.TextSub);
             Abs(_hardMode);
-            _hardMode.style.right = 60;
-            _hardMode.style.bottom = 190;
+            _hardMode.style.right = PanelLeft;
+            _hardMode.style.top = 945;
             _hardMode.RegisterValueChangedCallback(OnHardModeChanged);
             Add(_hardMode);
 
@@ -236,6 +244,11 @@ namespace Terminus.UI.Menu
             RegisterCallback<AttachToPanelEvent>(_ => OnAttached());
             RegisterCallback<DetachFromPanelEvent>(_ => OnDetached());
         }
+
+        // 판 배치 (1920x1080 단위)
+        const float PanelLeft = 225f, PanelTop = 144f, PanelGap = 60f;
+        const float IllustW = 705f, IllustH = 480f;
+        const float FloorGap = 24f, FloorShadowH = 45f;
 
         static T Abs<T>(T e) where T : VisualElement
         {
@@ -365,10 +378,11 @@ namespace Terminus.UI.Menu
                 return;
             }
 
-            // 픽셀 그림은 정수 배율로 크게, 발(아래 투명 2px 위)이 바닥 그림자 가운데에 닿게 (칸 720 x 705, 그림자 54 높이)
+            // 픽셀 그림은 정수 배율로 크게, 발(아래 투명 2px 위)이 바닥 그림자 가운데에 닿게 (판 705 x 480, 그림이 판 위로 넘쳐도 됨)
             var first = flipbook.GetFrame(0);
             float w = first.rect.width * IllustPixelScale, h = first.rect.height * IllustPixelScale;
-            SetIllustrationRect(360f - w / 2f, 705f - 27f + 2f * IllustPixelScale - h, 360f - w / 2f, 27f - 2f * IllustPixelScale);
+            float foot = FloorGap + FloorShadowH / 2f - 2f * IllustPixelScale;
+            SetIllustrationRect(IllustW / 2f - w / 2f, IllustH - foot - h, IllustW / 2f - w / 2f, foot);
 
             _illustFlipbook = flipbook;
             _illustFrame = 0;
@@ -387,7 +401,7 @@ namespace Terminus.UI.Menu
             }
         }
 
-        const float IllustPixelScale = 11f;   // 98px 캔버스 기준, 예전 맞춤 배율(약 7.3)의 1.5배
+        const float IllustPixelScale = 7f;   // 노션 배치 판(높이 480)에 맞춤: 64px 캔버스 448, 성기사 78px 546 (내용은 60px = 420)
 
         void SetIllustrationRect(float left, float top, float right, float bottom)
         {
@@ -536,12 +550,14 @@ namespace Terminus.UI.Menu
             UiStyle.SetShown(_ready, false);
             UiStyle.SetShown(_wait, false);
             _title.text = "캐릭터 선택";
+            _start.text = "시작하기";
+            MenuStyle.SetPlateKind(_start, PlateKind.Red);
             UiStyle.SetShown(_start, true);
             _start.SetEnabled(true);
         }
     }
 
-    /// <summary>직업 버튼 (언리얼 UClassButton + WBP_ClassButton): 96 칸 + 선택 빛 + 이름</summary>
+    /// <summary>직업 버튼 (언리얼 UClassButton + WBP_ClassButton). 노션 배치: 넓은 버튼 (초상 96 + 이름), 고르면 금 테두리</summary>
     public sealed class ClassButtonView : VisualElement
     {
         readonly VisualElement _glow;
@@ -556,42 +572,37 @@ namespace Terminus.UI.Menu
         {
             Class = c;
             MenuStyle.Use(this, "Menu", "Tavern");
-            style.width = 132;
-            style.alignItems = Align.Center;
+            style.width = 345;
+            style.height = 108;
 
-            var box = new VisualElement();
-            box.style.width = 128;
-            box.style.height = 128;
-            box.style.alignItems = Align.Center;
-            box.style.justifyContent = Justify.Center;
-            Add(box);
             _click = new Button(() => Chosen?.Invoke(Class));
             _click.AddToClassList("tm-classbtn");
-            // 초상이 있으면 네모 칸 대신 그림 (상체 48px -> 2배)
+            _click.AddToClassList("tm-classbtn--wide");
+            Add(_click);
+            // 초상 (상체 48px -> 2배)
             var portrait = Resources.Load<MonsterVisualSet>("Visuals/Characters/" + c)?.Portrait;
             if (portrait != null)
             {
-                _click.AddToClassList("tm-classbtn--portrait");
-                _click.style.backgroundImage = new StyleBackground(portrait);
+                var face = new VisualElement { pickingMode = PickingMode.Ignore };
+                face.style.width = 96;
+                face.style.height = 96;
+                face.style.marginRight = 12;
+                face.style.backgroundImage = new StyleBackground(portrait);
+                _click.Add(face);
             }
-            box.Add(_click);
-            _glow = new VisualElement { pickingMode = PickingMode.Ignore };
-            _glow.AddToClassList("tm-classglow");
-            _glow.style.display = DisplayStyle.None;
-            box.Add(_glow);
+            _label = MenuStyle.Text(label, 20, UiColor.TextAux, true, TextAnchor.MiddleLeft);
+            _label.pickingMode = PickingMode.Ignore;
+            _click.Add(_label);
 
-            _label = MenuStyle.Text(label, 19, UiColor.TextAux, true, TextAnchor.MiddleCenter);
-            _label.style.paddingLeft = 4;
-            _label.style.paddingRight = 4;
-            _label.style.paddingBottom = 2;
-            Add(_label);
+            _glow = new VisualElement { pickingMode = PickingMode.Ignore };
+            _glow.AddToClassList("tm-classsel");
+            Add(_glow);
             SetSelected(false);
         }
 
         public void SetSelected(bool selected)
         {
             _glow.style.display = selected ? DisplayStyle.Flex : DisplayStyle.None;
-            // 1d 팔레트: 선택되면 금색, 아니면 보조 글자색
             _label.style.color = selected ? UiColor.GoldHover : UiColor.TextAux;
         }
     }

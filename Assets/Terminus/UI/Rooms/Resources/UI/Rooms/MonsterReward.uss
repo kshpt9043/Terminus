@@ -2,18 +2,18 @@
  * 방 클리어 보상 (언리얼 UMonsterRewardWidget + WBP_MonsterReward). 클래스 접두사 mr-
  */
 
-/* [1] RewardDim: 검정 0.75 화면 전체 */
+/* [1] RewardDim: 노션 "보상 UI" (2026-12-03) = 바탕을 어둡게 하지 않음 (전투 HUD 그대로, 카드만 뜸). 클릭만 막음 */
 .mr-dim {
     position: absolute;
     left: 0; top: 0; right: 0; bottom: 0;
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgba(0, 0, 0, 0);
 }
 
 /* [2] ContentBox: 가운데 (앵커 0.5 / 정렬 0.5), 내용 크기 */
 .mr-content {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 44%;   /* 전투 HUD 아래 판들 위 */
     translate: -50% -50%;
     flex-direction: column;
     align-items: center;
@@ -40,4 +40,11 @@
 
 .mr-replace { margin-top: 24px; }
 .mr-result { margin-top: 24px; }
-.mr-next { margin-top: 24px; }
+/* 다음으로 = 턴 종료 자리·크기 그대로 덮음 (오른쪽 아래, 노션 보상 UI. 턴 종료 260x76 = RightColumn 아래 28 + 스탯 판 + 여백 10) */
+.mr-next {
+    position: absolute;
+    right: 28px;
+    bottom: 76px;
+    width: 260px;
+    height: 80px;
+}

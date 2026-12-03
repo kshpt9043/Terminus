@@ -3,7 +3,7 @@
 //  - 픽업 스킬 후보 중 하나 / 유물 후보 중 하나를 각각 고를 수 있음 (안 골라도 됨)
 //  - 강화 칸 / 유물 칸이 꽉 찼으면 바꿀 칸을 고름 (취소하면 후보로 돌아감). 직업 기본 유물(패시브)은 못 바꿈
 //  - 고른 쪽 후보는 사라지고 결과가 남음. '다음으로' 를 누르면 서버에 알리고 닫힘. 구역의 모든 플레이어가 누르면 지도로
-// WBP 배치: 화면 전체 어둡게(0.75) + 가운데 세로 줄 [제목 / 재화 / (스킬 | 유물) / 바꾸기 패널 2개 / 결과 / 다음으로]
+// 배치 (노션 "보상 UI", 2026-12-03): 바탕을 어둡게 하지 않음 + 가운데 세로 줄 [제목 / 재화 / (스킬 | 유물) / 바꾸기 패널 2개 / 결과], 다음으로 = 오른쪽 아래 턴 종료 자리
 using Terminus.Data;
 using Terminus.Game.Net;
 using Terminus.Map;
@@ -69,6 +69,7 @@ namespace Terminus.UI.Rooms
             _currencyText = UiStyle.Text("던전 재화 +0", 17, UiColor.TextBody, TextAnchor.MiddleCenter, true);
             _currencyText.name = "CurrencyText";
             _currencyText.AddToClassList("mr-currency");
+            UiStyle.AddShadow(_currencyText, 0.9f);   // 바탕이 안 어두워서 글자 그림자
             content.Add(_currencyText);
 
             // [5] SectionsRow (위 24): 스킬 | 유물
@@ -100,13 +101,14 @@ namespace Terminus.UI.Rooms
             _resultText = UiStyle.Text("받을 보상을 고르세요 (안 받아도 됩니다)", 17, UiColor.TextBody, TextAnchor.MiddleCenter, true);
             _resultText.name = "ResultText";
             _resultText.AddToClassList("mr-result");
+            UiStyle.AddShadow(_resultText, 0.9f);
             content.Add(_resultText);
 
             // [15] NextButton (육각 주 행동 280x56, 위 24) "   다음으로   "
             _nextButton = UiStyle.HexButton("   다음으로   ", HexKind.Primary, HandleNextClicked);
             _nextButton.name = "NextButton";
             _nextButton.AddToClassList("mr-next");
-            content.Add(_nextButton);
+            Add(_nextButton);
         }
 
         static VisualElement MakeSection(string name, string title, out VisualElement box)

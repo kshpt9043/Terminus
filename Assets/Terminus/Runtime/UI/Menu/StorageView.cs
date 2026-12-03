@@ -1,6 +1,6 @@
 // 창고 (언리얼 UStorageWidget + WBP_Storage). 메인 메뉴 '창고' -> UILayer.MenuWindow
 //  - 첫 화면: 제목 + 카드 두 장 (유물 창고 / 스킬 창고)
-//  - 목록 화면: 제목 / 개수 + 격자(6열, 최소 24칸, 빈 칸도 보임) | 상세 (이름 / 종류 / 설명)
+//  - 목록 화면: 제목 / 개수 + 격자(6열, 최소 24칸, 빈 칸도 보임). 상세는 칸에 올리면 툴팁 (노션 배치 2026-12-03: 오른쪽 상세 판 없음)
 //  - 우상단 보유 골드. ESC = 한 단계 뒤로 (목록 -> 첫 화면 -> 닫기)
 using System.Collections.Generic;
 using System.Globalization;
@@ -31,9 +31,6 @@ namespace Terminus.UI.Menu
         readonly Label _listTitle;
         readonly Label _count;
         readonly VisualElement _grid;
-        readonly Label _detailName;
-        readonly Label _detailInfo;
-        readonly Label _detailDesc;
         readonly List<ItemSlotWidget> _slots = new List<ItemSlotWidget>();
 
         Tab _tab = Tab.Relic;
@@ -68,7 +65,7 @@ namespace Terminus.UI.Menu
             cards.Add(relicCard);
             cards.Add(HubCard("스킬 창고", () => ShowList(Tab.Skill)));
 
-            // ---- [25] 목록 화면: 제목 / 개수 + 격자 | 상세
+            // ---- [25] 목록 화면: 제목 / 개수 + 격자 (가운데)
             _list = Fill(UiStyle.Column());
             _list.style.alignItems = Align.Center;
             stage.Add(_list);
@@ -82,6 +79,7 @@ namespace Terminus.UI.Menu
             var body = UiStyle.Row();
             body.style.flexGrow = 1;
             body.style.alignItems = Align.Stretch;
+            body.style.justifyContent = Justify.Center;
             body.style.marginBottom = 24;
             _list.Add(body);
 
@@ -103,22 +101,6 @@ namespace Terminus.UI.Menu
             // 6열 x (칸 84 + 여백 12)
             _grid.style.width = Columns * (ItemSlotWidget.DefaultSize.x + 12f);
             scroll.Add(_grid);
-
-            // 템플릿 6.6: 상세 = 금 판
-            var detail = UiStyle.Panel(21f, 21f);
-            detail.AddToClassList("tc-panel--gold");
-            detail.style.width = 330;
-            detail.style.marginLeft = 16;
-            UiStyle.Padding(detail, 14, 14);
-            body.Add(detail);
-            _detailName = MenuStyle.Wrap("", 24, UiColor.TextBody);
-            detail.Add(_detailName);
-            _detailInfo = MenuStyle.Wrap("", 13, UiColor.TextAux, true);
-            _detailInfo.style.marginTop = 4;
-            detail.Add(_detailInfo);
-            _detailDesc = MenuStyle.Wrap("", 15, UiColor.TextBody, true);
-            _detailDesc.style.marginTop = 12;
-            detail.Add(_detailDesc);
 
             // ---- [3] 우상단: 보유 골드 + 버튼 (첫 화면 = 돌아가기(닫기), 목록 = 돌아가기 / 메인화면)
             var corner = UiStyle.Column();
@@ -231,7 +213,7 @@ namespace Terminus.UI.Menu
             Refresh();
         }
 
-        // ------------------------------------------------------------ 목록 / 상세
+        // ------------------------------------------------------------ 목록
 
         void Refresh()
         {
@@ -245,6 +227,7 @@ namespace Terminus.UI.Menu
             while (_slots.Count < total)
             {
                 var slot = new ItemSlotWidget();
+                slot.SetShowName(false);   // 노션 격자: 아이콘만, 이름은 툴팁 (이름이 보이면 칸이 넓어져 6열이 깨짐)
                 slot.style.marginLeft = 6;
                 slot.style.marginRight = 6;
                 slot.style.marginTop = 6;
@@ -265,9 +248,7 @@ namespace Terminus.UI.Menu
                 _grid.Add(slot);
             }
 
-            // 첫 칸을 골라 둠 (비어 있으면 상세도 비움)
             _selected = null;
-            OnSlotClicked(items.Count > 0 ? _slots[0] : null);
         }
 
         void OnSlotClicked(ItemSlotWidget slot)
@@ -275,41 +256,6 @@ namespace Terminus.UI.Menu
             _selected?.SetSelected(false);
             _selected = slot;
             slot?.SetSelected(true);
-            ShowDetail(slot);
-        }
-
-        void ShowDetail(ItemSlotWidget slot)
-        {
-            string name = "", info = "", desc = "";
-            if (slot != null && slot.Kind == ItemSlotKind.Relic)
-            {
-                var relic = GameData.FindRelicRow(slot.ItemRow);
-                if (relic != null)
-                {
-                    name = relic.RelicName;
-                    info = $"유물 · {UiText.RelicTierLabel(relic.RelicTier)} · {UiText.SkillOwnerLabel(relic.OwnerClass)}";
-                    if (relic.CanSellAtSettlement()) info += $"\n정산 판매가 {relic.SellPrice_Gold} 골드";
-                    desc = UiText.FixNewlines(relic.RelicDesc);
-                }
-            }
-            else if (slot != null && slot.Kind == ItemSlotKind.Skill)
-            {
-                var skill = GameData.FindSkillRow(slot.ItemRow);
-                if (skill != null)
-                {
-                    name = skill.DisplayName_KR;
-                    info = $"스킬 · {UiText.SkillTypeLabel(skill.SkillType)} · {UiText.SkillOwnerLabel(skill.OwnerClass)} · 스킬 에너지 {skill.SkillEnergyCost}";
-                    desc = UiText.FixNewlines(skill.Description_KR);
-                }
-            }
-            else
-            {
-                name = _tab == Tab.Relic ? "보관한 유물이 없습니다" : "보유한 스킬이 없습니다";
-            }
-
-            _detailName.text = name;
-            _detailInfo.text = info;
-            _detailDesc.text = desc;
         }
 
         void OnGoldChanged(int gold, int delta) => RefreshGold();

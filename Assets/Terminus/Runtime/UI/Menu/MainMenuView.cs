@@ -57,20 +57,20 @@ namespace Terminus.UI.Menu
             }
             else MenuStyle.Background(bg, "/Game/KSH/Asset/T_UI_BG_Main");
             Add(bg);
-            // 왼쪽 34% 는 거의 검게, 60% 까지 옅어짐 (계단 3단: 픽셀 그림 위라 부드러운 그라데이션 대신)
-            AddShade(0f, 34f, 0.94f);
-            AddShade(34f, 39f, 0.78f);
-            AddShade(39f, 44f, 0.62f);
-            AddShade(44f, 49f, 0.46f);
-            AddShade(49f, 54f, 0.3f);
-            AddShade(54f, 60f, 0.15f);
+            // 노션 배치 (2026-12-03): 타이틀 왼쪽, 메뉴 오른쪽 열 -> 양 끝만 계단식으로 어둡게, 가운데는 배경 그림이 보이게
+            AddShade(0f, 22f, 0.85f);
+            AddShade(22f, 30f, 0.6f);
+            AddShade(30f, 38f, 0.35f);
+            AddShade(60f, 66f, 0.45f);
+            AddShade(66f, 72f, 0.7f);
+            AddShade(72f, 100f, 0.94f);
 
             // 우상단 골드 칩 (어두운 바탕 + 금 테두리)
             var goldBox = UiStyle.Row();
             goldBox.pickingMode = PickingMode.Ignore;
             goldBox.style.position = Position.Absolute;
-            goldBox.style.right = 42;
-            goldBox.style.top = 36;
+            goldBox.style.right = 144;
+            goldBox.style.top = 42;
             goldBox.style.backgroundColor = UiColor.Hex("06050D");
             UiStyle.Border(goldBox, 3f, UiColor.GoldPressed);
             UiStyle.Padding(goldBox, 15f, 9f);
@@ -99,12 +99,12 @@ namespace Terminus.UI.Menu
             titleBox.Add(sub);
             Add(titleBox);
 
-            // 버튼 열 (왼쪽 108, 위 375, 폭 390, 사이 21). 던전 입장만 주 행동, 나머지는 평평한 버튼
+            // 버튼 열: 노션 배치대로 오른쪽 (오른쪽 144, 위 255, 폭 420, 글자 오른쪽 정렬). 던전 입장만 주 행동, 나머지는 평평한 버튼
             var menuBox = UiStyle.Column();
             menuBox.style.position = Position.Absolute;
-            menuBox.style.top = 375;
-            menuBox.style.left = 108;
-            menuBox.style.width = 390;
+            menuBox.style.top = 255;
+            menuBox.style.right = 144;
+            menuBox.style.width = 420;
             menuBox.style.alignItems = Align.Stretch;
             Add(menuBox);
 
@@ -118,7 +118,7 @@ namespace Terminus.UI.Menu
             quit.style.width = 210;
             quit.style.height = 42;
             quit.style.marginTop = 15;
-            quit.style.alignSelf = Align.FlexStart;
+            quit.style.alignSelf = Align.FlexEnd;
 
             // 유니티 추가: 왼쪽 아래 이름 / 네트워크 모드
             var netBox = UiStyle.Column();
@@ -193,8 +193,8 @@ namespace Terminus.UI.Menu
             var b = MenuStyle.PlateButton(label, kind, onClick, 36);
             b.style.height = 72;
             b.style.marginBottom = 21;
-            b.style.unityTextAlign = TextAnchor.MiddleLeft;
-            b.style.paddingLeft = 30;
+            b.style.unityTextAlign = TextAnchor.MiddleRight;
+            b.style.paddingRight = 30;
             box.Add(b);
             return b;
         }
@@ -204,8 +204,8 @@ namespace Terminus.UI.Menu
             var b = MenuStyle.FlatButton(label, onClick, 20);
             b.style.height = 54;
             b.style.marginBottom = 21;
-            b.style.unityTextAlign = TextAnchor.MiddleLeft;
-            b.style.paddingLeft = 30;
+            b.style.unityTextAlign = TextAnchor.MiddleRight;
+            b.style.paddingRight = 30;
             box.Add(b);
             return b;
         }

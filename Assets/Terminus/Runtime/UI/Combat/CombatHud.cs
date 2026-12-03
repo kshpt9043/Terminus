@@ -2,7 +2,7 @@
 // DungeonView 가 UILayer.CombatHUD 에 하나 만들어 둠. 보일지 말지는 스스로 정함 (매 프레임 구역 상태를 봄)
 //
 // 기획 전투 UI 시안 배치 (WBP_CombatUI 덤프 그대로):
-//  - 왼쪽 위: "n층 n번째 방 · 사이클 n" 판 (RoomPlate)
+//  - 위 띠 (노션 "전투 UI", 2026-12-03): 화면 폭 전체, 왼쪽 "n층 n번째 방 · 사이클 n" (RoomPlate), 오른쪽 지도 / 전투 포기
 //  - 위 가운데: 턴 띠 760x64 (양끝이 흐려지는 띠 + 위아래 금선). 내 턴 / 기다림 / 적의 턴 / 배신자의 턴 / 승리 / 패배마다 색이 다름
 //  - 왼쪽 아래 판: 에너지 / 스킬 에너지 구슬 + 칸 92x84 (오른쪽 위 비용 원, 왼쪽 위 층 마름모, 강화 +N)
 //  - 아래 가운데: 안내 판 (대상 고르기 / 드래그 / 예약)
@@ -141,10 +141,10 @@ namespace Terminus.UI.Combat
             _tagLayer.AddToClassList("ch-fill");
             _content.Add(_tagLayer);
 
-            // [1] RoomPlate (왼쪽 위 28, 24)
+            // [1] RoomPlate = 위 띠 (화면 폭 전체, 높이 60)
             var roomPlate = new VisualElement { name = "RoomPlate", pickingMode = PickingMode.Ignore };
             roomPlate.AddToClassList("ch-roomplate");
-            _roomText = UiStyle.Text("", 16, CombatLooks.MapText, TextAnchor.MiddleLeft);
+            _roomText = UiStyle.Text("", 20, CombatLooks.MapText, TextAnchor.MiddleLeft);
             _roomText.name = "RoomText";
             roomPlate.Add(_roomText);
             _content.Add(roomPlate);

@@ -7,12 +7,15 @@
 .ch-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ch-fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
-/* ================================================================ [1] RoomPlate (왼쪽 위 28, 24) */
+/* ================================================================ [1] RoomPlate -> 노션 "전투 UI" 위 띠 (2026-12-03): 화면 폭 전체, 왼쪽 "n층 n번째 방", 오른쪽 지도 / 전투 포기 (.ch-corner) */
 .ch-roomplate {
     position: absolute;
-    left: 28px;
-    top: 24px;
-    padding: 10px 18px 10px 18px;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 60px;
+    justify-content: center;
+    padding: 0 28px 0 28px;
     background-color: rgba(26, 24, 32, 0.82);   /* (0.010330, 0.009134, 0.014444, 0.82) */
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0); background-image: resource("UI/Pixel/Frames/gen/e_3a3542ff"); -unity-slice-left: 2; -unity-slice-right: 2; -unity-slice-top: 2; -unity-slice-bottom: 2; -unity-slice-scale: 3px;                       /* (0.042311, 0.035601, 0.054480) */
@@ -22,7 +25,7 @@
 /* ================================================================ [3] PhaseBand (위 가운데 760x64, 위 20) */
 .ch-phaseband {
     position: absolute;
-    top: 20px;
+    top: 72px;   /* 위 띠(60) 아래 */
     left: 50%;
     width: 1140px;   /* 템플릿 6.13: 760x44 (720p) */
     height: 66px;
@@ -136,14 +139,14 @@
 .ch-relicbar {
     position: absolute;
     left: 28px;
-    top: 96px;
+    top: 150px;   /* 위 띠 + 턴 띠(72 + 66) 아래 */
 }
 
 /* ================================================================ 오른쪽 위 지도 / 전투 포기 (12-03 피드백). 지도를 보는 동안엔 지도 상단바 아래로 */
 .ch-corner {
     position: absolute;
     right: 28px;
-    top: 24px;
+    top: 6px;   /* 위 띠 안 */
     flex-direction: row;
 }
 .ch-corner--peek { top: 82px; }
