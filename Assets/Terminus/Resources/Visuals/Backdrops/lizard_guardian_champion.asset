@@ -77,7 +77,17 @@ MonoBehaviour:
   LightningIntensity: 1.2
   Spawns: []
   PropAnimations: []
-  BaseOverlays: []
+  BaseOverlays:
+  - OnlyBase: 1
+    Pixel: {x: 24, y: 32}
+    Flipbook: {fileID: 11400000, guid: c7baee17c45141d468e05b49fd57b585, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
+  - OnlyBase: 1
+    Pixel: {x: 608, y: 32}
+    Flipbook: {fileID: 11400000, guid: f176b25cf6ba4804c8097d6a3182a6a9, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
   GlowFlicker: 0.25
   ParticleColor: {r: 0, g: 0, b: 0, a: 0}
   ParticleCount: 20

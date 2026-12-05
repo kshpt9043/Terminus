@@ -26,7 +26,7 @@ for base, items in ov.items():
         im = b.copy()
         for xy, s, _ in seqs: im.alpha_composite(s[i % len(s)], xy)
         frames.append(im)
-    save(frames, int(1000 / fps), base.split("/")[1])
+    save(frames, int(1000 / fps), base.split("/")[1] if not base.startswith("lizard") else base.replace("/", "_"))   # lizard_tribe/base 가 lava_temple/base 와 이름이 겹쳐서
 for name, fps, fr in props:
     save([Image.open(ART + f).convert("RGBA") for f in fr], int(1000 / fps), name)
 print(len(ov), "rooms,", len(props), "props")

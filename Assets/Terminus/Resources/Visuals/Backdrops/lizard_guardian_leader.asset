@@ -75,9 +75,31 @@ MonoBehaviour:
   LightningInterval: {x: 4, y: 9}
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
-  Spawns: []
+  Spawns:
+  - OnlyBase: 1
+    PixelMin: {x: 150, y: 40}
+    PixelMax: {x: 540, y: 200}
+    Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
+    Color: {r: 0.9, g: 0.55, b: 1, a: 1}
+    Count: 4
+    Interval: {x: 0.8, y: 3}
   PropAnimations: []
-  BaseOverlays: []
+  BaseOverlays:
+  - OnlyBase: 1
+    Pixel: {x: 304, y: 112}
+    Flipbook: {fileID: 11400000, guid: 344656e9495d6224fb0e7eb880e8491b, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
+  - OnlyBase: 1
+    Pixel: {x: 196, y: 120}
+    Flipbook: {fileID: 11400000, guid: 4528fac9193ca5344b7ee2c30eea87d0, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
+  - OnlyBase: 1
+    Pixel: {x: 442, y: 120}
+    Flipbook: {fileID: 11400000, guid: 02cf648c7e0c97b4dbb95bf8f44a9556, type: 2}
+    Pulse: 0
+    BeatInterval: {x: 0, y: 0}
   GlowFlicker: 0.25
   ParticleColor: {r: 0, g: 0, b: 0, a: 0}
   ParticleCount: 20
