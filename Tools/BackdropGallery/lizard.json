@@ -1,0 +1,115 @@
+{
+ "name": "리자드의 늪",
+ "lead": "3층은 밤의 늪과 늪에 잠긴 옛 유적, 4층은 리자드맨 부족의 토템 의식터와 거목 뿌리 아래 의식장. 집은 넣지 않았습니다. 가디언 방은 리자드맨 몸(초록)과 겹치지 않게 주황·붉은 달·청회색·보라로. 보스 방은 족장의 고목 속 왕좌(적갈색)와 리자드 킹의 계단 신전 왕좌(푸른 달밤). 오브젝트·움직임은 아직입니다.",
+ "meta": "베이스 688×384 · 발 디딤 줄 243 · PPU 64 · 배경 에셋 Resources/Visuals/Backdrops/lizard*",
+ "sections": [
+  {
+   "id": "f3",
+   "nav": "3층",
+   "title": "3층 일반 방",
+   "sub": "배경 에셋 lizard (층 지정 없음). 방마다 베이스 둘 중 하나 + 좌우 반전. 빛: 청록 밤 × 0.62 ±0.12, 푸른 달빛 쪽으로 색 변형, 블룸 0.3.",
+   "scenes": [
+    {
+     "src": "pre:g_lizard_1.png",
+     "label": "전투 화면 · 밤 늪",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:g_lizard_2.png",
+     "label": "전투 화면 · 잠긴 유적",
+     "tag": "미리보기"
+    },
+    {
+     "src": "lizard/base.png",
+     "label": "base · 맹그로브 고목과 안개 낀 늪",
+     "tag": "베이스"
+    },
+    {
+     "src": "lizard/base_ruins.png",
+     "label": "base_ruins · 늪에 반쯤 잠긴 돌 아치",
+     "tag": "베이스 후보"
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "nav": "4층",
+   "title": "4층 일반 방",
+   "sub": "배경 에셋 lizard_tribe (Floor 4). 빛: 이끼빛 × 0.6 ±0.12, 따뜻한 불빛 쪽으로 색 변형, 블룸 0.35. 토템 불·횃불(주황), 제단 불(초록)에 점광원.",
+   "scenes": [
+    {
+     "src": "pre:g_lizard_tribe_1.png",
+     "label": "전투 화면 · 토템 의식터",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:g_lizard_tribe_2.png",
+     "label": "전투 화면 · 뿌리 의식장",
+     "tag": "미리보기"
+    },
+    {
+     "src": "lizard_tribe/base.png",
+     "label": "base · 토템 불과 횃불, 고목 (집·선돌 없음)",
+     "tag": "베이스"
+    },
+    {
+     "src": "lizard_tribe/base_hollow.png",
+     "label": "base_hollow · 거목 뿌리 아래 초록 주술 불 제단",
+     "tag": "베이스 후보"
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "nav": "가디언",
+   "title": "가디언 결투장",
+   "sub": "구역에 그 가디언이 있으면 층 배경 대신 (MonsterRow). 반전·흔들기 없음, 오브젝트 없이 빛만. 미리보기 몬스터는 리자드맨 그림이 없어 설퍼 리자드로 대신.",
+   "scenes": [
+    {
+     "src": "pre:g_lizard_guardian_champion.png",
+     "label": "리자드맨 투사 · 해 질 녘 진흙 투기장",
+     "tag": "가디언",
+     "desc": "말뚝 울타리, 뿔 해골 트로피, 양옆 횃불 빛"
+    },
+    {
+     "src": "pre:g_lizard_guardian_assassin.png",
+     "label": "리자드맨 암살자 · 붉은 달 맹그로브 은신처",
+     "tag": "가디언",
+     "desc": "보랏빛 안개, 붉은 달빛"
+    },
+    {
+     "src": "pre:g_lizard_guardian_destroyer.png",
+     "label": "리자드맨 파괴자 · 부서진 석조 성채",
+     "tag": "가디언",
+     "desc": "쓰러진 도마뱀 석상, 차가운 달빛"
+    },
+    {
+     "src": "pre:g_lizard_guardian_leader.png",
+     "label": "리자드맨 인도자 · 보랏빛 주술 의식장",
+     "tag": "가디언",
+     "desc": "제단 영혼 불과 작은 불 둘 (자홍 빛)"
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "nav": "보스",
+   "title": "보스 방",
+   "sub": "MonsterRow 지정, 반전·흔들기 없음, 오브젝트 없이 빛만. 미리보기 몬스터는 설퍼 리자드로 대신.",
+   "scenes": [
+    {
+     "src": "pre:g_lizard_boss_chieftain.png",
+     "label": "리자드맨 족장 (3층) · 고목 속 뿌리·뼈 왕좌",
+     "tag": "보스",
+     "desc": "붉은 가죽 깃발, 왕좌 양옆 불 그릇 빛"
+    },
+    {
+     "src": "pre:g_lizard_boss_king.png",
+     "label": "리자드 킹 (4층) · 계단 신전 꼭대기 왕좌",
+     "tag": "보스",
+     "desc": "금빛 뱀 석상, 푸른 달빛 (네모난 달은 둥글게 고침)"
+    }
+   ]
+  }
+ ]
+}
