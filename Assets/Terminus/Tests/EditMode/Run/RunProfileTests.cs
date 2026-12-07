@@ -151,17 +151,14 @@ namespace Terminus.Tests
         }
 
         [Test]
-        public void RelicCapacityUpgrade_LimitsToMax()
+        public void RelicCapacityUpgrade_Removed()
         {
-            var settings = UpgradeSettings.Default;
-            var rule = settings.FindStatRule(StatUpgrade.RelicCapacity);
-            Assert.That(rule.MaxLevel, Is.EqualTo(RelicCapacity.Max - RelicCapacity.Base));
+            // 유물 상한을 없앴으니 유물 칸 강화도 없음
+            Assert.That(UpgradeSettings.Default.FindStatRule(StatUpgrade.RelicCapacity), Is.Null);
 
             var p = NewProfile();
             p.AddGold(int.MaxValue);
-            int bought = 0;
-            while (p.TryUpgradeStat(CharacterClass.Engineer, StatUpgrade.RelicCapacity)) ++bought;
-            Assert.That(bought, Is.EqualTo(9));
+            Assert.That(p.TryUpgradeStat(CharacterClass.Engineer, StatUpgrade.RelicCapacity), Is.False);
         }
 
         [Test]

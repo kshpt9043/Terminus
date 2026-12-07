@@ -53,7 +53,7 @@ namespace Terminus.Dungeon
         // 테마의 두 번째 층 몬스터 / 가디언 공격 / 방어 가산 (보스 제외). 기획(10-07): +1
         public int SecondFloorStatBonus = 1;
 
-        // 방에 들어온 플레이어 1명당 몬스터 공격 / 방어 가산 (보스 포함). 기획(10-06) + 사용자 결정(10-08): 혼자 +1 ~ 4명 +4
+        // 방에 들어온 두 번째 플레이어부터 1명당 몬스터 공격 / 방어 가산 (보스 포함). 사용자 결정(12-07): 혼자 0 ~ 4명 +3
         public int PartyStatBonusPerPlayer = 1;
 
         // ---- Combat|Timing (초)

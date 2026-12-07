@@ -16,14 +16,8 @@ namespace Terminus.Data
         Evasion,
         Energy,
         SkillEnergy,    // 전투 시작 때 갖고 시작하는 스킬 에너지
-        RelicCapacity,
+        RelicCapacity,  // 안 씀 (12-07 유물 상한 없앰). 저장된 단계 순서 때문에 자리만 남김
         PickupSlots,    // 강화 스킬 칸
-    }
-
-    public static class RelicCapacity
-    {
-        public const int Base = 6;
-        public const int Max = 15;
     }
 
     [System.Serializable]
@@ -89,8 +83,6 @@ namespace Terminus.Data
             { StatUpgrade.Evasion,       new StatUpgradeRule(3,  3000, 1500, 1) },
             { StatUpgrade.Energy,        new StatUpgradeRule(2,  3000, 1500, 1) },
             { StatUpgrade.SkillEnergy,   new StatUpgradeRule(3,  3000, 1500, 1) },
-            // 유물 칸: 기본 6 -> 최대 15. 한 단계 +1, 9단계
-            { StatUpgrade.RelicCapacity, new StatUpgradeRule(RelicCapacity.Max - RelicCapacity.Base, 1000, 500, 1) },
             { StatUpgrade.PickupSlots,   new StatUpgradeRule(2, 10000, 5000, 1) },
         };
 
@@ -150,10 +142,6 @@ namespace Terminus.Data
             stats.MaxEnergy += Bonus(StatUpgrade.Energy);
             stats.StartSkillEnergy += Bonus(StatUpgrade.SkillEnergy);
             stats.EnhanceSlots += Bonus(StatUpgrade.PickupSlots);
-
-            // 유물 칸: 데이터에 값이 없으면(0) 기본 6 에서
-            int baseRelics = stats.MaxRelics > 0 ? stats.MaxRelics : RelicCapacity.Base;
-            stats.MaxRelics = Math.Min(baseRelics + Bonus(StatUpgrade.RelicCapacity), RelicCapacity.Max);
         }
 
         // 단계를 규칙 한도 안으로 (손님이 보낸 값 검증)

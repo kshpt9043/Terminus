@@ -48,7 +48,6 @@ namespace Terminus.Tests
             Assert.That(p.RunState.Stats, Is.Not.SameAs(row.BaseStats), "표 원본을 공유하면 안 됨");
             Assert.That(p.RunState.Relics, Is.EqualTo(new[] { "RLC_Fighter_001" }));
             Assert.That(p.RunState.BasicSkillLevels, Is.Empty, "강화 보고가 없으면 비어 있음");
-            Assert.That(p.GetRelicCapacity(), Is.EqualTo(6));
             Assert.That(p.GetEnhanceSlotCount(), Is.EqualTo(3));
         }
 
@@ -60,7 +59,6 @@ namespace Terminus.Tests
             up.StatLevels[(int)StatUpgrade.Health] = 2;         // +5 x 2
             up.StatLevels[(int)StatUpgrade.Attack] = 1;
             up.StatLevels[(int)StatUpgrade.SkillEnergy] = 3;
-            up.StatLevels[(int)StatUpgrade.RelicCapacity] = 4;  // 6 + 4
             up.StatLevels[(int)StatUpgrade.PickupSlots] = 2;    // 3 + 2
             up.SkillLevels.AddRange(new[] { 1, 0, 2 });
 
@@ -78,9 +76,7 @@ namespace Terminus.Tests
             Assert.That(s.Attack, Is.EqualTo(1));
             Assert.That(s.Defense, Is.EqualTo(0));
             Assert.That(s.StartSkillEnergy, Is.EqualTo(3));
-            Assert.That(s.MaxRelics, Is.EqualTo(10));
             Assert.That(s.EnhanceSlots, Is.EqualTo(5));
-            Assert.That(p.GetRelicCapacity(), Is.EqualTo(10));
             Assert.That(p.GetEnhanceSlotCount(), Is.EqualTo(5));
             Assert.That(p.RunState.BasicSkillLevels, Is.EqualTo(new[] { 1, 0, 2 }));
             Assert.That(p.RunState.Relics, Is.EqualTo(new[] { "RLC_Paladin_001" }));
@@ -147,19 +143,18 @@ namespace Terminus.Tests
             Assert.That(p.GainRelic("RLC_Surface_Q008"), Is.False, "이미 있음");
             Assert.That(p.HasSeenRelic("RLC_Surface_Q008"), Is.True);
 
-            // 6칸 채우기 (기본 유물 + 퀘스트 유물 + 4)
-            foreach (var r in new[] { "RLC_Common_001", "RLC_Common_002", "RLC_Common_003", "RLC_Common_004" })
+            // 유물 상한 없음: 6개를 넘어도 계속 얻음 (기본 유물 + 퀘스트 유물 + 5)
+            foreach (var r in new[] { "RLC_Common_001", "RLC_Common_002", "RLC_Common_003", "RLC_Common_004", "RLC_Common_005" })
             {
                 Assert.That(p.GainRelic(r), Is.True, r);
             }
-            Assert.That(p.RunState.Relics.Count, Is.EqualTo(6));
-            Assert.That(p.GainRelic("RLC_Common_005"), Is.False, "칸 가득");
+            Assert.That(p.RunState.Relics.Count, Is.EqualTo(7));
 
-            // 업그레이드 유물은 기본 유물을 대체하니 꽉 차 있어도 됨
+            // 업그레이드 유물은 기본 유물을 대체
             Assert.That(p.GainRelic("RLC_Fighter_002"), Is.True);
             Assert.That(p.RunState.Relics, Does.Not.Contain("RLC_Fighter_001"));
             Assert.That(p.RunState.Relics, Does.Contain("RLC_Fighter_002"));
-            Assert.That(p.RunState.Relics.Count, Is.EqualTo(6));
+            Assert.That(p.RunState.Relics.Count, Is.EqualTo(7));
             Assert.That(quests, Is.GreaterThan(0));
         }
 

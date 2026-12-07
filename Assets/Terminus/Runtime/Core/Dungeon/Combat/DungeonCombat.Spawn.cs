@@ -159,9 +159,9 @@ namespace Terminus.Dungeon
                     stats.Defense += _settings.SecondFloorStatBonus;
                 }
 
-                // 멀티: 방에 들어온 플레이어 1명당 공방 +1 (보스 포함, 혼자여도 +1)
-                stats.Attack += _settings.PartyStatBonusPerPlayer * partySize;
-                stats.Defense += _settings.PartyStatBonusPerPlayer * partySize;
+                // 멀티: 방에 들어온 두 번째 플레이어부터 1명당 공방 +1 (보스 포함, 혼자면 0. 사용자 결정 12-07)
+                stats.Attack += _settings.PartyStatBonusPerPlayer * (partySize - 1);
+                stats.Defense += _settings.PartyStatBonusPerPlayer * (partySize - 1);
 
                 // 체력 랜덤은 보스 포함 (사용자 결정 10-08), 공방 랜덤은 보스 제외
                 float healthScale = 1f + partyBonus;

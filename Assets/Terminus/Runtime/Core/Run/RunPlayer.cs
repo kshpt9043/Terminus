@@ -30,8 +30,6 @@ namespace Terminus.Run
         public const int MaxStartRelics = 1;
 
         // 인게임 유물 칸 (패시브 + 시작 유물 포함). 기본 6, 연무장 '유물 최대치' 강화로 최대 15 (중간 수치 미정)
-        public const int BaseRelicCapacity = Data.RelicCapacity.Base;
-        public const int MaxRelicCapacity = Data.RelicCapacity.Max;
 
         // 전투에서 쓰는 스킬 칸: 0~2 = 기본 스킬(공격 방어 특수), 3~ = 장착한 강화 스킬
         public const int NumBasicSkills = 3;
@@ -433,12 +431,8 @@ namespace Terminus.Run
             return relic.OwnerClass.ToString() == c.ToString();
         }
 
-        // 지금 가질 수 있는 유물 수 (런 스텟 MaxRelics, 없으면 기본 6)
-        public int GetRelicCapacity()
-        {
-            int fromStats = _runState.Stats.MaxRelics > 0 ? _runState.Stats.MaxRelics : BaseRelicCapacity;
-            return Math.Max(1, Math.Min(fromStats, MaxRelicCapacity));
-        }
+        // 유물 상한 없음 (사용자 결정 12-07). 칸 가득 처리(버리고 받기 등)는 이제 안 탐
+        public int GetRelicCapacity() => int.MaxValue;
 
         public IReadOnlyList<string> Relics => _runState.Relics;
 

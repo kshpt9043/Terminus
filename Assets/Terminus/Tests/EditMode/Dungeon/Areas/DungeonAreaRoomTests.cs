@@ -153,24 +153,6 @@ namespace Terminus.Tests
         }
 
         [Test]
-        public void Shop_BuyRelic_FullSlots_Refused()
-        {
-            var (shop, a) = OpenShop(currency: 5000);
-            // 칸 채우기 (기본 유물 1 + 5)
-            foreach (var r in new[] { "RLC_Common_002", "RLC_Common_003", "RLC_Common_004", "RLC_Common_005", "RLC_Common_006", "RLC_Common_007" })
-            {
-                if (a.RunState.Relics.Count >= a.Run.GetRelicCapacity()) break;
-                if (shop.Area.GetShopState(a).RelicOffers.Contains(r)) continue;
-                a.Run.GainRelic(r);
-            }
-            Assert.That(a.RunState.Relics.Count, Is.EqualTo(a.Run.GetRelicCapacity()));
-
-            shop.Rig.Manager.HandleShopBuyRelic(a, 0);
-            Assert.That(shop.Rig.Notifier.LastShop[a].Message, Is.EqualTo("유물 칸이 가득 찼습니다. 먼저 유물을 판매하세요."));
-            Assert.That(a.RunState.Currency, Is.EqualTo(5000));
-        }
-
-        [Test]
         public void Shop_BuySkill_EquipsAndCharges_FullSlotsNeedReplaceSlot()
         {
             var (shop, a) = OpenShop(currency: 1000);

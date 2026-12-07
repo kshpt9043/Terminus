@@ -229,27 +229,6 @@ namespace Terminus.Tests
         }
 
         [Test]
-        public void Choose_RelicWhenFull_NeedsRelicToDrop()
-        {
-            var rig = MakeRig(settings: new DungeonAreaSettings { DebugForcedEvent = "evt_alchemist_cauldron" });
-            var a = MakePlayer(1, "A");
-            foreach (var r in new[] { "RLC_Common_002", "RLC_Common_003", "RLC_Common_004", "RLC_Common_005", "RLC_Common_006" }) a.Run.GainRelic(r);
-            Assert.That(a.RunState.Relics.Count, Is.EqualTo(a.Run.GetRelicCapacity()));
-            Enter(rig, new[] { Room(7, RoomType.EVENT) }, (a, 7));
-
-            rig.Manager.HandleEventChoice(a, 0, -1, "");
-            Assert.That(rig.Areas[0].HasChosenEvent(a), Is.False, "버릴 유물을 안 골랐음");
-
-            rig.Manager.HandleEventChoice(a, 0, -1, "RLC_Fighter_001");
-            Assert.That(rig.Areas[0].HasChosenEvent(a), Is.False, "기본 유물은 버릴 수 없음");
-
-            rig.Manager.HandleEventChoice(a, 0, -1, "RLC_Common_003");
-            Assert.That(a.RunState.Relics, Does.Not.Contain("RLC_Common_003"));
-            Assert.That(a.RunState.Relics, Does.Contain("RLC_Event_Temp_001"));
-            Assert.That(rig.Notifier.LastResult[a], Does.Contain("(전투 3번)"));
-        }
-
-        [Test]
         public void Choose_SwapRelic_SameTier()
         {
             var rig = MakeRig(settings: new DungeonAreaSettings { DebugForcedEvent = "evt_goblin_relic_broker" });

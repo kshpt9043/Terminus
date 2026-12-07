@@ -154,29 +154,6 @@ namespace Terminus.Tests
         }
 
         [Test]
-        public void RelicReward_WhenFull_DiscardsChosenNonBasic()
-        {
-            // 칸 6 을 전투에 영향 없는 유물로 채움 (기본 유물 포함)
-            string[] filler = { "RLC_Fighter_001", "RLC_Common_012", "RLC_Common_112", "RLC_Common_212", "RLC_Common_110", "RLC_Common_210" };
-            var p = DungeonCombatPlayers.Make(1, CharacterClass.Fighter, false, filler);
-            Assert.AreEqual(p.Run.GetRelicCapacity(), p.Run.Relics.Count);
-            var kit = WinRoom(RoomType.GUARDIAN, 8, p);
-            string relic = OfferOf(kit, p).RelicOffers[0];
-
-            // 기본 유물은 못 버림 -> 못 받음
-            kit.Combat.HandleRewardFinished(p, "", -1, relic, "RLC_Fighter_001");
-            CollectionAssert.DoesNotContain(p.Run.Relics, relic);
-            CollectionAssert.Contains(p.Run.Relics, "RLC_Fighter_001");
-
-            var p2 = DungeonCombatPlayers.Make(2, CharacterClass.Fighter, false, filler);
-            kit = WinRoom(RoomType.GUARDIAN, 8, p2);
-            relic = OfferOf(kit, p2).RelicOffers[0];
-            kit.Combat.HandleRewardFinished(p2, "", -1, relic, "RLC_Common_012");
-            CollectionAssert.Contains(p2.Run.Relics, relic);
-            CollectionAssert.DoesNotContain(p2.Run.Relics, "RLC_Common_012");
-        }
-
-        [Test]
         public void PickRewardRelics_TierClassAndSeenFilters()
         {
             var kit = new DungeonCombatKit(9);
