@@ -84,9 +84,9 @@ namespace Terminus.Tests
             Assert.AreEqual(3, p1.Battler.State.Energy);
             Assert.IsTrue(kit.Combat.IsTurnOf(p1));
 
-            // 플레이어 턴: P1 방어 (보호막 6), P2 는 중독
+            // 플레이어 턴: P1 방어 (보호막 5, 12-08 6→5), P2 는 중독
             kit.Combat.HandleUseSkill(p1, 1, -1);
-            Assert.AreEqual(6, p1.Battler.State.Shield);
+            Assert.AreEqual(5, p1.Battler.State.Shield);
             Assert.AreEqual(2, p1.Battler.State.Energy);
             p2.Battler.ApplyStatus(StatusEffect.Poison, 3, 2);
             m1.Stats.AddShield(10);   // 몬스터 보호막은 자기 차례 직전에 사라짐

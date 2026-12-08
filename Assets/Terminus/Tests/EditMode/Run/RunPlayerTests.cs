@@ -72,7 +72,7 @@ namespace Terminus.Tests
             p.BeginRun(UpgradeSettings.Default);
 
             var s = p.RunState.Stats;
-            Assert.That(s.MaxHealth, Is.EqualTo(70 + 2));
+            Assert.That(s.MaxHealth, Is.EqualTo(60 + 2));
             Assert.That(s.Attack, Is.EqualTo(1));
             Assert.That(s.Defense, Is.EqualTo(0));
             Assert.That(s.StartSkillEnergy, Is.EqualTo(3));

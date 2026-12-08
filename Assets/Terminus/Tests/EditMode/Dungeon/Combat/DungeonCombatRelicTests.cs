@@ -119,7 +119,7 @@ namespace Terminus.Tests
             var engineer = DungeonCombatPlayers.Make(2, CharacterClass.Engineer, false, "RLC_Common_004");
             kit = Start(RoomType.MONSTER, TwoSlimes, engineer);
             kit.Combat.HandleUseSkill(engineer, 0, 0);
-            Assert.AreEqual(SlimeHp - 5 - 1, Hp(kit.Combat.Monsters[0]), "주 대상: 5 + 광역 1 (12-08 폭발 2→1)");
+            Assert.AreEqual(SlimeHp - 4 - 1, Hp(kit.Combat.Monsters[0]), "주 대상: 4 + 광역 1 (12-08 캐논 5→4, 폭발 2→1)");
             Assert.AreEqual(SlimeHp - 1, Hp(kit.Combat.Monsters[1]));
             Assert.AreEqual(2, engineer.Battler.State.Shield, "광역 보조 피해는 타격으로 안 침");
         }
@@ -146,8 +146,8 @@ namespace Terminus.Tests
             p.Battler.ApplyDamage(10);
 
             kit.Combat.HandleUseSkill(p, 1, -1);
-            Assert.AreEqual(6, p.Battler.State.Shield);
-            Assert.AreEqual(p.Battler.Stats.MaxHealth - 8, DungeonCombatPlayers.Hp(p), "빛의 석상: 보호막 얻으면 회복 2");
+            Assert.AreEqual(5, p.Battler.State.Shield);
+            Assert.AreEqual(p.Battler.Stats.MaxHealth - 6, DungeonCombatPlayers.Hp(p), "빛의 석상: 보호막 얻으면 회복 4");
         }
 
         [Test]
@@ -192,8 +192,8 @@ namespace Terminus.Tests
             p.Battler.ApplyDamage(50);
 
             kit.Combat.HandleUseSkill(p, 2, 0);
-            // 스킬 회복 2 + 유물 회복 2 가 깊이 8 까지 연쇄
-            Assert.AreEqual(p.Battler.Stats.MaxHealth - 50 + 2 + 2 * DungeonCombat.MaxRelicDepth, DungeonCombatPlayers.Hp(p));
+            // 스킬 회복 4 + 유물 회복 2 가 깊이 8 까지 연쇄
+            Assert.AreEqual(p.Battler.Stats.MaxHealth - 50 + 4 + 2 * DungeonCombat.MaxRelicDepth, DungeonCombatPlayers.Hp(p));
         }
 
         [Test]

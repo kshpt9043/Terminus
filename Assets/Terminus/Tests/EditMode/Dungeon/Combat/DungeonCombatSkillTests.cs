@@ -37,13 +37,13 @@ namespace Terminus.Tests
             Assert.AreEqual(SlimeHp - 6, Hp(m1));
             Assert.AreEqual(2, p.Battler.State.Energy);
 
-            // 1 = 방어 (6 + 방어 0)
+            // 1 = 방어 (5 + 방어 0)
             kit.Combat.HandleUseSkill(p, 1, -1);
-            Assert.AreEqual(6, p.Battler.State.Shield);
+            Assert.AreEqual(5, p.Battler.State.Shield);
 
             // 2 = 특수 (보호막 3 + 반격)
             kit.Combat.HandleUseSkill(p, 2, -1);
-            Assert.AreEqual(9, p.Battler.State.Shield);
+            Assert.AreEqual(8, p.Battler.State.Shield);
             Assert.IsTrue(p.Battler.HasStatus(StatusEffect.Counter));
             Assert.AreEqual(0, p.Battler.State.Energy);
 
@@ -159,9 +159,9 @@ namespace Terminus.Tests
             fighter.Battler.ApplyDamage(10);
             third.Battler.ApplyDamage(10);
 
-            // 2 = 성기사 특수: 아군 1명 회복 (2 + 방어 0). 대상 = Players 인덱스
+            // 2 = 성기사 특수: 아군 1명 회복 (4 + 방어 0). 대상 = Players 인덱스
             kit.Combat.HandleUseSkill(paladin, 2, 1);
-            Assert.AreEqual(fighter.Battler.Stats.MaxHealth - 8, DungeonCombatPlayers.Hp(fighter));
+            Assert.AreEqual(fighter.Battler.Stats.MaxHealth - 6, DungeonCombatPlayers.Hp(fighter));
             Assert.AreEqual(third.Battler.Stats.MaxHealth - 10, DungeonCombatPlayers.Hp(third));
 
             // 쓰러진 아군 / 범위 밖은 취소

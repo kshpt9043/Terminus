@@ -176,7 +176,7 @@ RLC_Monster_LIZ06,리자드 왕의 도,상대의 보호막 공격 시 5의 추�
 RLC_Monster_SLI01,단단한 진흙,피격 시 보호막 3 획득,Basic,OnTakeDamage,ShieldSelf,Self,3,None,0,None,None,0,0,-1,Monster,-1,195,363,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Monster_SLI01.T_Relic_RLC_Monster_SLI01
 RLC_Monster_SLI02,고대의 슬라임 코어,사망 시 부활 (3회 한도),Basic,OnDead,RevivalSelfAll,Self,3,None,0,None,None,0,0,-1,Monster,-1,227,423,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Monster_SLI02.T_Relic_RLC_Monster_SLI02
 RLC_Monster_SLI03,왕의 위엄,데미지를 1만 받는다. (아군 사망 시 해제),Basic,OnBattleStart,IndomitableSelfAllyDead,Self,0,None,0,Indomitable,None,0,-1,-1,Monster,-1,231,429,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Monster_SLI03.T_Relic_RLC_Monster_SLI03
-RLC_Paladin_001,빛의 석상,자신이 보호막 획득 시 체력 2 회복 (유물로 획득한 보호막은 체력 회복 X),Basic,OnGainShield,HealSelf,Self,2,None,0,None,None,0,0,-1,Paladin,-1,184,342,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Paladin_001.T_Relic_RLC_Paladin_001
+RLC_Paladin_001,빛의 석상,자신이 보호막 획득 시 체력 4 회복 (유물로 획득한 보호막은 체력 회복 X),Basic,OnGainShield,HealSelf,Self,4,None,0,None,None,0,0,-1,Paladin,-1,184,342,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Paladin_001.T_Relic_RLC_Paladin_001
 RLC_Paladin_002,자애로운 빛의 석상,자신이 보호막 획득 시 체력 3 회복 (유물로 획득한 보호막은 체력 회복 X),Upgrade,OnGainShield,HealSelf,Self,3,None,0,None,None,0,0,-1,Paladin,-1,272,506,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Paladin_002.T_Relic_RLC_Paladin_002
 RLC_Paladin_003,가시 박힌 성물,자신의 체력이 회복됐을 때 적 전체에게 2 피해,Surface,OnHealHP,HitAllEnemies,AllEnemies,2,None,0,None,None,0,0,-1,Paladin,282,197,367,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Paladin_003.T_Relic_RLC_Paladin_003
 RLC_Paladin_004,성전사의 철방패,전투 시작 시 1 사이클 동안 불굴 획득,Surface,OnBattleStart,IndomitableSelf,Self,0,None,0,Indomitable,None,0,1,-1,Paladin,275,193,358,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Paladin_004.T_Relic_RLC_Paladin_004
