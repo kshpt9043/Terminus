@@ -153,7 +153,7 @@ namespace Terminus.Dungeon
                 return;
             }
 
-            int cost = Settings.ShopUpgradeCostPerLevel * (level + 1);
+            int cost = BranchRules.ShopPrice(ps.Branch, Settings.ShopUpgradeCostPerLevel) * (level + 1);   // 진열 때 UpgradeCostPerLevel 과 같은 값
             if (ps.RunState.Currency < cost)
             {
                 SendShop(p, "던전 재화가 부족합니다.");

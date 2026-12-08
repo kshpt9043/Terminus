@@ -18,25 +18,30 @@ namespace Terminus.Tests
         [Test]
         public void Rules_AreCumulative()
         {
-            Assert.AreEqual(0f, BranchRules.MonsterHealthBonus(0));
-            Assert.AreEqual(0.2f, BranchRules.MonsterHealthBonus(1), 1e-6);
-            Assert.AreEqual(0.2f, BranchRules.MonsterHealthBonus(7), 1e-6);
-            Assert.AreEqual(0.3f, BranchRules.MonsterHealthBonus(8), 1e-6, "8: +10% 더");
+            Assert.AreEqual(0f, BranchRules.MonsterHealthBonus(0, true));
+            Assert.AreEqual(0.2f, BranchRules.MonsterHealthBonus(1, false), 1e-6);
+            Assert.AreEqual(0.2f, BranchRules.MonsterHealthBonus(6, true), 1e-6);
+            Assert.AreEqual(0.25f, BranchRules.MonsterHealthBonus(7, true), 1e-6, "7: 가디언·보스 +5% 더");
+            Assert.AreEqual(0.2f, BranchRules.MonsterHealthBonus(8, false), 1e-6, "일반 몬스터는 그대로");
 
             Assert.AreEqual(0, BranchRules.MonsterAttackBonus(1));
             Assert.AreEqual(1, BranchRules.MonsterAttackBonus(2));
             Assert.AreEqual(2, BranchRules.MonsterAttackBonus(8), "8: +1 더");
 
-            Assert.AreEqual(0.2f, BranchRules.RestHealRatio(2, 0.2f), 1e-6);
-            Assert.AreEqual(0.15f, BranchRules.RestHealRatio(3, 0.2f), 1e-6);
+            Assert.AreEqual(0.2f, BranchRules.RestHealRatio(3, 0.2f), 1e-6);
+            Assert.AreEqual(0.15f, BranchRules.RestHealRatio(4, 0.2f), 1e-6);
 
-            Assert.AreEqual(1f, BranchRules.FloorClearHealRatio(3));
-            Assert.AreEqual(0.8f, BranchRules.FloorClearHealRatio(4), 1e-6);
+            Assert.AreEqual(1f, BranchRules.FloorClearHealRatio(4));
+            Assert.AreEqual(0.8f, BranchRules.FloorClearHealRatio(5), 1e-6);
 
-            Assert.AreEqual(10, BranchRules.ScaleCurrencyIncome(4, 10));
-            Assert.AreEqual(8, BranchRules.ScaleCurrencyIncome(5, 10));
-            Assert.AreEqual(1, BranchRules.ScaleCurrencyIncome(5, 1), "1 은 0 으로 안 만듦");
-            Assert.AreEqual(-30, BranchRules.ScaleCurrencyIncome(5, -30), "쓰는 쪽은 그대로");
+            Assert.AreEqual(10, BranchRules.ScaleCurrencyIncome(2, 10));
+            Assert.AreEqual(8, BranchRules.ScaleCurrencyIncome(3, 10));
+            Assert.AreEqual(1, BranchRules.ScaleCurrencyIncome(3, 1), "1 은 0 으로 안 만듦");
+            Assert.AreEqual(-30, BranchRules.ScaleCurrencyIncome(3, -30), "쓰는 쪽은 그대로");
+
+            Assert.AreEqual(100, BranchRules.ShopPrice(5, 100));
+            Assert.AreEqual(120, BranchRules.ShopPrice(6, 100));
+            Assert.AreEqual(0, BranchRules.ShopPrice(6, 0), "가격 없는 것은 그대로");
 
             Assert.AreEqual(0, BranchRules.MinNormalMonsters(5));
             Assert.AreEqual(2, BranchRules.MinNormalMonsters(6));
@@ -100,7 +105,7 @@ namespace Terminus.Tests
         public void Currency_Income80Percent_ShopSaleUnchanged()
         {
             var run = new RunPlayer(new Random(1), "P");
-            run.SetBranch(5);
+            run.SetBranch(3);
             Assert.AreEqual(8, run.AddCurrency(10));
             Assert.AreEqual(100, run.AddCurrency(100, false));
             Assert.AreEqual(-30, run.AddCurrency(-30));
@@ -140,8 +145,31 @@ namespace Terminus.Tests
             var b8 = SpawnOne(8, RoomType.MONSTER, "mon_slime");
             Assert.AreEqual(CombatMath.RoundToInt(b0.Stats.Stats.MaxHealth * 1.2f), b1.Stats.Stats.MaxHealth);
             Assert.AreEqual(b0.Stats.Stats.Attack, b1.Stats.Stats.Attack);
-            Assert.AreEqual(CombatMath.RoundToInt(b0.Stats.Stats.MaxHealth * 1.3f), b8.Stats.Stats.MaxHealth);
+            Assert.AreEqual(CombatMath.RoundToInt(b0.Stats.Stats.MaxHealth * 1.2f), b8.Stats.Stats.MaxHealth, "일반 몬스터는 7 의 체력 +5% 없음");
             Assert.AreEqual(b0.Stats.Stats.Attack + 2, b8.Stats.Stats.Attack);
+
+            var boss0 = SpawnOne(0, RoomType.BOSS, BossRow());
+            var boss6 = SpawnOne(6, RoomType.BOSS, BossRow());
+            var boss7 = SpawnOne(7, RoomType.BOSS, BossRow());
+            Assert.AreEqual(CombatMath.RoundToInt(boss0.Stats.Stats.MaxHealth * 1.2f), boss6.Stats.Stats.MaxHealth);
+            Assert.AreEqual(CombatMath.RoundToInt(boss0.Stats.Stats.MaxHealth * 1.25f), boss7.Stats.Stats.MaxHealth, "7: 가디언·보스 +5% 더");
+        }
+
+        [Test]
+        public void Shop_PricesUp20Percent_FromBranch6()
+        {
+            ShopState Make(int branch)
+            {
+                var run = new RunPlayer(new Random(1), "P");
+                run.SetBranch(branch);
+                return AreaEventRules.MakeShopState(run, 1, new DungeonAreaSettings(), new Random(7));
+            }
+            var a = Make(5);
+            var b = Make(6);
+            Assert.Greater(a.RelicPrices.Count + a.SkillPrices.Count, 0);
+            CollectionAssert.AreEqual(a.RelicPrices.Select(v => BranchRules.ShopPrice(6, v)).ToList(), b.RelicPrices);
+            CollectionAssert.AreEqual(a.SkillPrices.Select(v => BranchRules.ShopPrice(6, v)).ToList(), b.SkillPrices);
+            Assert.AreEqual(60, b.UpgradeCostPerLevel, "스킬 강화 50 -> 60");
         }
 
         [Test]

@@ -488,7 +488,7 @@ namespace Terminus.Dungeon
         public static ShopState MakeShopState(RunPlayer p, int floor, DungeonAreaSettings settings, Random rng)
         {
             settings = settings ?? new DungeonAreaSettings();
-            var state = new ShopState { UpgradeCostPerLevel = settings.ShopUpgradeCostPerLevel };
+            var state = new ShopState { UpgradeCostPerLevel = BranchRules.ShopPrice(p != null ? p.Branch : 0, settings.ShopUpgradeCostPerLevel) };   // 분기 6부터 상점가 +20%
             if (p == null) return state;
 
             var tier = SkillTierOf(floor);
@@ -508,7 +508,7 @@ namespace Terminus.Dungeon
             foreach (var row in relics)
             {
                 state.RelicOffers.Add(row);
-                state.RelicPrices.Add(Math.Max(0, GameData.FindRelicRow(row).BuyPrice_Dungeon));
+                state.RelicPrices.Add(BranchRules.ShopPrice(p.Branch, Math.Max(0, GameData.FindRelicRow(row).BuyPrice_Dungeon)));
                 state.RelicBought.Add(false);
             }
             p.MarkRelicsSeen(state.RelicOffers);   // 상점에 나온 유물은 안 사도 이번 런엔 다시 안 나옴 (기획 유물 특이사항)
@@ -530,7 +530,7 @@ namespace Terminus.Dungeon
                 state.SkillOffers.Add(row);
                 // 10-24 엑셀 스킬 구매가. 가격이 비어 있는(0) 스킬만 임시 고정가
                 int dataPrice = GameData.FindSkillRow(row).BuyPrice_Dungeon;
-                state.SkillPrices.Add(dataPrice > 0 ? dataPrice : settings.ShopSkillPrice);
+                state.SkillPrices.Add(BranchRules.ShopPrice(p.Branch, dataPrice > 0 ? dataPrice : settings.ShopSkillPrice));
                 state.SkillBought.Add(false);
             }
             return state;

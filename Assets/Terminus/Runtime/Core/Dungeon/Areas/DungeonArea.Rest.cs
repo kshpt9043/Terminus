@@ -52,7 +52,7 @@ namespace Terminus.Dungeon
             var stats = target.Battler;
             if (stats != null)
             {
-                float ratio = BranchRules.RestHealRatio(chooser.Run != null ? chooser.Run.Branch : 0, Settings.RestHealRatio);   // 분기 3부터 15%
+                float ratio = BranchRules.RestHealRatio(chooser.Run != null ? chooser.Run.Branch : 0, Settings.RestHealRatio);   // 분기 4부터 15%
                 int amount = System.Math.Max(1, CombatMath.RoundToInt(stats.Stats.MaxHealth * ratio));
                 stats.Heal(amount);
 
