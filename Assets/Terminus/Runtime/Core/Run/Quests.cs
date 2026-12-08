@@ -48,8 +48,7 @@ namespace Terminus.Run
                     }
                     else
                     {
-                        p.AddCurrency(value);
-                        outLines.Add($"던전 재화 +{value}");
+                        outLines.Add($"던전 재화 +{p.AddCurrency(value)}");
                     }
                     break;
 

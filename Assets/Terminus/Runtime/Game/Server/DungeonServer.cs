@@ -300,7 +300,10 @@ namespace Terminus.Game
             foreach (var p in _players.Values)
             {
                 p.Run.BeginFloor();
-                p.Battler.Revive(1f);
+                // 층 돌파 회복: 기본 전부, 분기 4부터 최대 체력의 80% 까지 (더 많으면 그대로)
+                float healRatio = BranchRules.FloorClearHealRatio(p.Run.Branch);
+                if (healRatio >= 1f || p.Battler.IsDead() || p.Battler.State.Health < CombatMath.RoundToInt(p.Battler.Stats.MaxHealth * healRatio))
+                    p.Battler.Revive(healRatio);
                 if (arrival.bNewTheme) Quests.ExpireForNewTheme(p.Run);
                 Quests.OnFloorReached(p.Run, arrival.Floor);
             }
@@ -375,6 +378,8 @@ namespace Terminus.Game
                     RoomName = _session.Run.RoomName,
                     Run = p.RunState,
                     Floor = _floor.CurrentFloor,
+                    // 전멸이 아닌 끝(탈출 / 배신 결과)은 그 층 보스를 잡은 뒤에만 옴 -> 마지막 층이면 던전 완주
+                    bClearedLastFloor = !info.bDeath && _floor.CurrentFloor >= _floor.Settings.LastFloor,
                 });
             }
         }

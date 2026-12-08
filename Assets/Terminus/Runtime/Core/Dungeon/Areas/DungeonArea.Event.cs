@@ -373,15 +373,13 @@ namespace Terminus.Dungeon
                     }
                     if (option.Amount > 0)
                     {
-                        ps.AddCurrency(option.Amount);
-                        lines.Add($"던전 재화 +{option.Amount}");
+                        lines.Add($"던전 재화 +{ps.AddCurrency(option.Amount)}");
                     }
                     break;
                 }
 
                 case EventOutcomeType.GiveCurrencyRange:
-                    ps.AddCurrency(option.Amount);
-                    lines.Add($"던전 재화 +{option.Amount}");
+                    lines.Add($"던전 재화 +{ps.AddCurrency(option.Amount)}");
                     break;
 
                 case EventOutcomeType.HealHP:
@@ -456,8 +454,7 @@ namespace Terminus.Dungeon
                 var lines = new List<string>();
                 if (entry.Currency > 0)
                 {
-                    p.Run.AddCurrency(entry.Currency);
-                    lines.Add($"던전 재화 +{entry.Currency}");
+                    lines.Add($"던전 재화 +{p.Run.AddCurrency(entry.Currency)}");
                 }
                 if (entry.bThemeRelic)
                 {

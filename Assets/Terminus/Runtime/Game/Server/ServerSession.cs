@@ -37,6 +37,9 @@ namespace Terminus.Game
         public RunSaveService Saves { get; private set; }
         public bool bHardMode { get; private set; }
 
+        // 분기 (방장이 고름). 파티원 해금 중 가장 낮은 값을 넘지 못함 (BranchMax)
+        public int Branch { get; private set; }
+
         /// <summary>던전이 붙이는 추가 정보 (구역 / 전투 수치). 없으면 주점 정보만</summary>
         public Action<ulong, PlayerInfo> FillExtraInfo;
 
@@ -79,6 +82,7 @@ namespace Terminus.Game
             NetBus.OnRequest<SelectCharacterReq>(OnSelectCharacter);
             NetBus.OnRequest<SetReadyReq>(OnSetReady);
             NetBus.OnRequest<SetHardModeReq>(OnSetHardMode);
+            NetBus.OnRequest<SetBranchReq>(OnSetBranch);
             NetBus.OnRequest<StartGameReq>(OnStartGame);
             NetBus.OnRequest<ReportUpgradesReq>(OnReportUpgrades);
             NetBus.OnRequest<SendChatReq>(OnChat);
@@ -126,6 +130,7 @@ namespace Terminus.Game
 
             var member = new Member { ClientId = clientId, OnlineId = payload.OnlineId ?? "", Run = new RunPlayer(new System.Random(_rng.Next()), name) };
             member.Run.SetHardMode(bHardMode);
+            member.Run.SetBranch(Branch);
             member.Run.Notice += text => NetBus.Notify(clientId, new ChatMsg { Text = text, bSystem = true });
             _members[clientId] = member;
             _order.Add(clientId);
@@ -187,6 +192,46 @@ namespace Terminus.Game
             SystemChat(bHardMode ? "하드 모드: 들고 간 창고 유물은 창고에서 사라집니다." : "하드 모드를 껐습니다.");
         }
 
+        // 지금 파티가 고를 수 있는 가장 높은 분기: 접속한 사람마다 고른 직업의 해금 분기 중 가장 낮은 값
+        public int BranchMax()
+        {
+            int max = BranchRules.MaxLevel;
+            bool any = false;
+            foreach (var m in ConnectedMembers)
+            {
+                any = true;
+                max = Math.Min(max, m.Run.GetReportedBranchUnlocked(m.Run.RunState.CharacterClass));
+            }
+            return any ? max : 0;
+        }
+
+        void ApplyBranch(int branch)
+        {
+            Branch = BranchRules.Clamp(branch);
+            foreach (var m in Members) m.Run.SetBranch(Branch);
+        }
+
+        void OnSetBranch(ulong sender, SetBranchReq req)
+        {
+            if (!IsHost(sender) || NetworkRoot.bRunStarted || IsContinuingRun) return;
+            int wanted = Math.Max(0, Math.Min(req.Branch, BranchMax()));
+            if (wanted == Branch) return;
+            ApplyBranch(wanted);
+            SystemChat(Branch == 0 ? "분기를 껐습니다." : $"분기 {Branch}: 6층을 깨면 다음 분기가 열립니다.");
+        }
+
+        // 직업을 바꾸거나 사람이 들고 나며 최대가 낮아지면 맞춰 내림 (주점에서만)
+        void ClampBranchToParty()
+        {
+            if (NetworkRoot.bRunStarted || IsContinuingRun) return;
+            int max = BranchMax();
+            if (Branch > max)
+            {
+                ApplyBranch(max);
+                SystemChat($"파티가 해금한 분기에 맞춰 분기 {Branch}(으)로 내렸습니다.");
+            }
+        }
+
         void OnReportUpgrades(ulong sender, ReportUpgradesReq req)
         {
             var m = Find(sender);
@@ -213,6 +258,7 @@ namespace Terminus.Game
                 m.Run.BeginRun(GameData.Upgrades);
                 m.Run.SetHardMode(bHardMode);
             }
+            ApplyBranch(Math.Min(Branch, BranchMax()));
 
             NetworkRoot.bRunStarted = true;
             NetworkRoot.UpdateHostedRoom();
@@ -241,6 +287,7 @@ namespace Terminus.Game
         {
             if (Time.unscaledTime < _nextSync) return;
             _nextSync = Time.unscaledTime + 0.1f;
+            ClampBranchToParty();
             SyncParty(false);
         }
 
@@ -250,6 +297,8 @@ namespace Terminus.Game
             {
                 Scene = SceneManager.GetActiveScene().name,
                 bHardMode = bHardMode,
+                Branch = Branch,
+                BranchMax = BranchMax(),
                 RoomName = Run.RoomName,
             };
             foreach (var m in Members)

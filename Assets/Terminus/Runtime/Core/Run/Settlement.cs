@@ -42,6 +42,16 @@ namespace Terminus.Run
             settlement.BonusGold = adjust.BonusGold;
             settlement.BonusReason = adjust.BonusReason ?? "";
 
+            // 분기 보상: 판매가 +10% / 단계 (던전의 힘이 진한 유물을 종교·마탑이 비싸게 삼)
+            float priceScale = BranchRules.SellPriceScale(runState.Branch);
+            if (priceScale != 1f)
+            {
+                for (int i = 0; i < settlement.RelicGold.Count; ++i)
+                {
+                    settlement.RelicGold[i] = (int)Math.Round(settlement.RelicGold[i] * priceScale, MidpointRounding.AwayFromZero);
+                }
+            }
+
             // 퀘스트 골드 보상 (대상 Gold). 깬 퀘스트 보상이라 전멸해도 줌
             if (runState.QuestGold > 0)
             {

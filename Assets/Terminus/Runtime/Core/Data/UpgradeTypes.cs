@@ -51,6 +51,8 @@ namespace Terminus.Data
         public List<int> StatLevels = new List<int>();
         // 훈련소. 인덱스 = 기본 스킬 칸 (0~2, 전투 HUD 기본 칸 순서와 같음)
         public List<int> SkillLevels = new List<int>();
+        // 고를 수 있는 가장 높은 분기 (그 분기를 6층까지 깨면 +1). 직업마다 따로 (노션 기획: 캐릭터마다 적용)
+        public int BranchUnlocked = 0;
 
         public int GetStatLevel(StatUpgrade stat)
         {
@@ -65,7 +67,7 @@ namespace Terminus.Data
 
         public ClassUpgrades Clone()
         {
-            return new ClassUpgrades { Class = Class, StatLevels = new List<int>(StatLevels), SkillLevels = new List<int>(SkillLevels) };
+            return new ClassUpgrades { Class = Class, StatLevels = new List<int>(StatLevels), SkillLevels = new List<int>(SkillLevels), BranchUnlocked = BranchUnlocked };
         }
     }
 
@@ -147,7 +149,7 @@ namespace Terminus.Data
         // 단계를 규칙 한도 안으로 (손님이 보낸 값 검증)
         public ClassUpgrades Sanitize(ClassUpgrades input)
         {
-            var output = new ClassUpgrades { Class = input.Class };
+            var output = new ClassUpgrades { Class = input.Class, BranchUnlocked = Terminus.Run.BranchRules.Clamp(input.BranchUnlocked) };
             for (int i = 0; i < ClassUpgrades.StatCount; ++i)
             {
                 var rule = FindStatRule((StatUpgrade)i);

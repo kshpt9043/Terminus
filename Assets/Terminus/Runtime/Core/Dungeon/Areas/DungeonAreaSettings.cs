@@ -11,8 +11,9 @@ namespace Terminus.Dungeon
         public float RestHealRatio = 0.2f;
 
         // 탐색 던전 재화 (최소, 최대). 기획: '소량' -> 수치 미정이라 임시 (몬스터방 10 의 절반쯤)
-        public int RestExploreCurrencyMin = 5;
-        public int RestExploreCurrencyMax = 10;
+        // 12-08 상향 (5~10 -> 15~25). 계층 배율 FloorRules.CurrencyScale 을 곱함
+        public int RestExploreCurrencyMin = 15;
+        public int RestExploreCurrencyMax = 25;
 
         // 탐색 유물 확률. 기획: 5%. 유물은 가디언 보상과 같은 조건 (공용 / 내 직업, 지금 계층, 이번 런에 안 나온 것)
         public float RestExploreRelicChance = 0.05f;

@@ -162,6 +162,7 @@ namespace Terminus.Run
                 save.Summary.PlayerClasses.Add(entry.RunState.CharacterClass);
                 save.Summary.RoomsCleared = Math.Max(save.Summary.RoomsCleared, entry.RunState.VisitedRoomIds.Count);
                 save.Summary.bHardMode |= entry.RunState.bHardMode;
+                save.Summary.Branch = Math.Max(save.Summary.Branch, entry.RunState.Branch);
             }
 
             // 진행 중에 나갔다가 아직 안 돌아온 사람도 세이브에 (이어하기 때 그 사람도 와야 출발)
@@ -305,6 +306,10 @@ namespace Terminus.Run
             if (summary.bHardMode)
             {
                 title += " · 하드";
+            }
+            if (summary.Branch > 0)
+            {
+                title += $" · 분기 {summary.Branch}";
             }
             return title;
         }

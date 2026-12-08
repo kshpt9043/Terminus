@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Terminus.Combat;
 using Terminus.Data;
 using Terminus.Map;
+using Terminus.Run;
 
 namespace Terminus.Dungeon
 {
@@ -88,8 +89,9 @@ namespace Terminus.Dungeon
             // 몬스터방 1~3 마리, 가디언 / 보스는 1 마리
             if (output.Count == 0)
             {
+                // 분기 6부터 일반 방 최소 2마리
                 int count = category == MonsterCategory.Normal
-                    ? CombatMath.Clamp(RandRange(_settings.NormalMonsterCount.X, _settings.NormalMonsterCount.Y), 1, maxCount)
+                    ? CombatMath.Clamp(Math.Max(RandRange(_settings.NormalMonsterCount.X, _settings.NormalMonsterCount.Y), BranchRules.MinNormalMonsters(PartyBranch)), 1, maxCount)
                     : 1;
 
                 for (int i = 0; i < count; ++i)
@@ -143,6 +145,9 @@ namespace Terminus.Dungeon
             int floorIndex = _host != null ? _host.CurrentFloor - 1 : -1;
             float floorScale = floorTable != null && floorIndex >= 0 && floorIndex < floorTable.Count ? floorTable[floorIndex] : 1f;
 
+            // 분기: 전체 몬스터 체력 / 공격 (보스 포함)
+            int branch = PartyBranch;
+
             // 기획: 멀티 체력 보정은 그 방에 들어온 인원 기준
             int partySize = Math.Max(1, _players.Count);
             var bonusTable = _settings.PartyHealthBonus;
@@ -173,6 +178,8 @@ namespace Terminus.Dungeon
                 healthScale *= 1f + FRandRange(_settings.MonsterHealthRandom.X, _settings.MonsterHealthRandom.Y);
                 healthScale *= _nextSpawnHealthScale;   // 이벤트 '쉬는 가디언' 등
                 healthScale *= floorScale;
+                healthScale *= 1f + BranchRules.MonsterHealthBonus(branch);
+                stats.Attack += BranchRules.MonsterAttackBonus(branch);
                 if (!bBoss)
                 {
                     stats.Attack += RandRange(0, _settings.MonsterStatRandomMax);

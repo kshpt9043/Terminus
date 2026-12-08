@@ -164,6 +164,20 @@ namespace Terminus.Dungeon
         bool IAreaCombat.IsBetrayal => IsBetrayal();
 
         public int Cycle => _cycle;
+
+        // 이 전투의 분기 (파티 전원 같은 값. 혹시 다르면 높은 쪽)
+        public int PartyBranch
+        {
+            get
+            {
+                int branch = 0;
+                foreach (var p in _players)
+                {
+                    if (p?.Run != null) branch = Math.Max(branch, p.Run.Branch);
+                }
+                return branch;
+            }
+        }
         public int GetCycle() => _cycle;
 
         public IReadOnlyList<DungeonMonster> Monsters => _monsters;
@@ -553,6 +567,17 @@ namespace Terminus.Dungeon
             // 유탄 발사기처럼 시작하자마자 몬스터가 다 죽을 수도 있음
             HideDeadMonsters();
             if (CheckCombatEnd()) return;
+
+            // 분기 7: 가디언·보스 광폭화 (5사이클부터 2사이클마다 공격 +1 = 용기 1, 전투 끝까지). 의도보다 먼저
+            if (BranchRules.EnrageThisCycle(PartyBranch, _cycle))
+            {
+                foreach (var m in _monsters)
+                {
+                    if (m.IsDead() || m.Row == null || m.Row.MonsterCategory == MonsterCategory.Normal) continue;
+                    m.Stats.ApplyStatus(StatusEffect.Brave, 1, -1);
+                    LogInfo?.Invoke($"[Combat] {m.RowName} 광폭화: 공격 +1 (사이클 {_cycle})");
+                }
+            }
 
             ChooseIntents();
 

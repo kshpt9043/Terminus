@@ -3,6 +3,8 @@
 using System.Collections.Generic;
 using Terminus.Combat;
 using Terminus.Data;
+using Terminus.Map;
+using Terminus.Run;
 
 namespace Terminus.Dungeon
 {
@@ -25,7 +27,11 @@ namespace Terminus.Dungeon
             var s = Settings;
             foreach (var p in _occupants)
             {
-                Notifier?.ShowRest(p, present, s.RestHealRatio, s.RestExploreCurrencyMin, s.RestExploreCurrencyMax, s.RestExploreRelicChance);
+                int branch = p.Run != null ? p.Run.Branch : 0;
+                float tier = FloorRules.CurrencyScale(CurrentFloor);
+                Notifier?.ShowRest(p, present, BranchRules.RestHealRatio(branch, s.RestHealRatio),
+                    BranchRules.ScaleCurrencyIncome(branch, CombatMath.RoundToInt(s.RestExploreCurrencyMin * tier)),
+                    BranchRules.ScaleCurrencyIncome(branch, CombatMath.RoundToInt(s.RestExploreCurrencyMax * tier)), s.RestExploreRelicChance);
             }
 
             if (present.Count == 0)
@@ -46,7 +52,8 @@ namespace Terminus.Dungeon
             var stats = target.Battler;
             if (stats != null)
             {
-                int amount = System.Math.Max(1, CombatMath.RoundToInt(stats.Stats.MaxHealth * Settings.RestHealRatio));
+                float ratio = BranchRules.RestHealRatio(chooser.Run != null ? chooser.Run.Branch : 0, Settings.RestHealRatio);   // 분기 3부터 15%
+                int amount = System.Math.Max(1, CombatMath.RoundToInt(stats.Stats.MaxHealth * ratio));
                 stats.Heal(amount);
 
                 Notifier?.RestResult(chooser, chooser == target
@@ -77,8 +84,8 @@ namespace Terminus.Dungeon
             var s = Settings;
             int lo = System.Math.Min(s.RestExploreCurrencyMin, s.RestExploreCurrencyMax);
             int hi = System.Math.Max(s.RestExploreCurrencyMin, s.RestExploreCurrencyMax);
-            int currency = Rng.Next(lo, hi + 1);   // FMath::RandRange (양 끝 포함)
-            chooser.Run?.AddCurrency(currency);
+            int currency = CombatMath.RoundToInt(Rng.Next(lo, hi + 1) * FloorRules.CurrencyScale(CurrentFloor));   // FMath::RandRange (양 끝 포함) x 계층 배율
+            currency = chooser.Run != null ? chooser.Run.AddCurrency(currency) : currency;   // 분기 5부터 -20%
             string result = $"주변을 뒤져 던전 재화 {currency} 을(를) 찾았습니다.";
 
             if (Rng.NextDouble() < s.RestExploreRelicChance)

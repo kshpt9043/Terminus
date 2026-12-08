@@ -118,7 +118,7 @@ namespace Terminus.Dungeon
             }
 
             ps.RemoveRelic(relicRow);
-            ps.AddCurrency(relic.SellPrice_Dungeon);
+            ps.AddCurrency(relic.SellPrice_Dungeon, false);   // 정해진 판매가 (분기 감소 없음)
             ps.MarkRelicsSeen(new[] { relicRow });   // 판 유물은 이번 런엔 다시 안 나옴
             SendShop(p, $"판매: {relic.RelicName} (+{relic.SellPrice_Dungeon})");
         }

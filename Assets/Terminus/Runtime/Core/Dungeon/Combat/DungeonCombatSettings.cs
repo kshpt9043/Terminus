@@ -74,11 +74,12 @@ namespace Terminus.Dungeon
         // ---- Combat|Reward (기획: 던전 재화 + 랜덤 강화 스킬 2개 중 1개, 안 골라도 됨)
 
         // 몬스터방 던전 재화 (최소, 최대)
-        public CombatIntRange MonsterRewardCurrency = new CombatIntRange(10, 10);
+        // 사용자 결정 12-08: 고정값 대신 범위 (10 -> 18~24). 계층 배율 FloorRules.CurrencyScale 을 곱함
+        public CombatIntRange MonsterRewardCurrency = new CombatIntRange(18, 24);
 
-        // 가디언 / 보스방 던전 재화 (사용자 결정 2026-10-06: 몬스터 10 / 가디언 20 / 보스 40. X~Y 사이 랜덤)
-        public CombatIntRange GuardianRewardCurrency = new CombatIntRange(20, 20);
-        public CombatIntRange BossRewardCurrency = new CombatIntRange(40, 40);
+        // 가디언 / 보스방 던전 재화 (X~Y 사이 랜덤. 10-06 의 20 / 40 에서 12-08 상향)
+        public CombatIntRange GuardianRewardCurrency = new CombatIntRange(40, 50);
+        public CombatIntRange BossRewardCurrency = new CombatIntRange(72, 88);
 
         // 보스방 픽업 스킬 후보 수 (기본 1 = 그 하나를 받거나 말거나). 언리얼 ClampMin 1
         public int BossRewardSkillChoices = 1;

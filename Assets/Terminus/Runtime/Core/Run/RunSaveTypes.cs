@@ -68,6 +68,7 @@ namespace Terminus.Run
 
         public bool bMultiplayer = false;
         public bool bHardMode = false;
+        public int Branch = 0;
         public int Floor = 1;
 
         // 지나온 방 수 (가장 앞선 사람 기준)

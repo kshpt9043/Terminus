@@ -269,6 +269,25 @@ namespace Terminus.Run
 
         public bool IsHardMode => _runState.bHardMode;
 
+        // 분기 (방장이 정함. 주점이 파티 전원에게 같은 값을 넣음)
+        public void SetBranch(int branch)
+        {
+            branch = BranchRules.Clamp(branch);
+            if (_runState.Branch == branch) return;
+
+            _runState.Branch = branch;
+            Changed();
+        }
+
+        public int Branch => _runState.Branch;
+
+        // 손님이 알려 준 이 직업의 해금 분기 (서버가 파티 최대 분기를 정할 때)
+        public int GetReportedBranchUnlocked(CharacterClass c)
+        {
+            var upgrades = _reportedUpgrades.Find(u => u.Class == c);
+            return upgrades != null ? BranchRules.Clamp(upgrades.BranchUnlocked) : 0;
+        }
+
         // [테스트] 유물 고르기를 안 한 상태로 (이미 장착한 유물은 그대로)
         public void ResetStartRelics()
         {
@@ -674,10 +693,12 @@ namespace Terminus.Run
 
         internal Random Rng => _rng;
 
-        // 던전 재화. 음수면 깎음 (0 아래로는 안 내려감)
-        public void AddCurrency(int amount)
+        // 던전 재화. 음수면 깎음 (0 아래로는 안 내려감). 얻는 양은 분기 5부터 줄어듦 -> 실제로 더한 양을 돌려줌
+        // bIncome = false: 상점 판매처럼 값이 정해진 거래 (분기 감소 없음)
+        public int AddCurrency(int amount, bool bIncome = true)
         {
-            if (amount == 0) return;
+            if (amount > 0 && bIncome) amount = BranchRules.ScaleCurrencyIncome(_runState.Branch, amount);
+            if (amount == 0) return 0;
 
             _runState.Currency = Math.Max(0, _runState.Currency + amount);
             Changed();
@@ -686,6 +707,7 @@ namespace Terminus.Run
             {
                 Quests.OnCurrencyEarned(this, amount);
             }
+            return amount;
         }
 
         // 런 상태를 직접 고치고 복제 / 화면 갱신. 퀘스트처럼 칸이 여럿인 것을 한 번에

@@ -49,7 +49,7 @@ namespace Terminus.Tests
             Assert.That(area.HasChosenRest(b), Is.False);
 
             rig.Manager.HandleRestExplore(b);
-            Assert.That(b.RunState.Currency, Is.InRange(5, 10));
+            Assert.That(b.RunState.Currency, Is.InRange(15, 25), "12-08: 15~25 (1층 배율 1)");
             Assert.That(area.IsCleared, Is.False, "결과를 잠깐 보여주고 끝");
 
             rig.Timers.Advance(1.4);

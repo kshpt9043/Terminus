@@ -182,11 +182,17 @@ namespace Terminus.UI.Menu
             if (msg == null) return;
 
             // 정산 내용은 바로 내 프로필에 저장 (방장이 먼저 나가 끊겨도 메인 화면에서 이어서 정산)
+            string branchNote = "";
             try
             {
                 var profile = LocalProfile.Service;
                 var settlement = SettlementRules.MakeFromRun(profile, msg.Run ?? new RunState(), msg.Adjust, msg.Message, msg.RoomName, msg.Floor, msg.bDeath);
                 profile.BeginSettlement(settlement);
+
+                // 분기를 6층까지 깸 -> 이 직업의 다음 분기 해금
+                var run = msg.Run ?? new RunState();
+                if (msg.bClearedLastFloor && profile.UnlockBranchAfterClear(run.CharacterClass, run.Branch))
+                    branchNote = $"\n시간선이 갈라졌습니다. 분기 {BranchRules.NextUnlock(run.Branch)} 이(가) 열렸습니다.";
             }
             catch (Exception e)
             {
@@ -198,7 +204,7 @@ namespace Terminus.UI.Menu
             _runEndPopup = ConfirmPopupWidget.Show(msg.bDeath ? "전멸" : "던전 탈출",
                 (msg.Message ?? "") + (msg.bDeath
                     ? "\n강화 스킬과 던전 재화는 사라집니다.\n유물은 메인 화면 정산에서 보관하거나 판매합니다."
-                    : "\n메인 화면에서 정산합니다."),
+                    : "\n메인 화면에서 정산합니다.") + branchNote,
                 LeaveForSettlement, "정산하러 가기", "", LeaveForSettlement);
         }
 

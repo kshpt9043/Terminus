@@ -97,6 +97,9 @@ namespace Terminus.Data
         // 하드 모드 (방장이 정함). 켜면 런 시작 때 들고 간 창고 유물이 창고에서 사라짐
         public bool bHardMode = false;
 
+        // 분기 (방장이 정함, 0 = 기본 난이도). 규칙은 Terminus.Run.BranchRules
+        public int Branch = 0;
+
         // 던전 재화. 런 동안만 유효
         public int Currency = 0;
 

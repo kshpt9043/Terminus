@@ -47,8 +47,8 @@ namespace Terminus.Tests
             Assert.AreEqual(2, kit.Offers.Count);
             var o1 = OfferOf(kit, p1);
             Assert.AreEqual(RoomType.MONSTER, o1.RoomType);
-            Assert.AreEqual(10, o1.Currency);
-            Assert.AreEqual(10, p1.Run.RunState.Currency, "재화는 바로 지급");
+            Assert.That(o1.Currency, Is.InRange(18, 24), "12-08: 18~24 (1층 배율 1)");
+            Assert.AreEqual(o1.Currency, p1.Run.RunState.Currency, "재화는 바로 지급");
             Assert.AreEqual(2, o1.SkillOffers.Count);
             Assert.AreEqual(0, o1.RelicOffers.Count);
             Assert.IsTrue(kit.Combat.IsWaitingForReward(p1));
@@ -115,7 +115,7 @@ namespace Terminus.Tests
             var kit = WinRoom(RoomType.GUARDIAN, 5, p);
 
             var offer = OfferOf(kit, p);
-            Assert.AreEqual(20, offer.Currency);
+            Assert.That(offer.Currency, Is.InRange(40, 50));
             Assert.AreEqual(0, offer.SkillOffers.Count);
             Assert.AreEqual(1, offer.RelicOffers.Count);
             string relic = offer.RelicOffers[0];
@@ -144,7 +144,7 @@ namespace Terminus.Tests
             var kit = WinRoom(RoomType.BOSS, 6, p);
 
             var offer = OfferOf(kit, p);
-            Assert.AreEqual(40, offer.Currency);
+            Assert.That(offer.Currency, Is.InRange(72, 88));
             Assert.AreEqual(1, offer.SkillOffers.Count);
             Assert.AreEqual(1, offer.RelicOffers.Count);
 

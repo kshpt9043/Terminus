@@ -1,6 +1,7 @@
 // 던전 전투: 몬스터 / 가디언 / 보스방 클리어 보상 (언리얼 DungeonCombatComponent.cpp 의 '몬스터방 보상')
 using System;
 using System.Collections.Generic;
+using Terminus.Combat;
 using Terminus.Data;
 using Terminus.Map;
 using Terminus.Run;
@@ -51,9 +52,10 @@ namespace Terminus.Dungeon
 
                 // 던전 재화는 바로 지급
                 offer.Currency = RandRange(Math.Min(currencyRange.X, currencyRange.Y), Math.Max(currencyRange.X, currencyRange.Y));
+                offer.Currency = CombatMath.RoundToInt(offer.Currency * FloorRules.CurrencyScale(CurrentFloor));   // 중층 x1.2 / 심층 x1.5
                 if (offer.Currency > 0)
                 {
-                    p.Run.AddCurrency(offer.Currency);
+                    offer.Currency = p.Run.AddCurrency(offer.Currency);   // 분기 5부터 -20% (보상 화면엔 실제로 받은 양)
                 }
 
                 if (skillCount > 0) offer.SkillOffers = PickRewardSkills(p, skillCount);

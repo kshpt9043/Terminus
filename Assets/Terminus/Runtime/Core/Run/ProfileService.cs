@@ -320,10 +320,26 @@ namespace Terminus.Run
             return true;
         }
 
-        // [테스트] 강화 전부 0 으로
+        // 이 직업이 고를 수 있는 가장 높은 분기
+        public int GetBranchUnlocked(CharacterClass c) => BranchRules.Clamp(GetClassUpgrades(c).BranchUnlocked);
+
+        // 분기 clearedBranch 를 6층까지 깸 -> 다음 분기 해금. 새로 열렸으면 true
+        public bool UnlockBranchAfterClear(CharacterClass c, int clearedBranch)
+        {
+            int next = BranchRules.NextUnlock(clearedBranch);
+            var upgrades = FindOrAddUpgrades(c);
+            if (upgrades.BranchUnlocked >= next) return false;
+            upgrades.BranchUnlocked = next;
+            Save();
+            UpgradesChanged?.Invoke();
+            return true;
+        }
+
+        // [테스트] 강화 전부 0 으로 (분기 해금은 남김)
         public void ResetUpgrades()
         {
-            _profile.Upgrades.Clear();
+            _profile.Upgrades.RemoveAll(u => u.BranchUnlocked <= 0);
+            foreach (var u in _profile.Upgrades) { u.StatLevels.Clear(); u.SkillLevels.Clear(); }
             Save();
             UpgradesChanged?.Invoke();
         }

@@ -13,6 +13,7 @@ namespace Terminus.Game.Net
     [Serializable] public sealed class SelectCharacterReq { public CharacterClass Class; }
     [Serializable] public sealed class SetReadyReq { public bool bReady; }
     [Serializable] public sealed class SetHardModeReq { public bool bHardMode; }
+    [Serializable] public sealed class SetBranchReq { public int Branch; }
     [Serializable] public sealed class StartGameReq { }
     [Serializable] public sealed class SetNameReq { public string Name = ""; }
     // 거점 강화 (프로필은 각자 컴퓨터에 있음 -> 서버가 검증해서 씀)
@@ -71,7 +72,7 @@ namespace Terminus.Game.Net
     [Serializable] public sealed class EnterRiftMsg { public List<string> WaitingFor = new List<string>(); public bool bFromSave; }
     [Serializable] public sealed class LeaveRiftMsg { }
     // 런 끝 -> 각자 정산 (정산 계산은 각자 프로필로)
-    [Serializable] public sealed class RunEndedMsg { public string Message = ""; public bool bDeath; public SettlementAdjust Adjust = new SettlementAdjust(); public string RoomName = ""; public RunState Run = new RunState(); public int Floor; }
+    [Serializable] public sealed class RunEndedMsg { public string Message = ""; public bool bDeath; public SettlementAdjust Adjust = new SettlementAdjust(); public string RoomName = ""; public RunState Run = new RunState(); public int Floor; public bool bClearedLastFloor; }
 
     // ================================================================ 전체 알림
 
@@ -106,6 +107,9 @@ namespace Terminus.Game.Net
     {
         public string Scene = "";
         public bool bHardMode;
+        // 분기 (방장이 고름) / 지금 파티가 고를 수 있는 가장 높은 분기 (파티원 해금 중 가장 낮은 값)
+        public int Branch;
+        public int BranchMax;
         public string RoomName = "";
         public List<PlayerInfo> Players = new List<PlayerInfo>();
 

@@ -3,6 +3,7 @@
 //  - 직업 고르기 (SelectCharacterReq) + 고른 직업 정보 (DT_CharacterClass: 이름 / 세력 / 패시브 / 기본 스킬 / 설명 / 일러스트)
 //  - 준비 (SetReadyReq) / 출발 (방장, StartGameReq) / 친구 초대 (RoomDirectory.InviteFriends) / 나가기
 //  - 하드 모드 (방장, SetHardModeReq): 언리얼 C++ 에는 있지만 WBP 에 체크 칸이 없어서 출발 버튼 위에 둠 (유니티 추가 배치)
+//  - 분기 (방장, SetBranchReq): 하드 모드 위 한 줄. ◀ ▶ 로 0 ~ 파티 최대(파티원 해금 중 가장 낮은 값)
 //  - 싱글이면 '캐릭터 선택' (칸 / 초대 / 준비 숨김, 출발만)
 //  - 내 플레이어가 생기면 이름과 거점 강화를 서버에 한 번 알림 (SetNameReq / ReportUpgradesReq)
 // 폴링 0.5초 + 파티 스냅샷 변화 (언리얼 RefreshSlots 타이머)
@@ -43,6 +44,10 @@ namespace Terminus.UI.Menu
         readonly Button _start;
         readonly Label _wait;
         readonly Toggle _hardMode;
+        readonly VisualElement _branchRow;
+        readonly Label _branchText;
+        readonly Button _branchDown;
+        readonly Button _branchUp;
 
         CharacterClass _selected = CharacterClass.Fighter;
         bool _syncedSelection;
@@ -230,6 +235,22 @@ namespace Terminus.UI.Menu
             _hardMode.style.bottom = 190;
             _hardMode.RegisterValueChangedCallback(OnHardModeChanged);
             Add(_hardMode);
+
+            // 분기 (유니티 추가 배치: 하드 모드 위)
+            _branchRow = new VisualElement();
+            Abs(_branchRow);
+            _branchRow.style.right = 60;
+            _branchRow.style.bottom = 228;
+            _branchRow.style.flexDirection = FlexDirection.Row;
+            _branchRow.style.alignItems = Align.Center;
+            _branchDown = MenuStyle.FlatButton("◀", () => RequestBranch(-1), 15);
+            _branchText = MenuStyle.Text("분기 0", 15, UiColor.TextSub, true, TextAnchor.MiddleCenter);
+            _branchText.style.minWidth = 150;
+            _branchUp = MenuStyle.FlatButton("▶", () => RequestBranch(+1), 15);
+            _branchRow.Add(_branchDown);
+            _branchRow.Add(_branchText);
+            _branchRow.Add(_branchUp);
+            Add(_branchRow);
 
             ApplySelection(_selected);
             RegisterCallback<AttachToPanelEvent>(_ => OnAttached());
@@ -428,6 +449,14 @@ namespace Terminus.UI.Menu
             MenuFlow.LeaveToMenu();
         }
 
+        void RequestBranch(int delta)
+        {
+            if (!ClientState.IAmHost) return;   // 방장만
+            var party = ClientState.Party;
+            int next = Mathf.Clamp(party.Branch + delta, 0, party.BranchMax);
+            if (next != party.Branch) NetBus.Request(new SetBranchReq { Branch = next });
+        }
+
         void OnHardModeChanged(ChangeEvent<bool> e)
         {
             if (!ClientState.IAmHost) return;   // 방장만
@@ -514,6 +543,13 @@ namespace Terminus.UI.Menu
             _hardMode.SetValueWithoutNotify(ClientState.Party.bHardMode);
             // 이어하기는 세이브 당시 설정 그대로라 방장도 못 바꿈
             _hardMode.SetEnabled(isHost && !IsContinuing());
+
+            // 분기: 모두 보임, 방장만 바꿈. 0 이면 "분기 없음"
+            var party = ClientState.Party;
+            UiStyle.SetTextIfChanged(_branchText, party.Branch > 0 ? $"분기 {party.Branch} / 최대 {party.BranchMax}" : $"분기 없음 / 최대 {party.BranchMax}");
+            bool canEdit = isHost && !IsContinuing();
+            _branchDown.SetEnabled(canEdit && party.Branch > 0);
+            _branchUp.SetEnabled(canEdit && party.Branch < party.BranchMax);
         }
 
         static bool IsContinuing() => NetBus.IsServer && ServerSession.Instance != null && ServerSession.Instance.IsContinuingRun;
