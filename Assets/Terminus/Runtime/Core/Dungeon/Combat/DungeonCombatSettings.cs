@@ -53,6 +53,10 @@ namespace Terminus.Dungeon
         // 테마의 두 번째 층 몬스터 / 가디언 공격 / 방어 가산 (보스 제외). 기획(10-07): +1
         public int SecondFloorStatBonus = 1;
 
+        // 층별 몬스터 체력 배율 (보스 포함, 1층부터). 사용자 결정(12-08): 중층·심층 첫 층(3 / 5층) x0.8, 둘째 층(4 / 6층) x1.25
+        // 계층이 바뀌는 첫 층이 둘째 층보다 어려워 보이던 것을 바로잡음. 둘째 층 +30% 위에 곱함
+        public List<float> FloorHealthScale = new List<float> { 1f, 1f, 0.8f, 1.25f, 0.8f, 1.25f };
+
         // 방에 들어온 두 번째 플레이어부터 1명당 몬스터 공격 / 방어 가산 (보스 포함). 사용자 결정(12-07): 혼자 0 ~ 4명 +3
         public int PartyStatBonusPerPlayer = 1;
 
@@ -102,6 +106,7 @@ namespace Terminus.Dungeon
             var c = (DungeonCombatSettings)MemberwiseClone();
             c.NormalMonsterCount = NormalMonsterCount.Clone();
             c.PartyHealthBonus = new List<float>(PartyHealthBonus);
+            c.FloorHealthScale = new List<float>(FloorHealthScale);
             c.MonsterHealthRandom = MonsterHealthRandom.Clone();
             c.FallbackMonsterSkills = FallbackMonsterSkills.ConvertAll(s => s.Clone());
             c.MonsterCompanions = new Dictionary<string, MonsterCompanionRule>();

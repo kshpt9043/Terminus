@@ -108,9 +108,25 @@ namespace Terminus.Tests
         public void FirstFloor_NoSecondFloorBonus()
         {
             var kit = new DungeonCombatKit();
-            kit.Host.CurrentFloor = 3;
+            kit.Host.CurrentFloor = 1;
             kit.StartForced(RoomType.MONSTER, new[] { "mon_slime" }, P(1));
             Assert.AreEqual(SlimeHp, kit.Combat.Monsters[0].Stats.Stats.MaxHealth);
+        }
+
+        [Test]
+        public void FloorHealthScale_MidDeepFirstFloorLower_SecondFloorHigher_BossIncluded()
+        {
+            var kit = new DungeonCombatKit();
+            kit.Host.CurrentFloor = 3;
+            kit.StartForced(RoomType.MONSTER, new[] { "mon_slime", "mon_slimeking" }, P(1));
+            Assert.AreEqual(CombatMath.RoundToInt(SlimeHp * 0.8f), kit.Combat.Monsters[0].Stats.Stats.MaxHealth, "3층 x0.8");
+            Assert.AreEqual(CombatMath.RoundToInt(KingHp * 0.8f), kit.Combat.Monsters[1].Stats.Stats.MaxHealth, "보스도 x0.8");
+
+            kit = new DungeonCombatKit();
+            kit.Host.CurrentFloor = 4;
+            kit.StartForced(RoomType.MONSTER, new[] { "mon_slime", "mon_slimeking" }, P(1));
+            Assert.AreEqual(CombatMath.RoundToInt(CombatMath.RoundToInt(SlimeHp * 1.3f) * 1.25f), kit.Combat.Monsters[0].Stats.Stats.MaxHealth, "둘째 층 x1.3 위에 x1.25");
+            Assert.AreEqual(CombatMath.RoundToInt(KingHp * 1.25f), kit.Combat.Monsters[1].Stats.Stats.MaxHealth, "보스는 x1.25 만");
         }
 
         [Test]

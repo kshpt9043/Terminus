@@ -98,6 +98,8 @@ namespace Terminus.Tests
             run.ModifyRunState(s =>
             {
                 if (!keepBasicRelic) s.Relics.Clear();
+                // 피해 공식은 기본 공격 0 기준으로 확인 (12-08 무도가·엔지니어 기본 공격 1)
+                s.Stats.Attack = 0;
                 s.Relics.AddRange(relics);
             });
 

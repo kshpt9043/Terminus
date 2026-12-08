@@ -77,7 +77,7 @@ namespace Terminus.Data
 
         public readonly Dictionary<StatUpgrade, StatUpgradeRule> StatRules = new Dictionary<StatUpgrade, StatUpgradeRule>
         {
-            { StatUpgrade.Health,        new StatUpgradeRule(10, 1000,  500, 5) },
+            { StatUpgrade.Health,        new StatUpgradeRule(10, 1000,  500, 1) },   // 기획: 단계당 +1 (12-08)
             { StatUpgrade.Attack,        new StatUpgradeRule(5,  1000,  500, 1) },
             { StatUpgrade.Defense,       new StatUpgradeRule(5,  1000,  500, 1) },
             { StatUpgrade.Evasion,       new StatUpgradeRule(3,  3000, 1500, 1) },

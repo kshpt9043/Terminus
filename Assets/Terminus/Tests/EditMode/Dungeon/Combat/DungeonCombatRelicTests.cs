@@ -119,8 +119,8 @@ namespace Terminus.Tests
             var engineer = DungeonCombatPlayers.Make(2, CharacterClass.Engineer, false, "RLC_Common_004");
             kit = Start(RoomType.MONSTER, TwoSlimes, engineer);
             kit.Combat.HandleUseSkill(engineer, 0, 0);
-            Assert.AreEqual(SlimeHp - 5 - 2, Hp(kit.Combat.Monsters[0]), "주 대상: 5 + 광역 2");
-            Assert.AreEqual(SlimeHp - 2, Hp(kit.Combat.Monsters[1]));
+            Assert.AreEqual(SlimeHp - 5 - 1, Hp(kit.Combat.Monsters[0]), "주 대상: 5 + 광역 1 (12-08 폭발 2→1)");
+            Assert.AreEqual(SlimeHp - 1, Hp(kit.Combat.Monsters[1]));
             Assert.AreEqual(2, engineer.Battler.State.Shield, "광역 보조 피해는 타격으로 안 침");
         }
 

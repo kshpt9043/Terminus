@@ -56,7 +56,7 @@ namespace Terminus.Tests
         {
             var up = new ClassUpgrades { Class = CharacterClass.Paladin };
             for (int i = 0; i < ClassUpgrades.StatCount; ++i) up.StatLevels.Add(0);
-            up.StatLevels[(int)StatUpgrade.Health] = 2;         // +5 x 2
+            up.StatLevels[(int)StatUpgrade.Health] = 2;         // +1 x 2
             up.StatLevels[(int)StatUpgrade.Attack] = 1;
             up.StatLevels[(int)StatUpgrade.SkillEnergy] = 3;
             up.StatLevels[(int)StatUpgrade.PickupSlots] = 2;    // 3 + 2
@@ -72,7 +72,7 @@ namespace Terminus.Tests
             p.BeginRun(UpgradeSettings.Default);
 
             var s = p.RunState.Stats;
-            Assert.That(s.MaxHealth, Is.EqualTo(70 + 10));
+            Assert.That(s.MaxHealth, Is.EqualTo(70 + 2));
             Assert.That(s.Attack, Is.EqualTo(1));
             Assert.That(s.Defense, Is.EqualTo(0));
             Assert.That(s.StartSkillEnergy, Is.EqualTo(3));
@@ -117,8 +117,8 @@ namespace Terminus.Tests
             p.SetReportedUpgradesFromClient(new List<ClassUpgrades> { cheat }, UpgradeSettings.Default);
             p.BeginRun(UpgradeSettings.Default);
 
-            Assert.That(p.RunState.Stats.MaxHealth, Is.EqualTo(70 + 10 * 5), "Health 최대 10단계");
-            Assert.That(p.RunState.Stats.Attack, Is.EqualTo(0));
+            Assert.That(p.RunState.Stats.MaxHealth, Is.EqualTo(70 + 10 * 1), "Health 최대 10단계");
+            Assert.That(p.RunState.Stats.Attack, Is.EqualTo(1), "음수 단계는 0 (무도가 기본 공격 1)");
             Assert.That(p.RunState.BasicSkillLevels, Is.EqualTo(new[] { 3, 0, 0 }));
 
             // 16개 넘게 보내면 전부 버림
@@ -310,7 +310,7 @@ namespace Terminus.Tests
             Assert.That(p.RunState.Stats.MaxHealth, Is.EqualTo(1), "최소 1");
             p.ApplyPermanentStat(1, 2);
             p.ApplyPermanentStat(2, 3);
-            Assert.That(p.RunState.Stats.Attack, Is.EqualTo(2));
+            Assert.That(p.RunState.Stats.Attack, Is.EqualTo(1 + 2), "무도가 기본 공격 1 + 2");
             Assert.That(p.RunState.Stats.Defense, Is.EqualTo(3));
             Assert.That(battler.AttackDelta, Is.EqualTo(2));
             Assert.That(battler.DefenseDelta, Is.EqualTo(3));

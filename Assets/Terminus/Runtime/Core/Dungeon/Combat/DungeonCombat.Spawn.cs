@@ -138,6 +138,11 @@ namespace Terminus.Dungeon
             // 기획(10-07): 테마의 두 번째 층 몬스터 / 가디언(보스 제외)은 기본 체력 +30%, 공방 +1
             bool bSecondFloorOfTheme = _host != null && FloorRules.IsThemeEndFloor(_host.CurrentFloor);
 
+            // 층별 체력 배율 (보스 포함). 표에 없는 층은 1
+            var floorTable = _settings.FloorHealthScale;
+            int floorIndex = _host != null ? _host.CurrentFloor - 1 : -1;
+            float floorScale = floorTable != null && floorIndex >= 0 && floorIndex < floorTable.Count ? floorTable[floorIndex] : 1f;
+
             // 기획: 멀티 체력 보정은 그 방에 들어온 인원 기준
             int partySize = Math.Max(1, _players.Count);
             var bonusTable = _settings.PartyHealthBonus;
@@ -167,6 +172,7 @@ namespace Terminus.Dungeon
                 float healthScale = 1f + partyBonus;
                 healthScale *= 1f + FRandRange(_settings.MonsterHealthRandom.X, _settings.MonsterHealthRandom.Y);
                 healthScale *= _nextSpawnHealthScale;   // 이벤트 '쉬는 가디언' 등
+                healthScale *= floorScale;
                 if (!bBoss)
                 {
                     stats.Attack += RandRange(0, _settings.MonsterStatRandomMax);
