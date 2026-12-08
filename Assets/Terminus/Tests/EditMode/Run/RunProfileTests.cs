@@ -78,12 +78,12 @@ namespace Terminus.Tests
             var p = NewProfile();
             p.AddGold(100000);
 
-            // 공격: 최대 5단계, 1000 + 500 x 단계
+            // 공격: 최대 5단계, 3000 + 1000 x 단계
             int spent = 0;
             for (int level = 0; level < 5; ++level)
             {
                 int cost = settings.GetStatCost(StatUpgrade.Attack, level);
-                Assert.That(cost, Is.EqualTo(1000 + 500 * level));
+                Assert.That(cost, Is.EqualTo(3000 + 1000 * level));
                 Assert.That(p.TryUpgradeStat(CharacterClass.Fighter, StatUpgrade.Attack), Is.True, $"level {level}");
                 spent += cost;
             }
@@ -109,12 +109,12 @@ namespace Terminus.Tests
         public void TryUpgradeStat_FailsWithoutGold()
         {
             var p = NewProfile();
-            p.AddGold(999);
+            p.AddGold(499);     // 체력 1단계 500
             int changed = 0;
             p.UpgradesChanged += () => ++changed;
 
             Assert.That(p.TryUpgradeStat(CharacterClass.Fighter, StatUpgrade.Health), Is.False);
-            Assert.That(p.Gold, Is.EqualTo(999));
+            Assert.That(p.Gold, Is.EqualTo(499));
             Assert.That(changed, Is.EqualTo(0));
 
             p.AddGold(1);

@@ -79,12 +79,13 @@ namespace Terminus.Data
 
         public readonly Dictionary<StatUpgrade, StatUpgradeRule> StatRules = new Dictionary<StatUpgrade, StatUpgradeRule>
         {
-            { StatUpgrade.Health,        new StatUpgradeRule(10, 1000,  500, 1) },   // 기획: 단계당 +1 (12-08)
-            { StatUpgrade.Attack,        new StatUpgradeRule(5,  1000,  500, 1) },
-            { StatUpgrade.Defense,       new StatUpgradeRule(5,  1000,  500, 1) },
-            { StatUpgrade.Evasion,       new StatUpgradeRule(3,  3000, 1500, 1) },
-            { StatUpgrade.Energy,        new StatUpgradeRule(2,  3000, 1500, 1) },
-            { StatUpgrade.SkillEnergy,   new StatUpgradeRule(3,  3000, 1500, 1) },
+            // 12-08 강화 분석: 가격을 골드당 효과에 맞춤 (밸런싱 페이지 강화 탭 C안)
+            { StatUpgrade.Health,        new StatUpgradeRule(10,  500,   100, 1) },   // 기획: 단계당 +1 (12-08). 효과가 작아 싸게
+            { StatUpgrade.Attack,        new StatUpgradeRule(5,  3000,  1000, 1) },
+            { StatUpgrade.Defense,       new StatUpgradeRule(5,  3000,  1000, 1) },
+            { StatUpgrade.Evasion,       new StatUpgradeRule(3,  3000,  1500, 1) },   // 체술 유물(암살자)이 있어야 효과
+            { StatUpgrade.Energy,        new StatUpgradeRule(2, 20000, 20000, 1) },   // 1단계만으로 완주율 3~5배라 비싸게
+            { StatUpgrade.SkillEnergy,   new StatUpgradeRule(2,  5000,  2500, 1) },   // 상한 2 (MaxSkillEnergy), 기획: 0 → 1 → 2
             { StatUpgrade.PickupSlots,   new StatUpgradeRule(2, 10000, 5000, 1) },
         };
 
