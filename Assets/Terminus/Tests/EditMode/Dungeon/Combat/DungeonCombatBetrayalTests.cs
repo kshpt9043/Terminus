@@ -36,7 +36,7 @@ namespace Terminus.Tests
             Assert.AreEqual(1, kit.Combat.Cycle);
 
             Assert.AreEqual(35, DungeonCombatPlayers.Hp(a), "현재 체력의 절반을 잃음 (70 -> 35)");
-            Assert.AreEqual(30, DungeonCombatPlayers.Hp(b), "성기사 60 -> 30");
+            Assert.AreEqual(37, DungeonCombatPlayers.Hp(b), "성기사 75 -> 37 (37.5 는 짝수 쪽으로 반올림)");
             Assert.AreEqual(70, DungeonCombatPlayers.Hp(traitor));
             Assert.AreEqual(4, traitor.Battler.GetStatusValue(StatusEffect.Brave), "상대 2명 x 2");
             Assert.AreEqual(4, traitor.Battler.GetStatusValue(StatusEffect.Solid));
@@ -83,7 +83,7 @@ namespace Terminus.Tests
         {
             // 팀원 a: 적 1명 = 상대 편만. 같은 편(b, 인덱스 1)은 못 때림
             kit.Combat.HandleUseSkill(a, 0, 1);
-            Assert.AreEqual(30, DungeonCombatPlayers.Hp(b));
+            Assert.AreEqual(37, DungeonCombatPlayers.Hp(b));
             Assert.AreEqual(3, a.Battler.State.Energy);
 
             kit.Combat.HandleUseSkill(a, 0, 2);
@@ -93,14 +93,14 @@ namespace Terminus.Tests
             kit.Combat.HandleUseSkill(b, 2, 2);
             Assert.AreEqual(70 - 6, DungeonCombatPlayers.Hp(traitor));
             kit.Combat.HandleUseSkill(b, 2, 0);
-            Assert.AreEqual(35 + 4, DungeonCombatPlayers.Hp(a), "회복 4");
+            Assert.AreEqual(35 + 3, DungeonCombatPlayers.Hp(a), "회복 3");
 
             kit.Combat.HandleEndTurn(a);
             kit.Combat.HandleEndTurn(b);
 
             // 배신자: 적 = 팀. 공격 (3 + 용기 4) x 2
             kit.Combat.HandleUseSkill(traitor, 0, 1);
-            Assert.AreEqual(30 - 14, DungeonCombatPlayers.Hp(b));
+            Assert.AreEqual(37 - 14, DungeonCombatPlayers.Hp(b));
         }
 
         [Test]

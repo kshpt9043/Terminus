@@ -6,8 +6,8 @@ engineer_attack,SK_ENG_001,마도 캐논 발사,Engineer,Basic,Attack,Surface,Hi
 engineer_defend,SK_ENG_002,에너지 쉴드,Engineer,Basic,Defense,Surface,ShieldSelf,Self,1,0,5,DEF,1,1,0,None,0,0,0,SK_ENG_002,,,,마력 보호막을 전개하여 자신에게 (5+방어)의 보호막을 생성한다.,,0,0
 engineer_special,SK_ENG_003,과부화,Engineer,Basic,Special,Surface,BraveSelf,Self,1,0,0,None,0,0,0,Brave,1,1,0,SK_ENG_003,,,,마도 엔진의 출력을 높여 1사이클 동안 자신의 공격을 1 증가시킨다.,,0,0
 paladin_attack,SK_PAL_001,기본 검술,Paladin,Basic,Attack,Surface,HitEnemy,SingleEnemy,1,0,5,ATK,1,1,0,None,0,0,0,SK_PAL_001,,,,정석적인 검술로 적 1명을 베어 (5+공격)의 피해를 입힌다.,,0,0
-paladin_defend,SK_PAL_002,기본 방패술,Paladin,Basic,Defense,Surface,ShieldSelf,Self,1,0,5,DEF,1,1,0,None,0,0,0,SK_PAL_002,,,,방패를 앞세워 자신에게 (5+방어)의 보호막을 생성한다.,,0,0
-paladin_special,SK_PAL_003,회복,Paladin,Basic,Special,Surface,HealAlly,SingleAlly,1,0,4,DEF,1,1,0,None,0,0,0,SK_PAL_003,,,,신성력을 불어넣어 아군 1명의 체력을 (4+방어)만큼 회복한다.,,0,0
+paladin_defend,SK_PAL_002,기본 방패술,Paladin,Basic,Defense,Surface,ShieldSelf,Self,1,0,4,DEF,1,1,0,None,0,0,0,SK_PAL_002,,,,방패를 앞세워 자신에게 (4+방어)의 보호막을 생성한다.,,0,0
+paladin_special,SK_PAL_003,회복,Paladin,Basic,Special,Surface,HealAlly,SingleAlly,1,0,3,DEF,1,1,0,None,0,0,0,SK_PAL_003,,,,신성력을 불어넣어 아군 1명의 체력을 (3+방어)만큼 회복한다.,,0,0
 assassin_attack,SK_ASN_001,사혈투,Assassin,Basic,Attack,Surface,HitEnemyMark,SingleEnemy,1,0,5,ATK,1,1,0,Mark,1,1,0,SK_ASN_001,,,,"적 1명의 사혈을 찔러 (5+공격)의 피해를 입히고, 1사이클 동안 급소를 부여한다.","기본 공격 무공 (사혈 찌르기) / StatusValue=1(급소 지정 스택), StatusDuration=1사이클",0,0
 assassin_defend,SK_ASN_002,은형보,Assassin,Basic,Defense,Surface,EvasionSelf,Self,1,0,0,DEF,1,1,0,Evasion,1,1,0,SK_ASN_002,,,,그림자 속에 자취를 감춰 1사이클 동안 자신의 회피를 (1+방어)만큼 증가시킨다.,기본 방어 신법 (은형술) / StatusDuration=1사이클,0,0
 assassin_special,SK_ASN_003,독무탄,Assassin,Basic,Special,Surface,ShieldSelfPoisonAll,AllEnemies,1,0,2,DEF,1,1,0,Poison,2,2,0,SK_ASN_003,,,,"독연막탄을 터뜨려 자신에게 (2+방어)의 보호막을 생성하고, 적 전체에게 2사이클 동안 2의 피해를 입히는 중독을 부여한다.","기본 특수 암기 (독연막 살포) / StatusValue=2(중독 스택), StatusDuration=2사이클",0,0

@@ -159,9 +159,9 @@ namespace Terminus.Tests
             fighter.Battler.ApplyDamage(10);
             third.Battler.ApplyDamage(10);
 
-            // 2 = 성기사 특수: 아군 1명 회복 (4 + 방어 0). 대상 = Players 인덱스
+            // 2 = 성기사 특수: 아군 1명 회복 (3 + 방어 0). 대상 = Players 인덱스
             kit.Combat.HandleUseSkill(paladin, 2, 1);
-            Assert.AreEqual(fighter.Battler.Stats.MaxHealth - 6, DungeonCombatPlayers.Hp(fighter));
+            Assert.AreEqual(fighter.Battler.Stats.MaxHealth - 7, DungeonCombatPlayers.Hp(fighter));
             Assert.AreEqual(third.Battler.Stats.MaxHealth - 10, DungeonCombatPlayers.Hp(third));
 
             // 쓰러진 아군 / 범위 밖은 취소

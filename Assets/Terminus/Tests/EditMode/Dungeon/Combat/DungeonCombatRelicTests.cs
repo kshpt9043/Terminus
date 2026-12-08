@@ -146,7 +146,7 @@ namespace Terminus.Tests
             p.Battler.ApplyDamage(10);
 
             kit.Combat.HandleUseSkill(p, 1, -1);
-            Assert.AreEqual(5, p.Battler.State.Shield);
+            Assert.AreEqual(4, p.Battler.State.Shield);
             Assert.AreEqual(p.Battler.Stats.MaxHealth - 6, DungeonCombatPlayers.Hp(p), "빛의 석상: 보호막 얻으면 회복 4");
         }
 
@@ -192,8 +192,8 @@ namespace Terminus.Tests
             p.Battler.ApplyDamage(50);
 
             kit.Combat.HandleUseSkill(p, 2, 0);
-            // 스킬 회복 4 + 유물 회복 2 가 깊이 8 까지 연쇄
-            Assert.AreEqual(p.Battler.Stats.MaxHealth - 50 + 4 + 2 * DungeonCombat.MaxRelicDepth, DungeonCombatPlayers.Hp(p));
+            // 스킬 회복 3 + 유물 회복 2 가 깊이 8 까지 연쇄
+            Assert.AreEqual(p.Battler.Stats.MaxHealth - 50 + 3 + 2 * DungeonCombat.MaxRelicDepth, DungeonCombatPlayers.Hp(p));
         }
 
         [Test]
