@@ -80,5 +80,5 @@ mon_talos,M_MEC_G01,단조 거인 탈로스,Guardian,메카 도시,심층,220,3,
 mon_keraunos,M_MEC_G02,뇌신 케라우노스,Guardian,메카 도시,심층,200,3,1,heavenly_thunder,5,thundercloud_veil,4,divine_discharge,2,RLC_Monster_MEC00;RLC_Monster_MEC02,뇌격형 오토마타 E-5 1마리와 함께 스폰됨,,,하늘의 벼락을 이름으로 받은 보행 병기.
 mon_nemesis,M_MEC_G03,처형기 네메시스,Guardian,메카 도시,심층,193,4,1,condemning_volley,5,shadow_camouflage,4,judgment_mark,2,RLC_Monster_MEC00;RLC_Monster_MEC03,추적형 오토마타 S-7 1마리와 함께 스폰됨,,,도시를 떠난 자를 끝까지 쫓는 응보의 처형 기체.
 mon_prometheus,M_MEC_G04,군주 프로메테우스,Guardian,메카 도시,심층,158,2,2,rivet_volley,5,touch_of_creation,4,immortal_plating,2,RLC_Monster_MEC00;RLC_Monster_MEC04,정비형 오토마타 M-3 1마리와 함께 스폰됨,,,메카 생명체에게 처음 불씨를 넣은 조립 라인의 주인. 아군에게 보호막을 씌우고 스스로 강철을 다시 두른다.
-mon_atlas,M_MEC_B01,기관 거신 아틀라스,Boss,메카 도시,5층,400,4,2,titan_fist,5,heat_vent,3,engine_overdrive,2,RLC_Monster_MEC00;RLC_Monster_MEC05,,,,도시 전체를 등에 지고 돌던 증기 거신. 기관이 달아오를수록 강해지고 반격 장막을 두른다.
+mon_atlas,M_MEC_B01,기관 거신 아틀라스,Boss,메카 도시,5층,360,4,2,titan_fist,5,heat_vent,3,engine_overdrive,2,RLC_Monster_MEC00;RLC_Monster_MEC05,,,,도시 전체를 등에 지고 돌던 증기 거신. 기관이 달아오를수록 강해지고 반격 장막을 두른다.
 mon_mnemosyne,M_MEC_B02,기억의 핵 므네모시네,Boss,메카 도시,6층,540,3,3,memory_purge_cannon,5,guardian_compute,3,wave_of_oblivion,3,RLC_Monster_MEC00;RLC_Monster_MEC06,메카 일반 몬스터 2마리와 함께 스폰됨,,,도시의 모든 기억을 품은 중앙 연산핵. 메카 2기와 함께 나와 그들을 감싸고 광역 포격을 퍼붓는다.

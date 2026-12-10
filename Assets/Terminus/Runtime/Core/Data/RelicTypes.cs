@@ -64,6 +64,7 @@ namespace Terminus.Data
         // 지속 사이클 수. -1 = 전투 끝까지
         public int StatusDuration = 0;
         // OnSkillUsed 일 때 대상 스킬. DT_Skill 행 이름 / SkillID / 스킬 종류(Attack, Defense, Special)
+        // OnTurnStart 일 때 숫자 N(2 이상)이면 N 사이클마다만 발동
         [NameField] public string OnSkill = "";
         // 일시적 이벤트 유물의 유지 전투 수. -1 = 영구
         public int RemainBattle = -1;

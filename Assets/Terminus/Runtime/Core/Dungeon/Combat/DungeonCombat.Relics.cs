@@ -160,6 +160,9 @@ namespace Terminus.Dungeon
                     if (!bMatch) continue;
                 }
 
+                // OnTurnStart: OnSkill 칸이 숫자 N(2 이상)이면 N 사이클마다만 (아틀라스 '멈추지 않는 기관' 2턴마다 공격 +1)
+                if (trigger == RelicTrigger.OnTurnStart && int.TryParse(relic.OnSkill, out int every) && every > 1 && _cycle % every != 0) continue;
+
                 LogInfo?.Invoke($"[Relic] {relic.RelicName} 발동 ({trigger})");
 
                 ++_relicDepth;
