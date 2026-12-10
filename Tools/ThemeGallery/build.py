@@ -72,7 +72,7 @@ monsters = table("DT_Monster.csv")
 tabs, panels, rows = [], [], []
 for t in cfg["themes"]:
     if t.get("draft"):
-        mons = [dict(m, skills=[tuple(s) for s in m["skills"]], passives=[("테마 특성", "강철 외장", "전투 시작 시 강철(받는 피해 1 고정)을 1사이클 동안 부여")] + ([("고유 패시브", *m["passive"])] if m.get("passive") else [])) for m in cfg[t["id"]]]
+        mons = [dict(m, skills=[tuple(s) for s in m["skills"]], passives=[("테마 특성", "고대 합금", "전투 시작 시 강철(받는 피해 1 고정)을 1사이클 동안 부여")] + ([("고유 패시브", *m["passive"])] if m.get("passive") else [])) for m in cfg[t["id"]]]
     else:
         mons = [from_csv(r) for r in monsters if r["Theme_KR"] == t["name"]]
     groups = [(c, [m for m in mons if m["cat"] == c]) for c in CAT]
