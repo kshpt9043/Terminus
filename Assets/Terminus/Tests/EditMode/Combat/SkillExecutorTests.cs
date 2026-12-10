@@ -189,5 +189,44 @@ namespace Terminus.Tests
             SkillExecutor.Execute(skill, caster, new[] { caster });
             Assert.AreEqual(3, caster.GetStatusValue(StatusEffect.Evasion), "민첩 1+2");
         }
+
+        // 12-10 두 번째 상태: BaseValue 상태를 상대 전체에게 1사이클 / SecondaryValue 상태를 시전자에게
+        [Test]
+        public void Rules_SecondStatusRecipes()
+        {
+            var brave = new SkillRow
+            {
+                ActionKind = ActionKind.BraveSelfLavaAll,
+                TargetType = TargetType.Self,
+                BaseValue = 1,
+                StatusEffect = StatusEffect.Brave,
+                StatusValue = 3,
+                StatusDuration = -1,
+            };
+            CombatStats caster = MakeBattler();
+            CombatStats a = MakeBattler();
+            CombatStats b = MakeBattler();
+            SkillExecutor.Execute(brave, caster, new[] { caster }, new[] { a, b });
+            Assert.AreEqual(3, caster.GetStatusValue(StatusEffect.Brave), "용기 3");
+            Assert.AreEqual(0, caster.GetStatusValue(StatusEffect.Lava), "용암은 시전자에게 안 걸림");
+            Assert.AreEqual(1, b.GetStatusValue(StatusEffect.Lava), "적 전체 용암 1");
+
+            var heal = new SkillRow
+            {
+                ActionKind = ActionKind.HealSelfProtectIronWallSelf,
+                TargetType = TargetType.Self,
+                BaseValue = 6,
+                SecondaryValue = 3,
+                StatusEffect = StatusEffect.Protection,
+                StatusValue = 5,
+                StatusDuration = -1,
+            };
+            CombatStats p = MakeBattler();
+            p.ApplyDamage(10);
+            SkillExecutor.Execute(heal, p, new[] { p });
+            Assert.AreEqual(96, Health(p), "회복 6");
+            Assert.AreEqual(5, p.GetStatusValue(StatusEffect.Protection), "가호 5");
+            Assert.AreEqual(3, p.GetStatusValue(StatusEffect.IronWall), "철벽 3");
+        }
     }
 }

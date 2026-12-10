@@ -57,6 +57,8 @@ namespace Terminus.Data
         public ActionKind ActionKind = ActionKind.HitEnemy;
         public TargetType TargetType = TargetType.Self;
         public int BaseValue = 0;
+        // 세 번째 수치 (12-10). 스킬의 SecondaryValue 와 같은 자리. 0이면 안 씀
+        public int SecondaryValue = 0;
         public ScalingStat ScalingStat = ScalingStat.None;
         public float ScalingRatio = 0f;
         public StatusEffect StatusEffect = StatusEffect.None;

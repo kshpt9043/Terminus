@@ -188,11 +188,21 @@ namespace Terminus.Dungeon
 
             switch (relic.ActionKind)
             {
-                // 부활은 죽는 순간(HandlePreventDeath)에서, 보호막 관통은 피해 계산(ApplyDamage)에서. 체술은 회피 설명뿐 (회피 감소는 모든 유닛 공통)
+                // 부활은 죽는 순간(HandlePreventDeath)에서, 보호막 관통은 피해 계산(ApplyDamage)에서
                 case ActionKind.RevivalSelfAll:
                 case ActionKind.RevivalSelfHalf:
-                case ActionKind.EvasionDamageReduction:
                 case ActionKind.BonusDamageOnShield:
+                    return;
+
+                // 체술은 회피 설명뿐 (회피 감소는 모든 유닛 공통). 상태 칸이 있으면 그것만 건다 (무영 체술 비전서: 회피 +1)
+                case ActionKind.EvasionDamageReduction:
+                    if (relic.StatusEffect == StatusEffect.None || relic.StatusValue <= 0) return;
+                    break;
+
+                // 에너지 + 자신 체력 감소. 체력 감소로는 죽지 않음 (과충전 마력 코어)
+                case ActionKind.GainEnergySelfDmg:
+                    owner.AddEnergy(relic.BaseValue, true);
+                    owner.ApplyDamage(System.Math.Min(relic.StatusValue, owner.State.Health - 1));
                     return;
 
                 // 런 전체에 남는 효과 (플레이어만)
@@ -222,6 +232,7 @@ namespace Terminus.Dungeon
                 ActionKind = relic.ActionKind,
                 TargetType = relic.TargetType,
                 BaseValue = relic.BaseValue,
+                SecondaryValue = relic.SecondaryValue,
                 ScalingStat = relic.ScalingStat,
                 ScalingRatio = relic.ScalingRatio,
                 HitCount = 1,

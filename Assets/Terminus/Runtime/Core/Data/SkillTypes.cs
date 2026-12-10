@@ -91,6 +91,7 @@ namespace Terminus.Data
         Spirit,          // 불굴(정령화) = 불굴 그룹
         Blindness,       // 실명. 주는 데미지 1 고정 (디버프, 11-24 불굴 그룹에서 분리)
         SelfDamage,      // 반동 피해. 상태로 남지 않음
+        Shock,           // 내상(감전)   = 내상 그룹 (12-10 메카 도시)
     }
 
     // 실제 효과를 실행하는 로직 종류. 엑셀 Enum_Reference 시트 순서 그대로
@@ -218,6 +219,19 @@ namespace Terminus.Data
         HitEnemySingleAoePoison,
         GainEnergyBlindnessAll,
         StatusMarkFearAll,
+        // 12-10 행 이름으로 따로 처리하던 효과를 ActionKind 로 (두 번째 상태 수치는 BaseValue)
+        HitAllEnemiesShockAll,      // 적 전체 피해 + 감전
+        StatusShockAll,             // 적 전체 감전
+        HitEnemySingleAoeLavaAll,   // 주 대상 피해 + 전체 광역 피해 + 적 전체 용암 (HitEnemySingleAoeLava 는 주 대상만)
+        HitEnemyGainMoney,          // 적 1명 피해 + 던전 재화 SecondaryValue 획득 (황금 연성 타격)
+        BraveSelfLavaSelf,          // 자신 용기(StatusValue) + 자신 용암(BaseValue) = 방어 감소
+        SolidSelfIceSelf,           // 자신 견고(StatusValue) + 자신 얼음(BaseValue) = 공격 감소
+        EvasionSelfLavaSelf,        // 자신 민첩(StatusValue) + 자신 용암(BaseValue)
+        SolidSelfIronWallSelf,      // 자신 견고(StatusValue) + 자신 철벽(BaseValue)
+        BraveSelfEvasionSelf,       // 자신 용기(StatusValue) + 자신 민첩(BaseValue). 같은 수치면 EvasionSelfBraveSelf
+        BraveSelfLavaAll,           // 자신 용기(StatusValue) + 적 전체 용암(BaseValue, 1사이클)
+        HealSelfProtectIronWallSelf, // 자신 회복(BaseValue) + 가호(StatusValue) + 철벽(SecondaryValue)
+        GainEnergySelfDmg,          // 에너지 BaseValue (최대치 넘어도 됨) + 자신 체력 StatusValue 감소 (죽지는 않음)
     }
 
     /// <summary>
@@ -303,6 +317,7 @@ namespace Terminus.Data
                 case StatusEffect.Metal:
                 case StatusEffect.Spirit: return StatusEffect.Indomitable;
                 case StatusEffect.Contrarywind: return StatusEffect.Fear;
+                case StatusEffect.Shock: return StatusEffect.InternalInjury;
                 default: return type;
             }
         }
@@ -340,6 +355,7 @@ namespace Terminus.Data
                 case StatusEffect.Spirit: return Name("불굴", "정령화");
                 case StatusEffect.Blindness: return Name("실명", "실명");
                 case StatusEffect.SelfDamage: return Name("반동 피해", "반동 피해");
+                case StatusEffect.Shock: return Name("내상", "감전");
                 default: return "";
             }
         }

@@ -722,6 +722,8 @@ namespace Terminus.Dungeon
                 {
                     RaiseSkillUsed(row, targets.FindAll(t => !t.IsDead()));
                     hit();
+                    // 황금 연성 타격: 던전 재화 SecondaryValue (분기 수입 배율은 AddCurrency 가)
+                    if (last && skill.ActionKind == ActionKind.HitEnemyGainMoney && skill.SecondaryValue > 0) p.Run?.AddCurrency(skill.SecondaryValue);
                     if (last) FireRelics(FindHolder(caster), RelicTrigger.OnSkillUsed, 0, row, skill);
                     HideDeadMonsters();
                     CheckCombatEnd();

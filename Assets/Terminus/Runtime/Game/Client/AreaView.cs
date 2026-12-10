@@ -337,6 +337,7 @@ namespace Terminus.Game.Client
             { StatusEffect.Flooding, new Color(0.35f, 0.6f, 1f) },
             { StatusEffect.Lava, new Color(1f, 0.55f, 0.2f) },
             { StatusEffect.InternalInjury, new Color(0.9f, 0.25f, 0.3f) },
+            { StatusEffect.Shock, new Color(1f, 0.9f, 0.3f) },
             { StatusEffect.Fear, new Color(0.65f, 0.55f, 0.85f) },
             { StatusEffect.Contrarywind, new Color(0.7f, 0.85f, 0.95f) },
             { StatusEffect.Dark, new Color(0.6f, 0.35f, 0.85f) },

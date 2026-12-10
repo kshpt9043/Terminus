@@ -101,6 +101,7 @@ namespace Terminus.UI.Combat
                 case StatusEffect.Contrarywind: letter = "풍"; hex = "B07CD8"; break;
                 case StatusEffect.Spirit: letter = "정"; hex = "FFD978"; break;
                 case StatusEffect.Blindness: letter = "실"; hex = "B07CD8"; break;
+                case StatusEffect.Shock: letter = "감"; hex = "FF5A4A"; break;
                 default: letter = "?"; hex = "A89F8C"; break;
             }
             color = UiColor.Hex(hex);
