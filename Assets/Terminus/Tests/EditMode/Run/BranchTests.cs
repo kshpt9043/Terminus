@@ -28,11 +28,11 @@ namespace Terminus.Tests
             Assert.AreEqual(1, BranchRules.MonsterAttackBonus(2));
             Assert.AreEqual(2, BranchRules.MonsterAttackBonus(8), "8: +1 더");
 
-            Assert.AreEqual(0.2f, BranchRules.RestHealRatio(3, 0.2f), 1e-6);
-            Assert.AreEqual(0.15f, BranchRules.RestHealRatio(4, 0.2f), 1e-6);
+            Assert.AreEqual(0.3f, BranchRules.RestHealRatio(4, 0.3f), 1e-6);
+            Assert.AreEqual(0.15f, BranchRules.RestHealRatio(5, 0.3f), 1e-6, "12-11: 5단계로");
 
-            Assert.AreEqual(1f, BranchRules.FloorClearHealRatio(4));
-            Assert.AreEqual(0.8f, BranchRules.FloorClearHealRatio(5), 1e-6);
+            Assert.AreEqual(1f, BranchRules.FloorClearHealRatio(3));
+            Assert.AreEqual(0.8f, BranchRules.FloorClearHealRatio(4), 1e-6, "12-11: 4단계로");
 
             Assert.AreEqual(10, BranchRules.ScaleCurrencyIncome(2, 10));
             Assert.AreEqual(8, BranchRules.ScaleCurrencyIncome(3, 10));

@@ -7,8 +7,8 @@ namespace Terminus.Dungeon
     {
         // ---- 휴식터
 
-        // 휴식터 회복량 (최대 체력 비율). 기획: 20%
-        public float RestHealRatio = 0.2f;
+        // 휴식터 회복량 (최대 체력 비율). 기획 20% → 사용자 결정 12-11: 30% (분기 5단계 15% 와 차이를 키움)
+        public float RestHealRatio = 0.3f;
 
         // 탐색 던전 재화 (최소, 최대). 기획: '소량' -> 수치 미정이라 임시 (몬스터방 10 의 절반쯤)
         // 12-08 상향 (5~10 -> 15~25). 계층 배율 FloorRules.CurrencyScale 을 곱함

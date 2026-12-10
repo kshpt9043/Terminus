@@ -300,7 +300,7 @@ namespace Terminus.Game
             foreach (var p in _players.Values)
             {
                 p.Run.BeginFloor();
-                // 층 돌파 회복: 기본 전부, 분기 5부터 최대 체력의 80% 까지 (더 많으면 그대로)
+                // 층 돌파 회복: 기본 전부, 분기 4부터 최대 체력의 80% 까지 (더 많으면 그대로)
                 float healRatio = BranchRules.FloorClearHealRatio(p.Run.Branch);
                 if (healRatio >= 1f || p.Battler.IsDead() || p.Battler.State.Health < CombatMath.RoundToInt(p.Battler.Stats.MaxHealth * healRatio))
                     p.Battler.Revive(healRatio);

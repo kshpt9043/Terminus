@@ -693,7 +693,7 @@ namespace Terminus.Run
 
         internal Random Rng => _rng;
 
-        // 던전 재화. 음수면 깎음 (0 아래로는 안 내려감). 얻는 양은 분기 5부터 줄어듦 -> 실제로 더한 양을 돌려줌
+        // 던전 재화. 음수면 깎음 (0 아래로는 안 내려감). 얻는 양은 분기 3부터 줄어듦 -> 실제로 더한 양을 돌려줌
         // bIncome = false: 상점 판매처럼 값이 정해진 거래 (분기 감소 없음)
         public int AddCurrency(int amount, bool bIncome = true)
         {

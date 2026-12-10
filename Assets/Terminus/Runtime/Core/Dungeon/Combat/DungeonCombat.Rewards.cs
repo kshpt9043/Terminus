@@ -55,7 +55,7 @@ namespace Terminus.Dungeon
                 offer.Currency = CombatMath.RoundToInt(offer.Currency * FloorRules.CurrencyScale(CurrentFloor));   // 중층 x1.2 / 심층 x1.5
                 if (offer.Currency > 0)
                 {
-                    offer.Currency = p.Run.AddCurrency(offer.Currency);   // 분기 5부터 -20% (보상 화면엔 실제로 받은 양)
+                    offer.Currency = p.Run.AddCurrency(offer.Currency);   // 분기 3부터 -20% (보상 화면엔 실제로 받은 양)
                 }
 
                 if (skillCount > 0) offer.SkillOffers = PickRewardSkills(p, skillCount);

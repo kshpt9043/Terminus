@@ -34,7 +34,7 @@ namespace Terminus.Tests
             Assert.That(area.CurrentSet.Id, Is.EqualTo("Set_Slime_A"));
 
             rig.Manager.HandleRestChoice(a, b);
-            int heal = CombatMath.RoundToInt(b.Battler.Stats.MaxHealth * 0.2f);
+            int heal = CombatMath.RoundToInt(b.Battler.Stats.MaxHealth * 0.3f);   // 12-11 휴식 30%
             Assert.That(b.Battler.State.Health, Is.EqualTo(bBefore + heal));
             Assert.That(rig.Notifier.LastResult[a], Does.Contain("B 님의 체력을"));
             Assert.That(rig.Notifier.Chat, Has.Some.Contains("A 님이 B 님의 체력을"));
