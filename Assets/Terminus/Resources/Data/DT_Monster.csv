@@ -69,3 +69,16 @@ mon_wood_troll,M_SIL_G03,우드 트롤,Guardian,침묵의 숲,중층,168,2,0,gre
 mon_hobgoblin_archshaman,M_SIL_G04,홉고블린 대주술사,Guardian,침묵의 숲,중층,138,1,1,shaman_silence_howl,1,shaman_wild_blessing,1,thornvine_wave,4,RLC_Monster_SIL04,일반 몬스터 1~2마리와 함께 스폰됨,,,일반 몬스터와 함께 등장하며 숲의 야수들의 야성을 깨우고 가시 덩굴 채찍으로 직접 타격도 가하는 호전적인 대주술사.
 mon_alpha_dire_wolf,M_SIL_B01,알파 다이어울프,Boss,침묵의 숲,3층,252,2,1,alpha_throat_rend,4,ancient_forest_aegis,3,storm_claw_quad_slash,5,RLC_Monster_SIL05,일반 몬스터(다이어울프 등)와 함께 스폰됨,,,침묵의 숲 늑대 무리를 이끄는 우두머리 마수. 방어보다 공격(3)에 특화되어 숨통 물어뜯기(급소)와 폭풍 발톱 4연격으로 몰아붙인다.
 mon_silent_manticore,M_SIL_B02,침묵의 맨티코어,Boss,침묵의 숲,4층,316,3,2,manticore_terror_roar,4,venom_tail_penta_barrage,5,ancient_forest_aegis,3,RLC_Monster_SIL06,,,,침묵의 숲 최심부를 지배하는 흉포한 마수. 보호막을 보유한 대상을 추가 타격하며 공포 포효 강타와 5연속 독침 폭우를 퍼붓는다.
+mon_automaton_k9,M_MEC_N01,강습형 오토마타 K-9,Normal,메카 도시,심층,82,3,1,buzzsaw_frenzy,5,steel_hull,4,overdrive_spring,2,,,,,양팔이 회전 칼날인 돌격용 기계 인형. 다연타로 몰아붙이는 공격형.
+mon_automaton_g2,M_MEC_N02,방위형 오토마타 G-2,Normal,메카 도시,심층,93,1,3,bulwark_charge,4,steam_ward,5,shield_lock,2,,,,,증기 방패를 든 중장갑 기계 인형.
+mon_automaton_m3,M_MEC_N03,정비형 오토마타 M-3,Normal,메카 도시,심층,78,1,2,weld_flash,4,field_repair,3,armor_plating,4,,,,,손가락이 공구로 된 정비 인형. 쓰러진 기계를 고치고 보호막을 씌운다.
+mon_automaton_e5,M_MEC_N04,뇌격형 오토마타 E-5,Normal,메카 도시,심층,85,2,1,thunderbolt_palm,4,steel_hull,4,overload_discharge,2,,,,,양팔에 축전 코일을 단 기계 인형. 손바닥 방전의 감전으로 스킬 사용을 벌한다.
+mon_automaton_f1,M_MEC_N05,빙결형 오토마타 F-1,Normal,메카 도시,심층,86,1,2,frost_round,4,steel_hull,4,frost_spray,2,,,,,냉각 소총을 든 저격수 인형.
+mon_automaton_r4,M_MEC_N06,부식형 오토마타 R-4,Normal,메카 도시,심층,84,1,2,oxidizing_mist,4,steel_hull,4,rust_veil,2,,,,,등에 녹 탱크를 지고 손목 분사관으로 녹을 뿌리는 인형.
+mon_automaton_s7,M_MEC_N07,추적형 오토마타 S-7,Normal,메카 도시,심층,80,2,1,precision_shot,5,afterimage_drive,3,hunting_mark,2,,,,,한쪽 눈이 렌즈인 날렵한 정찰 인형. 급소와 회피.
+mon_talos,M_MEC_G01,단조 거인 탈로스,Guardian,메카 도시,심층,220,3,3,forge_hammer,5,bronze_carapace,4,unbreakable_stance,2,RLC_Monster_MEC00;RLC_Monster_MEC01,방위형 오토마타 G-2 1마리와 함께 스폰됨,,,도시의 용광로에서 두드려 만든 청동 거인.
+mon_keraunos,M_MEC_G02,뇌신 케라우노스,Guardian,메카 도시,심층,200,3,1,heavenly_thunder,5,thundercloud_veil,4,divine_discharge,2,RLC_Monster_MEC00;RLC_Monster_MEC02,뇌격형 오토마타 E-5 1마리와 함께 스폰됨,,,하늘의 벼락을 이름으로 받은 보행 병기.
+mon_nemesis,M_MEC_G03,처형기 네메시스,Guardian,메카 도시,심층,193,4,1,condemning_volley,5,shadow_camouflage,4,judgment_mark,2,RLC_Monster_MEC00;RLC_Monster_MEC03,추적형 오토마타 S-7 1마리와 함께 스폰됨,,,도시를 떠난 자를 끝까지 쫓는 응보의 처형 기체.
+mon_prometheus,M_MEC_G04,군주 프로메테우스,Guardian,메카 도시,심층,158,2,2,rivet_volley,5,touch_of_creation,4,immortal_plating,2,RLC_Monster_MEC00;RLC_Monster_MEC04,정비형 오토마타 M-3 1마리와 함께 스폰됨,,,메카 생명체에게 처음 불씨를 넣은 조립 라인의 주인. 아군에게 보호막을 씌우고 스스로 강철을 다시 두른다.
+mon_atlas,M_MEC_B01,기관 거신 아틀라스,Boss,메카 도시,5층,400,4,2,titan_fist,5,heat_vent,3,engine_overdrive,2,RLC_Monster_MEC00;RLC_Monster_MEC05,,,,도시 전체를 등에 지고 돌던 증기 거신. 기관이 달아오를수록 강해지고 반격 장막을 두른다.
+mon_mnemosyne,M_MEC_B02,기억의 핵 므네모시네,Boss,메카 도시,6층,540,3,3,memory_purge_cannon,5,guardian_compute,3,wave_of_oblivion,3,RLC_Monster_MEC00;RLC_Monster_MEC06,메카 일반 몬스터 2마리와 함께 스폰됨,,,도시의 모든 기억을 품은 중앙 연산핵. 메카 2기와 함께 나와 그들을 감싸고 광역 포격을 퍼붓는다.

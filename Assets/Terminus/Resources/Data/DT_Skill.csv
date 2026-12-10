@@ -355,3 +355,39 @@ ancient_forest_aegis,SK_SIL_029,고대 마수의 외피,Monster,Common,Defense,M
 storm_claw_quad_slash,SK_SIL_030,폭풍 발톱 4연격,Monster,Common,Attack,Mid,HitAllEnemiesMulti,AllEnemies,0,0,3,ATK,1,4,0,None,0,0,0,,,,,폭풍처럼 몰아치는 늑대 우두머리의 발톱으로 적 전체에게 (4+공격)의 피해를 4회 입힌다.,몬스터 스킬(침묵의 숲)(보스: 알파 다이어울프),0,0
 manticore_terror_roar,SK_SIL_031,침묵의 포효 강타,Monster,Common,Attack,Mid,HitAllEnemiesFearAll,AllEnemies,0,0,22,ATK,1,1,0,Fear,1,2,0,,,,,"대기를 짓누르는 마수의 포효와 함께 덮쳐 적 전체에게 (28+공격)의 피해를 입히고, 2사이클 동안 공포를 부여한다.",몬스터 스킬(침묵의 숲)(보스: 침묵의 맨티코어),0,0
 venom_tail_penta_barrage,SK_SIL_032,가시독침 폭우 5연격,Monster,Common,Attack,Mid,HitAllEnemiesMulti,AllEnemies,0,0,3,ATK,1,5,0,None,0,0,0,,,,,전갈 꼬리에서 가시 독침을 폭우처럼 연사하여 적 전체에게 (4+공격)의 피해를 5회 입힌다.,몬스터 스킬(침묵의 숲)(보스: 침묵의 맨티코어),0,0
+buzzsaw_frenzy,SK_MEC_001,회전톱 난무,Monster,Common,Attack,Deep,HitAllEnemiesMulti,AllEnemies,0,0,8,ATK,1,2,0,None,0,0,0,,,,,양팔의 회전톱을 휘둘러 적 전체에게 (16+공격)의 피해를 2회 입힌다.,몬스터 스킬(메카 도시: 강습형 오토마타 K-9),0,0
+steel_hull,SK_MEC_002,강철 외피,Monster,Common,Defense,Deep,ShieldSelf,Self,0,0,22,DEF,1,1,0,None,0,0,0,,,,,강철 외피를 덧대어 자신에게 (22+방어)의 보호막을 생성한다.,"몬스터 스킬(메카 도시 공용: K-9, E-5, F-1, R-4)",0,0
+overdrive_spring,SK_MEC_003,폭주 태엽,Monster,Common,Special,Deep,BraveSelf,Self,0,0,0,None,0,1,0,Brave,2,-1,0,,,,,태엽을 한계까지 감아 자신의 공격을 2 증가시키는 용기를 부여한다.,몬스터 스킬(메카 도시: 강습형 오토마타 K-9),0,0
+bulwark_charge,SK_MEC_004,방벽 돌진,Monster,Common,Attack,Deep,HitAllEnemies,AllEnemies,0,0,14,ATK,1,1,0,None,0,0,0,,,,,증기 방패를 앞세워 돌진해 적 전체에게 (27+공격)의 피해를 입힌다.,몬스터 스킬(메카 도시: 방위형 오토마타 G-2),0,0
+steam_ward,SK_MEC_005,증기 결계,Monster,Common,Defense,Deep,ShieldSelfSolid,Self,0,0,25,DEF,1,1,0,Solid,2,-1,0,,,,,증기 결계를 펼쳐 자신에게 (25+방어)의 보호막을 생성하고 방어를 2 증가시킨다(견고).,몬스터 스킬(메카 도시: 방위형 오토마타 G-2),0,0
+shield_lock,SK_MEC_006,방패 고정,Monster,Common,Special,Deep,IronWallSelf,Self,0,0,0,None,0,1,0,IronWall,2,2,0,,,,,방패를 바닥에 고정해 2사이클 동안 받는 피해가 2 감소하는 철벽을 부여한다.,몬스터 스킬(메카 도시: 방위형 오토마타 G-2),0,0
+weld_flash,SK_MEC_007,용접 섬광,Monster,Common,Attack,Deep,HitAllEnemies,AllEnemies,0,0,13,ATK,1,1,0,None,0,0,0,,,,,용접 불꽃을 터뜨려 적 전체에게 (26+공격)의 피해를 입힌다.,몬스터 스킬(메카 도시: 정비형 오토마타 M-3),0,0
+field_repair,SK_MEC_008,응급 정비,Monster,Common,Special,Deep,HealAlly,SingleAlly,0,0,20,DEF,1,1,0,None,0,0,0,,,,,공구 손가락으로 아군 하나를 고쳐 체력을 (20+방어)만큼 회복한다.,몬스터 스킬(메카 도시: 정비형 오토마타 M-3),0,0
+armor_plating,SK_MEC_009,보강 장갑판,Monster,Common,Defense,Deep,ShieldAll,AllAllies,0,0,12,DEF,1,1,0,None,0,0,0,,,,,장갑판을 덧대어 아군 전체에게 (12+방어)의 보호막을 생성한다.,몬스터 스킬(메카 도시: 정비형 오토마타 M-3),0,0
+thunderbolt_palm,SK_MEC_010,뇌격,Monster,Common,Attack,Deep,HitAllEnemiesInternalInjuryAll,AllEnemies,0,0,13,ATK,1,1,0,InternalInjury,2,2,0,,,,,"손바닥으로 방전해 적 전체에게 (26+공격)의 피해를 입히고, 2사이클 동안 스킬 에너지 사용 시 2 피해를 입는 내상(감전)을 부여한다.",몬스터 스킬(메카 도시: 뇌격형 오토마타 E-5),0,0
+overload_discharge,SK_MEC_011,과부하 방전,Monster,Common,Special,Deep,StatusInternalInjuryAll,AllEnemies,0,0,0,None,0,1,0,InternalInjury,4,2,0,,,,,코일을 과부하시켜 적 전체에게 2사이클 동안 스킬 에너지 사용 시 4 피해를 입는 내상(감전)을 부여한다.,몬스터 스킬(메카 도시: 뇌격형 오토마타 E-5),0,0
+frost_round,SK_MEC_012,빙결탄,Monster,Common,Attack,Deep,HitAllEnemiesIceAll,AllEnemies,0,0,13,ATK,1,1,0,Ice,1,2,0,,,,,"냉각 탄환을 쏘아 적 전체에게 (26+공격)의 피해를 입히고, 2사이클 동안 허약(냉각) 1을 부여한다.",몬스터 스킬(메카 도시: 빙결형 오토마타 F-1),0,0
+frost_spray,SK_MEC_013,서리 분사,Monster,Common,Special,Deep,StatusIceAll,AllEnemies,0,0,0,None,0,1,0,Ice,2,2,0,,,,,냉각수를 분사해 적 전체에게 2사이클 동안 공격이 2 하락하는 허약(냉각)을 부여한다.,몬스터 스킬(메카 도시: 빙결형 오토마타 F-1),0,0
+oxidizing_mist,SK_MEC_014,산화 분무,Monster,Common,Attack,Deep,HitAllEnemiesDarkAll,AllEnemies,0,0,13,ATK,1,1,0,Dark,1,1,0,,,,,"녹을 뿌려 적 전체에게 (26+공격)의 피해를 입히고, 1사이클 동안 과욕(부식) 1을 부여한다.",몬스터 스킬(메카 도시: 부식형 오토마타 R-4),0,0
+rust_veil,SK_MEC_015,녹의 장막,Monster,Common,Special,Deep,StatusDarkAll,AllEnemies,0,0,0,None,0,1,0,Dark,1,2,0,,,,,녹 가루로 장막을 쳐 적 전체에게 2사이클 동안 에너지 소모량이 1 증가하는 과욕(부식)을 부여한다.,몬스터 스킬(메카 도시: 부식형 오토마타 R-4),0,0
+precision_shot,SK_MEC_016,정밀 사격,Monster,Common,Attack,Deep,HitAllEnemies,AllEnemies,0,0,14,ATK,1,1,0,None,0,0,0,,,,,렌즈 눈으로 조준해 적 전체에게 (28+공격)의 피해를 입힌다.,몬스터 스킬(메카 도시: 추적형 오토마타 S-7),0,0
+afterimage_drive,SK_MEC_017,잔상 기동,Monster,Common,Defense,Deep,EvasionSelf,Self,0,0,0,None,0,1,0,Evasion,2,1,0,,,,,잔상을 남기며 움직여 1사이클 동안 회피가 2 증가하는 민첩을 부여한다.,몬스터 스킬(메카 도시: 추적형 오토마타 S-7),0,0
+hunting_mark,SK_MEC_018,사냥 표식,Monster,Common,Special,Deep,StatusMarkAll,SingleEnemy,0,0,0,None,0,1,0,Mark,1,2,0,,,,,표적을 고정해 적 하나에게 받는 피해가 늘어나는 급소를 지정한다.,몬스터 스킬(메카 도시: 추적형 오토마타 S-7),0,0
+forge_hammer,SK_MEC_019,단조 망치,Monster,Common,Attack,Deep,HitAllEnemiesLavaAll,AllEnemies,0,0,26,ATK,1,1,0,Lava,2,2,0,,,,,"달군 망치를 내리쳐 적 전체에게 (51+공격)의 피해를 입히고, 2사이클 동안 허점 2를 부여한다.",몬스터 스킬(메카 도시(가디언: 탈로스)),0,0
+bronze_carapace,SK_MEC_020,청동 외갑,Monster,Common,Defense,Deep,ShieldSelfSolid,Self,0,0,25,DEF,1,1,0,Solid,2,-1,0,,,,,청동 외갑을 덧씌워 자신에게 (25+방어)의 보호막을 생성하고 방어를 2 증가시킨다.,몬스터 스킬(메카 도시(가디언: 탈로스)),0,0
+unbreakable_stance,SK_MEC_021,불괴 자세,Monster,Common,Special,Deep,IronWallSelf,Self,0,0,0,None,0,1,0,IronWall,3,2,0,,,,,무너지지 않는 자세를 잡아 2사이클 동안 받는 피해가 3 감소하는 철벽을 부여한다.,몬스터 스킬(메카 도시(가디언: 탈로스)),0,0
+heavenly_thunder,SK_MEC_022,천벌의 뇌정,Monster,Common,Attack,Deep,HitAllEnemiesInternalInjuryAll,AllEnemies,0,0,24,ATK,1,1,0,InternalInjury,3,2,0,,,,,"벼락을 내리꽂아 적 전체에게 (48+공격)의 피해를 입히고, 2사이클 동안 스킬 에너지 사용 시 3 피해를 입는 내상(감전)을 부여한다.",몬스터 스킬(메카 도시(가디언: 케라우노스)),0,0
+thundercloud_veil,SK_MEC_023,뇌운 장막,Monster,Common,Defense,Deep,ShieldSelfCounter,Self,0,0,25,DEF,1,1,6,Counter,1,1,0,,,,,"뇌운을 두르고 자신에게 (25+방어)의 보호막을 생성하고, 1사이클 동안 (6+방어)의 피해를 돌려주는 반격을 부여한다.",몬스터 스킬(메카 도시(가디언: 케라우노스)),0,0
+divine_discharge,SK_MEC_024,신벌 방전,Monster,Common,Special,Deep,StatusInternalInjuryAll,AllEnemies,0,0,0,None,0,1,0,InternalInjury,5,2,0,,,,,신벌의 전류를 흘려 적 전체에게 2사이클 동안 스킬 에너지 사용 시 5 피해를 입는 내상(감전)을 부여한다.,몬스터 스킬(메카 도시(가디언: 케라우노스)),0,0
+condemning_volley,SK_MEC_025,단죄 연사,Monster,Common,Attack,Deep,HitAllEnemiesMulti,AllEnemies,0,0,10,ATK,1,3,0,None,0,0,0,,,,,처형 포를 연사해 적 전체에게 (20+공격)의 피해를 3회 입힌다.,몬스터 스킬(메카 도시(가디언: 네메시스)),0,0
+shadow_camouflage,SK_MEC_026,그림자 위장,Monster,Common,Defense,Deep,ShieldSelfEvasion,Self,0,0,27,DEF,1,1,0,Evasion,2,1,0,,,,,"그림자에 몸을 숨겨 자신에게 (27+방어)의 보호막을 생성하고, 1사이클 동안 회피가 2 증가하는 민첩을 부여한다.",몬스터 스킬(메카 도시(가디언: 네메시스)),0,0
+judgment_mark,SK_MEC_027,심판 표식,Monster,Common,Special,Deep,StatusMarkAll,AllEnemies,0,0,0,None,0,1,0,Mark,1,2,0,,,,,심판의 표식을 새겨 적 전체에게 급소를 지정한다.,몬스터 스킬(메카 도시(가디언: 네메시스)),0,0
+rivet_volley,SK_MEC_028,리벳 투척,Monster,Common,Attack,Deep,HitAllEnemies,AllEnemies,0,0,23,ATK,1,1,0,None,0,0,0,,,,,달군 리벳을 퍼부어 적 전체에게 (45+공격)의 피해를 입힌다.,몬스터 스킬(메카 도시(가디언: 프로메테우스)),0,0
+touch_of_creation,SK_MEC_029,창조의 손길,Monster,Common,Defense,Deep,ShieldAll,AllAllies,0,0,18,DEF,1,1,0,None,0,0,0,,,,,창조의 불씨로 아군 전체에게 (18+방어)의 보호막을 생성한다.,몬스터 스킬(메카 도시(가디언: 프로메테우스)),0,0
+immortal_plating,SK_MEC_030,불멸 도금,Monster,Common,Special,Deep,MetalSelf,Self,0,0,0,None,0,1,0,Metal,1,1,0,,,,,몸을 다시 도금해 자신에게 1사이클 동안 받는 피해가 1로 고정되는 강철을 부여한다.,몬스터 스킬(메카 도시(가디언: 프로메테우스)),0,0
+titan_fist,SK_MEC_031,거신의 철권,Monster,Common,Attack,Deep,HitAllEnemiesLavaAll,AllEnemies,0,0,32,ATK,1,1,0,Lava,2,2,0,,,,,"거대한 철권을 내리쳐 적 전체에게 (64+공격)의 피해를 입히고, 2사이클 동안 허점 2를 부여한다.",몬스터 스킬(메카 도시(보스: 아틀라스)),0,0
+heat_vent,SK_MEC_032,열기 배출,Monster,Common,Defense,Deep,ShieldSelfCounter,Self,0,0,25,DEF,1,1,6,Counter,1,1,0,,,,,"기관의 열기를 내뿜어 자신에게 (25+방어)의 보호막을 생성하고, 1사이클 동안 (6+방어)의 피해를 돌려주는 반격을 부여한다.",몬스터 스킬(메카 도시(보스: 아틀라스)),0,0
+engine_overdrive,SK_MEC_033,기관 폭주,Monster,Common,Special,Deep,BraveSelf,Self,0,0,0,None,0,1,0,Brave,3,2,0,,,,,기관을 폭주시켜 2사이클 동안 자신의 공격을 3 증가시키는 용기를 부여한다.,몬스터 스킬(메카 도시(보스: 아틀라스)),0,0
+memory_purge_cannon,SK_MEC_034,기억 소거포,Monster,Common,Attack,Deep,HitAllEnemiesHealSelf,AllEnemies,0,0,26,ATK,1,1,18,None,0,0,0,,,,,"기억 소거포를 쏘아 적 전체에게 (52+공격)의 피해를 입히고, 자신의 체력을 (18+방어)만큼 회복한다.","몬스터 스킬(메카 도시(보스: 므네모시네), SecondaryValue=자가 회복량)",0,0
+guardian_compute,SK_MEC_035,수호 연산,Monster,Common,Defense,Deep,ShieldAll,AllAllies,0,0,20,DEF,1,1,0,None,0,0,0,,,,,수호 연산으로 아군 전체에게 (20+방어)의 보호막을 생성한다.,몬스터 스킬(메카 도시(보스: 므네모시네)),0,0
+wave_of_oblivion,SK_MEC_036,망각의 파동,Monster,Common,Special,Deep,HitAllEnemiesDarkAll,AllEnemies,0,0,22,ATK,1,1,0,Dark,1,2,0,,,,,"망각의 파동을 퍼뜨려 적 전체에게 (43+공격)의 피해를 입히고, 2사이클 동안 과욕 1을 부여한다.",몬스터 스킬(메카 도시(보스: 므네모시네)),0,0

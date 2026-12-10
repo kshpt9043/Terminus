@@ -43,6 +43,11 @@ namespace Terminus.Dungeon
             { "mon_nereid", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_undine") },
             { "mon_jinn", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_sylph") },
             { "mon_clay", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_gnome") },
+            { "mon_talos", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_g2") },        // 메카 도시 가디언 = 짝 오토마타 1
+            { "mon_keraunos", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_e5") },
+            { "mon_nemesis", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_s7") },
+            { "mon_prometheus", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_m3") },
+            { "mon_mnemosyne", new MonsterCompanionRule(MonsterCategory.Normal, 2) },                       // 메카 보스: 랜덤 일반 메카 2 (잡기 전엔 받는 피해 1: RLC_Monster_MEC06)
         };
 
         // ---- Combat|Balance

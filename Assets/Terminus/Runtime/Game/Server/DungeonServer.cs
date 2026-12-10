@@ -27,7 +27,7 @@ namespace Terminus.Game
         {
             new[] { "슬라임 왕국", "용암 지대" },
             new[] { "리자드의 늪", "침묵의 숲" },
-            new[] { "정령계" },
+            new[] { "정령계", "메카 도시" },
         };
 
         ServerSession _session;

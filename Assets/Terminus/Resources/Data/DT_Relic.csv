@@ -215,3 +215,10 @@ RLC_Monster_SIL03,거목 통나무 곤봉,"공격 스킬 사용 시, 방어가 1
 RLC_Monster_SIL04,고목의 수호 토템,전투 시작 시 아군의 방어를 2 증가시킨다.,Basic,OnBattleStart,SolidAll,AllAllies,0,None,0,Solid,None,2,-1,-1,Monster,-1,230,426,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Monster_SIL04.T_Relic_RLC_Monster_SIL04
 RLC_Monster_SIL05,우두머리의 송곳니,전투 시작 시 아군의 공격을 2 증가시킨다.,Basic,OnBattleStart,BraveAll,AllAllies,0,None,0,Brave,None,2,-1,-1,Monster,-1,230,426,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Monster_SIL05.T_Relic_RLC_Monster_SIL05
 RLC_Monster_SIL06,맨티코어의 가시독침,상대의 보호막 공격 시 5의 추가 피해를 입힌다.,Basic,OnHitShield,HitAllEnemies,AllEnemies,5,None,0,None,None,0,0,-1,Monster,-1,225,417,/Game/KSH/Asset/RelicIcon/T_Relic_RLC_Monster_SIL06.T_Relic_RLC_Monster_SIL06
+RLC_Monster_MEC00,고대 합금,전투 시작 시 강철을 1 사이클 동안 부여 (받는 피해 1),Basic,OnBattleStart,MetalSelf,Self,0,None,0,Metal,None,1,1,-1,Monster,-1,193,358,
+RLC_Monster_MEC01,청동 혈관,피격 시 보호막 5 획득,Basic,OnTakeDamage,ShieldSelf,Self,5,None,0,None,None,0,0,-1,Monster,-1,195,363,
+RLC_Monster_MEC02,뇌정 축전기,자기 턴 시작 시 적 전체에게 내상 1을 1 사이클 동안 부여,Basic,OnTurnStart,StatusInternalInjuryAll,AllEnemies,0,None,0,InternalInjury,None,1,1,-1,Monster,-1,207,384,
+RLC_Monster_MEC03,응보 프로토콜,보호막이 있는 적을 공격하면 적 전체에게 급소를 지정한다.,Basic,OnHitShield,StatusMarkAll,AllEnemies,0,None,0,Mark,None,1,2,-1,Monster,-1,225,417,
+RLC_Monster_MEC04,공장의 불씨,전투 시작 시 아군의 방어를 2 증가시킨다.,Basic,OnBattleStart,SolidAll,AllAllies,0,None,0,Solid,None,2,-1,-1,Monster,-1,230,426,
+RLC_Monster_MEC05,멈추지 않는 기관,"자기 턴 시작 시 자신의 공격을 1 증가시킨다(용기, 누적).",Basic,OnTurnStart,BraveSelf,Self,0,None,0,Brave,None,1,-1,-1,Monster,-1,230,426,
+RLC_Monster_MEC06,만기 동조,함께 나온 메카가 쓰러지기 전까지 데미지를 1만 받는다. (아군 사망 시 해제),Basic,OnBattleStart,IndomitableSelfAllyDead,Self,0,None,0,Indomitable,None,0,-1,-1,Monster,-1,231,429,
