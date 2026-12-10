@@ -276,20 +276,20 @@ namespace Terminus.Tests
         }
 
         [Test]
-        public void EvasionDamageReduction_OnlyWhileHolderBuilt()
+        public void Evasion_ReducesDamage_WithoutRelicHook()
         {
+            // 12-10: 회피 감소는 유물이 아니라 모든 유닛 공통. 암살자 기본 회피 4
             var p = DungeonCombatPlayers.Make(1, CharacterClass.Assassin, true);
-            CollectionAssert.Contains(p.Run.Relics, "RLC_Assassin_001");
             var kit = Start(RoomType.MONSTER, TwoSlimes, p);
 
             int hp = DungeonCombatPlayers.Hp(p);
             p.Battler.ApplyDamage(7);
-            Assert.AreEqual(hp - 3, DungeonCombatPlayers.Hp(p), "체술: 회피 4 만큼 감소");
+            Assert.AreEqual(hp - 3, DungeonCombatPlayers.Hp(p), "회피 4 만큼 감소");
 
             kit.Combat.EndCombat();
             hp = DungeonCombatPlayers.Hp(p);
             p.Battler.ApplyDamage(7);
-            Assert.AreEqual(hp - 7, DungeonCombatPlayers.Hp(p), "전투가 끝나면 꺼짐");
+            Assert.AreEqual(hp - 3, DungeonCombatPlayers.Hp(p), "전투가 끝나도 회피는 그대로");
         }
 
         [Test]

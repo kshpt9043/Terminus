@@ -53,7 +53,6 @@ namespace Terminus.Combat
         // 언리얼 단일 바인딩 델리게이트(DECLARE_DELEGATE_RetVal) -> 하나만 꽂힘. 풀 땐 null
         public Func<CombatStats, bool> PreventDeath;
 
-        bool _bEvasionReduction;
         bool _bOwnTurn;   // OnTurnStart ~ OnTurnEnd 사이 (이때 걸린 상태는 이번 턴 끝에 안 줄어듦)
         int _shieldBonusPercent;
 
@@ -129,14 +128,11 @@ namespace Terminus.Combat
             amount = Math.Max(0, amount - GetStatusValue(StatusEffect.IronWall));
 
             // ③ 보호막 먼저, 남은 만큼 체력
-            //    체술: 보호막이 받고 남은 피해를 회피만큼 줄임. 회피 이하면 0 (노션 캐릭터 10-23)
+            //    회피: 보호막이 받고 남은 피해를 회피만큼 줄임. 회피 이하면 0. 모든 유닛 공통 (12-10, 체술은 회피 4 를 주는 것뿐)
             int absorbed = Math.Min(State.Shield, amount);
             State.Shield -= absorbed;
             int remain = amount - absorbed;
-            if (_bEvasionReduction)
-            {
-                remain = Math.Max(0, remain - GetEvasion());
-            }
+            remain = Math.Max(0, remain - GetEvasion());
             int healthLost = Math.Min(State.Health, remain);
 
             // ④ 불사: 체력이 1 아래로 내려가지 않음
@@ -501,10 +497,6 @@ namespace Terminus.Combat
             // 과욕(산성): 에너지만 적용 -> 에너지를 쓰는 스킬만 +1
             return (baseCost > 0 && HasStatus(StatusEffect.Acid)) ? baseCost + 1 : baseCost;
         }
-
-        // 체술 (암살자 기본 유물). 켜져 있으면 보호막이 받고 남은 피해를 회피(스텟 + 민첩)만큼 줄임
-        // 데미지 계산은 서버에서만 하니까 복제 안 함. 유물 목록을 만들 때 전투 진행 쪽이 켜고 끔
-        public void SetEvasionReduction(bool bEnable) => _bEvasionReduction = bEnable;
 
         public int GetEvasion()
         {

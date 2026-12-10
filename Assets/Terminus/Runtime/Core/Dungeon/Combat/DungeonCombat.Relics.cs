@@ -36,7 +36,6 @@ namespace Terminus.Dungeon
             int index = _holders.Count;
             _holders.Add(holder);
 
-            bool bEvasionReduction = false;
             int shieldBonusPercent = 0;
             if (relics != null)
             {
@@ -46,12 +45,11 @@ namespace Terminus.Dungeon
                     if (relic == null) continue;
 
                     holder.Relics.Add(row);
-                    bEvasionReduction |= relic.ActionKind == ActionKind.EvasionDamageReduction;
                     if (relic.ActionKind == ActionKind.BonusDamageOnShield) shieldBonusPercent += relic.BaseValue;
                 }
             }
-            // 체술 / 보호막 관통은 발동형이 아니라 맞을 때마다 피해 계산에 끼어드는 거라 스텟에 켜 둠
-            stats.SetEvasionReduction(bEvasionReduction);
+            // 보호막 관통은 발동형이 아니라 맞을 때마다 피해 계산에 끼어드는 거라 스텟에 켜 둠
+            // (체술의 회피 감소는 12-10 부터 모든 유닛 공통이라 여기서 안 켬)
             stats.SetShieldBonusPercent(shieldBonusPercent);
 
             stats.OnDamaged += HandleStatsDamaged;
@@ -102,7 +100,6 @@ namespace Terminus.Dungeon
                 stats.OnSkillEnergySpent -= HandleSkillEnergySpent;
                 stats.OnDied -= HandleStatsDied;
                 stats.PreventDeath = null;
-                stats.SetEvasionReduction(false);
                 stats.SetShieldBonusPercent(0);
             }
             _holders.Clear();
@@ -188,7 +185,7 @@ namespace Terminus.Dungeon
 
             switch (relic.ActionKind)
             {
-                // 부활은 죽는 순간(HandlePreventDeath)에서, 체술 / 보호막 관통은 피해 계산(ApplyDamage)에서
+                // 부활은 죽는 순간(HandlePreventDeath)에서, 보호막 관통은 피해 계산(ApplyDamage)에서. 체술은 회피 설명뿐 (회피 감소는 모든 유닛 공통)
                 case ActionKind.RevivalSelfAll:
                 case ActionKind.RevivalSelfHalf:
                 case ActionKind.EvasionDamageReduction:
