@@ -58,7 +58,7 @@ namespace Terminus.Tests
             for (int i = 0; i < ClassUpgrades.StatCount; ++i) up.StatLevels.Add(0);
             up.StatLevels[(int)StatUpgrade.Health] = 2;         // +1 x 2
             up.StatLevels[(int)StatUpgrade.Attack] = 1;
-            up.StatLevels[(int)StatUpgrade.SkillEnergy] = 3;     // 최대 2단계라 2만 적용
+            up.StatLevels[(int)StatUpgrade.SkillEnergy] = 3;     // 최대 1단계라 1만 적용 (12-11)
             up.StatLevels[(int)StatUpgrade.PickupSlots] = 2;    // 3 + 2
             up.SkillLevels.AddRange(new[] { 1, 0, 2 });
 
@@ -75,7 +75,7 @@ namespace Terminus.Tests
             Assert.That(s.MaxHealth, Is.EqualTo(75 + 2));
             Assert.That(s.Attack, Is.EqualTo(1));
             Assert.That(s.Defense, Is.EqualTo(0));
-            Assert.That(s.StartSkillEnergy, Is.EqualTo(2));
+            Assert.That(s.StartSkillEnergy, Is.EqualTo(1));
             Assert.That(s.EnhanceSlots, Is.EqualTo(5));
             Assert.That(p.GetEnhanceSlotCount(), Is.EqualTo(5));
             Assert.That(p.RunState.BasicSkillLevels, Is.EqualTo(new[] { 1, 0, 2 }));
@@ -117,7 +117,7 @@ namespace Terminus.Tests
             p.SetReportedUpgradesFromClient(new List<ClassUpgrades> { cheat }, UpgradeSettings.Default);
             p.BeginRun(UpgradeSettings.Default);
 
-            Assert.That(p.RunState.Stats.MaxHealth, Is.EqualTo(70 + 10 * 1), "Health 최대 10단계");
+            Assert.That(p.RunState.Stats.MaxHealth, Is.EqualTo(70 + 5 * 1), "Health 최대 5단계 (12-11)");
             Assert.That(p.RunState.Stats.Attack, Is.EqualTo(1), "음수 단계는 0 (무도가 기본 공격 1)");
             Assert.That(p.RunState.BasicSkillLevels, Is.EqualTo(new[] { 3, 0, 0 }));
 

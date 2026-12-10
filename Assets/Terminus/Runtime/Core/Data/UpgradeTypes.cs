@@ -79,13 +79,13 @@ namespace Terminus.Data
 
         public readonly Dictionary<StatUpgrade, StatUpgradeRule> StatRules = new Dictionary<StatUpgrade, StatUpgradeRule>
         {
-            // 12-08 강화 분석: 가격을 골드당 효과에 맞춤 (밸런싱 페이지 강화 탭 C안)
-            { StatUpgrade.Health,        new StatUpgradeRule(10,  500,   100, 1) },   // 기획: 단계당 +1 (12-08). 효과가 작아 싸게
-            { StatUpgrade.Attack,        new StatUpgradeRule(5,  3000,  1000, 1) },
-            { StatUpgrade.Defense,       new StatUpgradeRule(5,  3000,  1000, 1) },
-            { StatUpgrade.Evasion,       new StatUpgradeRule(3,  5000,  2500, 1) },   // 12-10 모든 직업에 효과 (받는 피해 −회피). 골드당 효과를 공격과 맞춤
-            { StatUpgrade.Energy,        new StatUpgradeRule(2, 20000, 20000, 1) },   // 1단계만으로 완주율 3~5배라 비싸게
-            { StatUpgrade.SkillEnergy,   new StatUpgradeRule(2,  5000,  2500, 1) },   // 상한 2 (MaxSkillEnergy), 기획: 0 → 1 → 2
+            // 12-08 강화 분석: 가격을 골드당 효과에 맞춤 (밸런싱 페이지 강화 탭 C안). 12-11 체력·공격·방어·회피 다시 정함
+            { StatUpgrade.Health,        new StatUpgradeRule(5,   500,   250, 1) },   // 기획: 단계당 +1 (12-08). 500 750 1000 1250 1500
+            { StatUpgrade.Attack,        new StatUpgradeRule(2,  2000,  3000, 1) },   // 2000 5000
+            { StatUpgrade.Defense,       new StatUpgradeRule(2,  2000,  3000, 1) },   // 2000 5000
+            { StatUpgrade.Evasion,       new StatUpgradeRule(1, 10000,     0, 1) },   // 12-10 모든 직업에 효과 (받는 피해 −회피). 12-11 1단계 10000
+            { StatUpgrade.Energy,        new StatUpgradeRule(1, 20000,     0, 1) },   // 12-11 1단계만. 그것만으로 완주율 3배라 비싸게
+            { StatUpgrade.SkillEnergy,   new StatUpgradeRule(1,  5000,     0, 1) },   // 12-11 0 → 1 (MaxSkillEnergy 상한은 2)
             { StatUpgrade.PickupSlots,   new StatUpgradeRule(2, 10000, 5000, 1) },
         };
 
