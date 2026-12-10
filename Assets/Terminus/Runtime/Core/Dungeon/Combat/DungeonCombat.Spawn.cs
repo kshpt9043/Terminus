@@ -187,6 +187,9 @@ namespace Terminus.Dungeon
                 }
                 stats.MaxHealth = Math.Max(1, CombatMath.RoundToInt(stats.MaxHealth * healthScale));
 
+                // 몬스터 에너지는 스킬 에너지 칸에 둠 (내상이 스킬 에너지를 쓸 때 걸려서)
+                stats.MaxSkillEnergy = _settings.MonsterEnergy;
+                stats.StartSkillEnergy = _settings.MonsterEnergy;
                 var combatStats = new CombatStats { DebugName = rows[i] };
                 combatStats.InitFrom(stats);
 

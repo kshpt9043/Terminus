@@ -65,6 +65,11 @@ namespace Terminus.Dungeon
         // 몬스터 행동 사이 간격. 한꺼번에 하면 무슨 일이 일어났는지 안 보임
         public float MonsterActionInterval = 0.8f;
 
+        // 몬스터 에너지 (사용자 결정 12-10): 매 자기 턴 이만큼 채우고, 행동 한 번에 MonsterActionEnergy 씀 (과욕 +1)
+        // 1 씩 나눠 써서 쓸 때마다 내상 피해 -> 과욕이 걸리면 내상 2번. 2 면 과욕이 걸려도 행동은 함
+        public int MonsterEnergy = 2;
+        public int MonsterActionEnergy = 1;
+
         // 다타 공격의 타격 사이 간격 (타격마다 이펙트가 끝나고 다음 피해). 0 이면 한꺼번에
         public float HitInterval = 0.75f;
 

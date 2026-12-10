@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terminus 던전 테마</title>
+<meta name="claude:search" content="턴제 로그라이크 Terminus 의 던전 테마 도감. 표층·중층·심층 테마를 탭으로 고르고, 테마마다 설명과 분위기, 일반 몬스터·가디언·보스의 스프라이트 동작과 능력치, 스킬을 카드로 본다. 어두운 진열장 느낌의 몬스터 도감, 전투 배경 정리 페이지와 같은 모양.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Silkscreen&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: 작업용 도감, 담백하게
+   IDEA: 몬스터 도감 진열장 (전투 배경 정리 페이지와 같은 집)
+   PICTURE: 테마마다 전투 화면 한 장 + 움직이는 몬스터 스프라이트
+   COLOUR/TYPE: 밤의 진열장 #121117, 주황 강조, Noto Sans KR + Silkscreen
+   LAYOUT: 위 개요표 → 테마 탭 → 테마 머리(그림+설명) → 일반/가디언/보스 카드 */
+:root {
+  --bg: #121117; --panel: #1b1a22; --well: #26242f; --check: #2b2935; --line: #2f2d3a;
+  --fg: #e8e5ef; --muted: #a29fb0; --accent: #f0a55a; --pick: #7fd4b0;
+  --atk: #e2726a; --def: #6fa8dc; --spc: #c49be8;
+  --f-display: "Silkscreen", "Noto Sans KR", monospace;
+  --f-body: "Noto Sans KR", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { background: var(--bg); color: var(--fg); margin: 0; }
+html { scroll-padding-top: 72px; }
+body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 80px; }
+.top { display: grid; gap: 8px; margin-bottom: 18px; }
+h1 { font-size: clamp(26px, 4vw, 36px); margin: 0; font-weight: 700; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 72ch; margin: 0; }
+.intro a, .ov a { color: var(--accent); }
+.scroll { overflow-x: auto; }
+.ov { border-collapse: collapse; font-size: 14px; width: 100%; margin: 6px 0 10px; }
+.ov th, .ov td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ov th { color: var(--muted); font-weight: 500; }
+.ov td.n { text-align: right; font-family: var(--f-mono); }
+.dr { font-size: 11px; font-weight: 500; color: var(--bg); background: var(--pick); padding: 1px 7px; border-radius: 3px; vertical-align: 2px; }
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.tab { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 4px; display: grid; line-height: 1.3; min-height: 44px; align-content: center; }
+.tab small { font-size: 11px; color: var(--muted); font-weight: 400; }
+.tab[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tab[aria-current="true"] small { color: var(--bg); }
+.tab:hover, .tab:focus-visible { border-color: var(--accent); outline: none; }
+.phead { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; padding-block: 24px 12px; align-items: start; }
+.hero { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.hero img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.nohero { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+.t-forest { background: radial-gradient(ellipse at 30% 80%, #2c4a6a55, transparent 60%), linear-gradient(#0e1622, #16233a); }
+.t-spirit { background: radial-gradient(circle at 70% 30%, #a77be055, transparent 55%), radial-gradient(circle at 25% 70%, #4fb3d955, transparent 50%), linear-gradient(#150f24, #241738); }
+.t-mecha { background: radial-gradient(ellipse at 75% 75%, #ff8a3d44, transparent 55%), radial-gradient(ellipse at 25% 30%, #2fd0c344, transparent 55%), repeating-linear-gradient(90deg, #ffffff06 0 2px, transparent 2px 48px), linear-gradient(#101519, #1c2226); }
+.info { display: grid; gap: 10px; }
+.tier { margin: 0; font-family: var(--f-display); font-size: 13px; color: var(--accent); }
+h2 { margin: 0; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; text-wrap: balance; }
+.lead { margin: 0; }
+.mood, .bal { margin: 0; color: var(--muted); font-size: 14px; }
+.mood b, .bal b { color: var(--fg); font-weight: 500; margin-right: 6px; }
+.bal { padding: 10px 12px; border-left: 3px solid var(--pick); background: var(--panel); }
+.keys { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.keys li { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--fg); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump button { font: inherit; font-size: 13px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+.jump button:hover, .jump button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+section { padding-block: 26px 8px; border-bottom: 1px solid var(--line); }
+h3 { margin: 0 0 14px; font-size: 20px; }
+h3 small { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.mons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.mon { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; }
+.well { background: var(--well); background-image: linear-gradient(45deg, var(--check) 25%, transparent 25%, transparent 75%, var(--check) 75%), linear-gradient(45deg, var(--check) 25%, transparent 25%, transparent 75%, var(--check) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; display: flex; align-items: flex-end; justify-content: center; height: 210px; padding: 8px; }
+.well img { image-rendering: pixelated; max-height: 100%; width: auto; }
+.well.empty { align-items: center; color: var(--muted); font-size: 13px; background: var(--well); grid-row: span 2; height: 110px; }
+.acts { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; }
+.acts button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; cursor: pointer; min-height: 30px; }
+.acts button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.acts button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.body { padding: 10px 14px 14px; display: grid; gap: 8px; align-content: start; }
+.body header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+h4 { margin: 0; font-size: 17px; }
+.cat { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.cat.guardian { color: var(--pick); }
+.cat.boss { color: var(--accent); }
+.stat { display: flex; gap: 16px; margin: 0; font-size: 13px; }
+.stat div { display: flex; gap: 5px; align-items: baseline; }
+.stat dt { color: var(--muted); }
+.stat dd { margin: 0; font-family: var(--f-mono); font-weight: 500; }
+.cc { margin: 0; font-size: 14px; }
+.pas, .nt { margin: 0; font-size: 13px; color: var(--muted); }
+.pas b { color: var(--fg); font-weight: 500; }
+.nt { border-left: 2px solid var(--line); padding-left: 8px; }
+.sk { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.sk li { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: baseline; }
+.sk b { font-size: 14px; font-weight: 500; }
+.sk .w { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.sk p { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); }
+.st { font-size: 11px; padding: 0 6px; border-radius: 3px; color: var(--bg); font-weight: 500; }
+.st.attack { background: var(--atk); } .st.defense { background: var(--def); } .st.special { background: var(--spc); }
+@media (max-width: 760px) { .phead { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) { .tab, .jump button, .acts button { transition: border-color .15s, color .15s, background-color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Terminus 던전 테마</h1>
+    <p class="intro">계층(표층 1·2층, 중층 3·4층, 심층 5·6층)마다 후보 테마 가운데 하나가 런마다 정해집니다. 테마마다 일반 7, 가디언 4, 보스 2(정령계는 4). 몬스터·스킬은 DT_Monster / DT_Skill / DT_Relic 에서 그대로 읽었고, 체력은 둘째 층 +30%·층 배율을 곱하기 전의 기본값입니다. 메카 도시는 아직 데이터가 없는 기획 초안입니다. 배경은 <a href="https://claude.ai/artifact/VhM9tidYQfEGxzDSNgook3">Terminus 전투 배경</a> 페이지에 있습니다.</p>
+    <div class="scroll"><table class="ov"><thead><tr><th>테마</th><th>계층</th><th>일반 체력</th><th>가디언 체력</th><th>보스 체력</th><th>그림</th><th>배경</th></tr></thead><tbody>{{ROWS}}</tbody></table></div>
+  </div>
+  <nav class="tabs" aria-label="테마">{{TABS}}</nav>
+  {{PANELS}}
+</div>
+<script>
+{
+  const first = document.querySelector("[data-theme-panel]").getAttribute("data-theme-panel");
+  const show = () => {
+    let want = (location.hash || "").slice(1);
+    if (!document.querySelector('[data-theme-panel="' + want + '"]')) want = first;
+    document.querySelectorAll("[data-theme-panel]").forEach(p => { p.hidden = p.getAttribute("data-theme-panel") !== want; });
+    document.querySelectorAll("[data-theme-tab]").forEach(t => t.setAttribute("aria-current", t.getAttribute("data-theme-tab") === want ? "true" : "false"));
+  };
+  window.addEventListener("hashchange", show);
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".acts button");
+    if (a) {
+      const card = a.closest(".mon");
+      card.querySelector(".well img").src = a.dataset.src;
+      card.querySelectorAll(".acts button").forEach(b => b.setAttribute("aria-pressed", b === a ? "true" : "false"));
+      return;
+    }
+    const j = e.target.closest("[data-jump]");
+    if (j) {
+      const el = document.getElementById(j.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  });
+  show();
+}
+</script>
+</body>
+</html>

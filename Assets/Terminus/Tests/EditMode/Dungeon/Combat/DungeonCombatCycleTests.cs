@@ -133,6 +133,36 @@ namespace Terminus.Tests
         }
 
         [Test]
+        public void MonsterTurn_EnergyUse_InternalInjuryPerEnergy_AcidDoubles()
+        {
+            var kit = new DungeonCombatKit(3);
+            var p = P(1);
+            kit.StartForced(RoomType.MONSTER, new[] { "mon_slime", "mon_slime", "mon_slime" }, p);
+            var m0 = kit.Combat.Monsters[0];
+            var m1 = kit.Combat.Monsters[1];
+            var m2 = kit.Combat.Monsters[2];
+            Assert.AreEqual(kit.Settings.MonsterEnergy, m0.Stats.State.SkillEnergy, "몬스터 에너지 = 스킬 에너지 칸");
+
+            m0.Stats.ApplyStatus(StatusEffect.InternalInjury, 3, 2);
+            m1.Stats.ApplyStatus(StatusEffect.InternalInjury, 3, 2);
+            m1.Stats.ApplyStatus(StatusEffect.Acid, 1, 2);
+            m2.Stats.ApplyDamage(DungeonCombatMonsters.Hp(m2) - 2);
+            m2.Stats.ApplyStatus(StatusEffect.InternalInjury, 5, 2);
+            int m0Hp = DungeonCombatMonsters.Hp(m0), m1Hp = DungeonCombatMonsters.Hp(m1);
+
+            kit.EndTurnAll();
+            kit.Step();
+            Assert.AreEqual(m0Hp - 3, DungeonCombatMonsters.Hp(m0), "행동에 에너지 1 -> 내상 1번");
+            Assert.AreEqual(kit.Settings.MonsterEnergy - 1, m0.Stats.State.SkillEnergy);
+            kit.Step();
+            Assert.AreEqual(m1Hp - 6, DungeonCombatMonsters.Hp(m1), "과욕: 에너지 2 -> 내상 2번");
+            CollectionAssert.AreEqual(new[] { m0, m1 }, kit.Acted, "과욕이어도 에너지 2 라 행동은 함");
+            kit.Step();
+            Assert.IsTrue(m2.IsDead(), "내상으로 죽음");
+            CollectionAssert.AreEqual(new[] { m0, m1 }, kit.Acted, "내상으로 죽으면 행동 없음");
+        }
+
+        [Test]
         public void MonsterTurn_PoisonTicksBeforeAction_PoisonDeathSkipsAction()
         {
             var kit = new DungeonCombatKit(3);

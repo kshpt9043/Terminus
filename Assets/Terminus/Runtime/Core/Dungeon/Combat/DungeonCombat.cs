@@ -901,6 +901,25 @@ namespace Terminus.Dungeon
                     return;
                 }
 
+                // 에너지: 행동 한 번에 1 (과욕 +1). 1 씩 써서 쓸 때마다 내상 피해. 모자라면 이번 차례는 쉼
+                stats.RefillSkillEnergy();
+                int energyCost = stats.GetEffectiveEnergyCost(_settings.MonsterActionEnergy);
+                if (stats.State.SkillEnergy < energyCost)
+                {
+                    LogInfo?.Invoke($"[Combat]   몬스터 {_nextMonsterIndex - 1}: 에너지 부족 ({skill.DisplayName_KR})");
+                    FinishMonsterAction(stats);
+                    return;
+                }
+                for (int c = 0; c < energyCost; ++c) stats.SpendSkillEnergy(1);
+                if (stats.IsDead())
+                {
+                    // 내상으로 죽었으면 중독처럼 행동 없이 다음 몬스터
+                    HideDeadMonsters();
+                    if (CheckCombatEnd()) return;
+                    SetTimer(CombatStep.MonsterAction, _settings.MonsterActionInterval);
+                    return;
+                }
+
                 var targets = ResolveTargets(skill.TargetType, stats, GetAlivePlayerStats(), GetAliveMonsterStats());
                 MonsterActing?.Invoke(monster, intent.Kind);
                 LogInfo?.Invoke($"[Combat]   몬스터 {_nextMonsterIndex - 1} -> {skill.DisplayName_KR}");

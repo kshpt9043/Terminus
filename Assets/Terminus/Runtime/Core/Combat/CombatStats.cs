@@ -313,6 +313,18 @@ namespace Terminus.Combat
             NotifyStateChanged();
         }
 
+        // 몬스터: 자기 턴마다 에너지(스킬 에너지 칸) 가득
+        public void RefillSkillEnergy()
+        {
+            if (!HasAuthority)
+            {
+                return;
+            }
+
+            State.SkillEnergy = Stats.MaxSkillEnergy;
+            NotifyStateChanged();
+        }
+
         public void RefillEnergy()
         {
             if (!HasAuthority)
