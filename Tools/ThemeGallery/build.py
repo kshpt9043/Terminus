@@ -24,6 +24,32 @@ skills = {r["RowName"]: r for r in table("DT_Skill.csv")}
 relics = {r["RowName"]: r for r in table("DT_Relic.csv")}
 visual = {r["RowName"]: r["Source"].split("/")[-1] for r in table("DT_MonsterVisual.csv") if r.get("Source")}
 cfg = json.load(open(os.path.join(HERE, "themes.json"), encoding="utf-8"))
+quest_rows = table("DT_Quest.csv")
+
+def reward_text(kind, target, value):
+    if kind == "GiveRelic": return f'유물 [{relics[target]["RelicName"]}] (봉인 → 완료 시 해방)' if target in relics else f"유물 {target}"
+    if kind == "GiveCurrency": return f"골드 {int(value):,} (정산 때)" if target == "Gold" else f"던전 재화 {value} (봉인된 상자 → 완료 시 열림)"
+    if kind == "GiveSkill": return f"스킬 {target}"
+    if kind == "UpgradeSkill": return f"스킬 강화 {value}"
+    return ""
+
+def quests_of(theme):  # DT_Quest 행 -> 카드 모양 (의뢰서 본문은 QuestStory, '\\n— 서명' 으로 끝남)
+    out = []
+    for r in quest_rows:
+        if r["Theme"] != theme: continue
+        body, _, sender = r.get("QuestStory", "").partition("\\n— ")
+        rew = reward_text(r["ClearRewardType"], r["ClearRewardTargetID"], r["ClearRewardValue"])
+        if r["AcceptRewardType"] != "None":
+            rew = "수락 시 " + reward_text(r["AcceptRewardType"], r["AcceptRewardTargetID"], r["AcceptRewardValue"]).split(" (")[0] + " · 완료 시 " + rew
+        out.append(dict(id=r["RowName"], name=r["QuestName"], force=r["Force"], goal=r["QuestDesc"], reward=rew,
+                        room=r["SpecialRoomID"] if r["bInjectSpecialRoom"] == "True" else "", letter=body, sender=sender))
+    return out
+
+def quest_section(sid, title, qs):
+    return (f'<section id="{sid}"><h3>{title} <small>{len(qs)}</small></h3><div class="quests">' + "".join(
+        f'<article class="letter"><p class="qf">{esc(q["force"])} · {q["id"]}</p><h4>{esc(q["name"])}</h4><p class="qb">{esc(q["letter"])}</p>'
+        f'<p class="qs">— {esc(q["sender"])}</p><dl><dt>목표</dt><dd>{esc(q["goal"])}</dd><dt>보상</dt><dd>{esc(q["reward"])}</dd>'
+        + (f'<dt>특수 방</dt><dd>{esc(q["room"])}</dd>' if q["room"] else "") + '</dl></article>' for q in qs) + '</div></section>')
 
 def anim(folder, act):
     d = f"{MON}{folder}/{act}"
@@ -72,7 +98,7 @@ monsters = table("DT_Monster.csv")
 tabs, panels, rows = [], [], []
 for t in cfg["themes"]:
     if t.get("draft"):
-        mons = [dict(m, skills=[tuple(s) for s in m["skills"]], passives=[("테마 특성", "고대 합금", "전투 시작 시 강철(받는 피해 1 고정)을 1사이클 동안 부여")] + ([("고유 패시브", *m["passive"])] if m.get("passive") else [])) for m in cfg[t["id"]]]
+        mons = [dict(m, skills=[tuple(s) for s in m["skills"]], passives=([("테마 특성", "고대 합금", "전투 시작 시 강철(받는 피해 1 고정)을 1사이클 동안 부여")] if m["cat"] != "Normal" else []) + ([("고유 패시브", *m["passive"])] if m.get("passive") else [])) for m in cfg[t["id"]]]
     else:
         mons = [from_csv(r) for r in monsters if r["Theme_KR"] == t["name"]]
     groups = [(c, [m for m in mons if m["cat"] == c]) for c in CAT]
@@ -86,11 +112,17 @@ for t in cfg["themes"]:
     bal = f'<p class="bal"><b>난이도 초안</b> {esc(t["balance"])}</p>' if t.get("balance") else ""
     draft = '<span class="dr">초안 · 데이터 없음</span>' if t.get("draft") else ""
     secs = "".join(f'<section id="{t["id"]}-{c.lower()}"><h3>{CAT[c]} <small>{len(g)}</small></h3><div class="mons">{"".join(card(m) for m in g)}</div></section>' for c, g in groups if g)
+    qs = cfg.get(t["id"] + "_quests", []) or quests_of(t["name"])
+    if qs:
+        secs += quest_section(f'{t["id"]}-quest', "퀘스트 초안" if t.get("draft") else "퀘스트", qs)
+    common = quests_of(t["tier"])   # 같은 계층 테마 어디서나 나오는 공용 퀘스트
+    if common:
+        secs += quest_section(f'{t["id"]}-common', f'{t["tier"]} 공용 퀘스트', common)
     tabs.append(f'<a class="tab" href="#{t["id"]}" data-theme-tab="{t["id"]}"><small>{t["tier"]}</small>{esc(t["name"])}</a>')
     panels.append(f'<div class="panel" data-theme-panel="{t["id"]}" hidden><div class="phead"><figure class="hero">{pic}</figure><div class="info">'
                   f'<p class="tier">{t["tier"]} · {t["floors"]} {draft}</p><h2>{esc(t["name"])}</h2><p class="lead">{esc(t["lead"])}</p>'
-                  f'<p class="mood"><b>분위기</b> {esc(t["mood"])}</p><ul class="keys">{keys}</ul>{bal}'
-                  f'<div class="jump">' + "".join(f'<button type="button" data-jump="{t["id"]}-{c.lower()}">{CAT[c]}</button>' for c, g in groups if g) + '</div></div></div>'
+                  f'<p class="bal trait"><b>테마 특성</b> {esc(t["trait"])}</p><p class="mood"><b>분위기</b> {esc(t["mood"])}</p><ul class="keys">{keys}</ul>{bal}'
+                  f'<div class="jump">' + "".join(f'<button type="button" data-jump="{t["id"]}-{c.lower()}">{CAT[c]}</button>' for c, g in groups if g) + ('<button type="button" data-jump="' + t["id"] + '-quest">퀘스트</button>' if qs else '') + ('<button type="button" data-jump="' + t["id"] + '-common">공용 퀘스트</button>' if common else '') + '</div></div></div>'
                   f'{secs}</div>')
 
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()

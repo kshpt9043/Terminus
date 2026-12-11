@@ -496,7 +496,7 @@ namespace Terminus.Dungeon
                     ++joined;
                     ApplyTempBuffs(p);
 
-                    int holderIndex = AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.Relics : null);
+                    int holderIndex = AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.ActiveRelics : null);
                     if (holderIndex >= 0) joinerHolders.Add(holderIndex);
                 }
             }

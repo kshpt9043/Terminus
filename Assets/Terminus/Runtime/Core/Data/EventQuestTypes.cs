@@ -135,6 +135,8 @@ namespace Terminus.Data
 
         public string QuestName = "";
         public string QuestDesc = "";
+        // 의뢰서 본문 (의뢰인이 쓴 편지, 서명 줄 포함). 비면 안 보임. 엑셀에 없는 열이라 CSV 에서만 고침
+        public string QuestStory = "";
         // 세력 이름 그대로 ("마탑", "모험가 길드", "테르미누스", ...)
         public string Force = "";
         // 테마 이름 또는 계층 이름

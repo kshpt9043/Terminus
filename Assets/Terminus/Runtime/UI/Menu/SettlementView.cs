@@ -159,6 +159,7 @@ namespace Terminus.UI.Menu
                 slot.SetShowName(true);
                 slot.SetRelic(_settlement.Relics[i]);
                 slot.SetSelected(_kept.Contains(_settlement.Relics[i]));
+                slot.SetUsable(!_settlement.ForcedSale.Contains(_settlement.Relics[i]));   // 무조건 판매되는 퀘스트 유물은 흐리게
                 slot.style.marginRight = 8;
                 slot.style.marginBottom = 8;
                 slot.Clicked += OnRelicClicked;
@@ -170,7 +171,7 @@ namespace Terminus.UI.Menu
         {
             if (slot == null || slot.SlotIndex < 0 || slot.SlotIndex >= _settlement.Relics.Count) return;
             // 누를 때마다 보관 <-> 판매
-            SettlementRules.ToggleKept(_kept, _settlement.Relics[slot.SlotIndex]);
+            SettlementRules.ToggleKept(_kept, _settlement.Relics[slot.SlotIndex], _settlement);
             RebuildRelics();
             RefreshGuide();
         }
@@ -192,6 +193,11 @@ namespace Terminus.UI.Menu
                 {
                     var names = dup.ConvertAll(GameData.GetRelicName);
                     guide += $"\n[{string.Join(", ", names)}] 은(는) 창고에 이미 있어 보관해도 아무 일도 없습니다. 판매하면 골드를 받습니다.";
+                }
+                if (_settlement.ForcedSale.Count > 0)
+                {
+                    var forced = _settlement.ForcedSale.ConvertAll(GameData.GetRelicName);
+                    guide += $"\n퀘스트 유물 [{string.Join(", ", forced)}] 은(는) 판매됩니다. 같은 퀘스트를 한 번 더 깨면 그때부터 보관할 수 있습니다.";
                 }
             }
             _relicGuide.text = guide;

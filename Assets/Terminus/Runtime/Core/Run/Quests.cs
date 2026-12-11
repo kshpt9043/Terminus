@@ -54,9 +54,15 @@ namespace Terminus.Run
 
                 case QuestRewardType.GiveRelic:
                     p.MarkRelicsSeen(new[] { target });
-                    outLines.Add(p.GainRelic(target)
-                        ? $"유물 [{GameData.GetRelicName(target)}]"
-                        : $"유물 [{GameData.GetRelicName(target)}] 은(는) 유물 칸이 가득 차 받지 못했습니다");
+                    var relicRow = GameData.FindRelicRow(target);
+                    if (p.GainRelic(target)) outLines.Add($"유물 [{GameData.GetRelicName(target)}]");
+                    else if (relicRow != null && p.RunState.Relics.Contains(target) && relicRow.TriggerTiming == RelicTrigger.OnGainRelic)
+                    {
+                        // 같은 유물을 주는 퀘스트를 또 깸 (수련의 증표 등): 얻는 순간 효과를 한 번 더
+                        p.ApplyRelicMetaEffect(relicRow);
+                        outLines.Add($"유물 [{GameData.GetRelicName(target)}] 의 힘이 다시 깃들었습니다");
+                    }
+                    else outLines.Add($"유물 [{GameData.GetRelicName(target)}] 은(는) 이미 가지고 있어 받지 못했습니다");
                     break;
 
                 case QuestRewardType.GiveSkill:
@@ -80,6 +86,55 @@ namespace Terminus.Run
                     }
                     break;
             }
+        }
+
+        // ------------------------------------------------------------ 봉인 보상 (사용자 결정 12-11)
+        // 던전은 세계가 분리된 곳이라 처치 즉시 유물이 생기는 건 어색함 -> 수락 때 빈(봉인된) 유물을 주고, 완료하면 처치한 몬스터의 힘이 깃들어 봉인이 풀림.
+        // 던전 재화 보상은 봉인된 재화 상자를 주고 완료하면 열려서 재화가 나옴. 골드(정산) / 스킬 강화 보상은 그대로
+
+        public const string SealedChestRelic = "RLC_Quest_SealedChest";
+
+        static string SealedRewardOf(QuestRow q)
+        {
+            if (q.ClearRewardType == QuestRewardType.GiveRelic) return q.ClearRewardTargetID;
+            if (q.ClearRewardType == QuestRewardType.GiveCurrency && q.ClearRewardTargetID != "Gold") return SealedChestRelic;
+            return "";
+        }
+
+        static void GiveSealedReward(RunPlayer p, QuestRow quest, List<string> lines)
+        {
+            var relic = SealedRewardOf(quest);
+            if (Ids.IsNone(relic)) return;
+
+            // 지난 테마에서 못 깨 빈 채로 남은 같은 유물(상자)은 이번 퀘스트에 다시 묶음
+            bool reuse = p.IsSealed(relic) && p.RunState.QuestRelics.Exists(e => e.Relic == relic && !e.bCleared);
+            if (!reuse && !p.GainRelic(relic, true)) return;
+            p.ModifyRunState(s =>
+            {
+                s.QuestRelics.RemoveAll(e => e.Relic == relic && !e.bCleared);
+                s.QuestRelics.Add(new QuestRelicEntry { Relic = relic, Quest = quest.RowName });
+            });
+            lines.Add($"봉인된 유물 [{GameData.GetRelicName(relic)}]");
+        }
+
+        // 완료: 수락 때 준 봉인 보상을 풂. 봉인 보상이 없었으면(이미 가진 유물 등) false -> 예전처럼 바로 지급
+        static bool OpenSealedReward(RunPlayer p, QuestRow quest, List<string> lines)
+        {
+            var entry = p.RunState.QuestRelics.Find(e => e.Quest == quest.RowName && !e.bCleared);
+            if (entry == null || !p.IsSealed(entry.Relic)) return false;
+
+            if (entry.Relic == SealedChestRelic)
+            {
+                p.RemoveSealedRelic(entry.Relic);
+                p.ModifyRunState(s => s.QuestRelics.RemoveAll(e => e.Quest == quest.RowName && e.Relic == SealedChestRelic));
+                lines.Add($"봉인이 풀린 상자에서 던전 재화 +{p.AddCurrency(quest.ClearRewardValue)}");
+                return true;
+            }
+
+            p.UnsealRelic(entry.Relic);
+            p.ModifyRunState(s => s.QuestRelics.ForEach(e => { if (e.Quest == quest.RowName && e.Relic == entry.Relic) e.bCleared = true; }));
+            lines.Add($"유물 [{GameData.GetRelicName(entry.Relic)}] 의 봉인이 풀렸습니다");
+            return true;
         }
 
         // 진행도를 올리고(또는 정하고) 다 채우면 완료
@@ -106,7 +161,8 @@ namespace Terminus.Run
             }
 
             var lines = new List<string>();
-            GiveReward(p, quest.ClearRewardType, quest.ClearRewardTargetID, quest.ClearRewardValue, lines);
+            if (!OpenSealedReward(p, quest, lines))
+                GiveReward(p, quest.ClearRewardType, quest.ClearRewardTargetID, quest.ClearRewardValue, lines);
             p.Tell($"[퀘스트 완료] {quest.QuestName} — {string.Join(", ", lines)}");
         }
 
@@ -221,7 +277,21 @@ namespace Terminus.Run
             {
                 text += $"\n수락하면 바로: {DescribeReward(quest.AcceptRewardType, quest.AcceptRewardTargetID, quest.AcceptRewardValue)}";
             }
+            var sealedRelic = SealedRewardOf(quest);
+            if (!Ids.IsNone(sealedRelic))
+            {
+                text += sealedRelic == SealedChestRelic
+                    ? "\n수락하면 봉인된 재화 상자를 받고, 완료하면 열립니다."
+                    : "\n수락하면 봉인된 유물을 받고, 완료하면 봉인이 풀립니다.";
+            }
             return text;
+        }
+
+        // 의뢰서 툴팁: 첫 줄 제목 + 본문. 본문이 없으면 빈 문자열 (툴팁 안 붙음)
+        public static string DescribeStory(string questRow)
+        {
+            var quest = GameData.FindQuestRow(questRow);
+            return quest == null || string.IsNullOrEmpty(quest.QuestStory) ? "" : $"{quest.QuestName}\n{quest.QuestStory}";
         }
 
         // 지도 화면 한 줄: "[퀘스트] 슬라임 학살자 0 / 1". 퀘스트가 없으면 빈 문자열
@@ -252,6 +322,7 @@ namespace Terminus.Run
 
             var lines = new List<string>();
             GiveReward(p, quest.AcceptRewardType, quest.AcceptRewardTargetID, quest.AcceptRewardValue, lines);
+            GiveSealedReward(p, quest, lines);
             p.Tell($"[퀘스트 수락] {quest.QuestName}" + (lines.Count > 0 ? $" — 선지급: {string.Join(", ", lines)}" : ""));
 
             if (quest.bInjectSpecialRoom)

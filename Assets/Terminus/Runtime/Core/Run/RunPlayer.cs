@@ -173,6 +173,8 @@ namespace Terminus.Run
             _runState.FloorMonsterRooms = 0;
             _runState.FloorGuardianRooms = 0;
             _runState.QuestGold = 0;
+            _runState.SealedRelics.Clear();
+            _runState.QuestRelics.Clear();
             _runState.SeenRelics.Clear();
             _runState.StartRelics.Clear();
             _runState.BossRelic = "";
@@ -455,6 +457,31 @@ namespace Terminus.Run
 
         public IReadOnlyList<string> Relics => _runState.Relics;
 
+        // 효과가 나는 유물 (봉인된 퀘스트 유물 빼고). 전투 발동은 이걸 씀
+        public List<string> ActiveRelics => _runState.Relics.FindAll(r => !_runState.SealedRelics.Contains(r));
+
+        public bool IsSealed(string relicRow) => _runState.SealedRelics.Contains(relicRow);
+
+        /// <summary>봉인을 풂: 이제 효과가 남. 얻는 순간 효과(OnGainRelic)는 여기서 처음 남</summary>
+        public bool UnsealRelic(string relicRow)
+        {
+            if (_runState.SealedRelics.RemoveAll(r => r == relicRow) == 0) return false;
+            var relic = GameData.FindRelicRow(relicRow);
+            if (relic != null && relic.TriggerTiming == RelicTrigger.OnGainRelic) ApplyRelicMetaEffect(relic);
+            Changed();
+            return true;
+        }
+
+        // 봉인째로 없앰 (재화 상자를 열 때). 일반 RemoveRelic 은 봉인 유물을 못 없앰
+        public bool RemoveSealedRelic(string relicRow)
+        {
+            if (!IsSealed(relicRow)) return false;
+            _runState.SealedRelics.RemoveAll(r => r == relicRow);
+            _runState.Relics.RemoveAll(r => r == relicRow);
+            Changed();
+            return true;
+        }
+
         // 이번 런에서 나온 적 있는 유물인가 (있으면 후보로 다시 안 나옴). 얻은 유물은 GainRelic 이 알아서 넣음
         public bool HasSeenRelic(string relicRow) => _runState.SeenRelics.Contains(relicRow);
 
@@ -468,7 +495,10 @@ namespace Terminus.Run
         /// 유물 얻기. 못 가지는 유물(다른 직업 / 몬스터 / 이미 있음 / 칸 가득)이면 false.
         /// Upgrade 등급이면 같은 직업의 Basic 유물을 뺌. OnGainRelic 효과(재화 / 최대 체력 등)는 여기서 바로 적용
         /// </summary>
-        public bool GainRelic(string relicRow)
+        public bool GainRelic(string relicRow) => GainRelic(relicRow, false);
+
+        /// <summary>bSealed: 봉인된 채로 받음 (효과 없음, 팔 수 없음. UnsealRelic 으로 풂)</summary>
+        public bool GainRelic(string relicRow, bool bSealed)
         {
             var relic = GameData.FindRelicRow(relicRow);
             if (relic == null)
@@ -502,6 +532,7 @@ namespace Terminus.Run
             }
 
             _runState.Relics.Add(relicRow);
+            if (bSealed && !_runState.SealedRelics.Contains(relicRow)) _runState.SealedRelics.Add(relicRow);
             if (!_runState.SeenRelics.Contains(relicRow)) _runState.SeenRelics.Add(relicRow);
             RunLog.Log($"[Relic] {PlayerName} 획득: {relic.RelicName}");
 
@@ -513,13 +544,13 @@ namespace Terminus.Run
             }
 
             // 얻는 순간 효과 (팔아도 유지되는 것들)
-            if (relic.TriggerTiming == RelicTrigger.OnGainRelic)
+            if (relic.TriggerTiming == RelicTrigger.OnGainRelic && !bSealed)
             {
                 ApplyRelicMetaEffect(relic);
             }
 
             Changed();
-            Quests.OnRelicGained(this);
+            if (!bSealed) Quests.OnRelicGained(this);   // 봉인째 받은 퀘스트 보상은 '유물 획득' 퀘스트에 안 셈
             return true;
         }
 
@@ -540,6 +571,7 @@ namespace Terminus.Run
 
         public bool RemoveRelic(string relicRow)
         {
+            if (IsSealed(relicRow)) return false;   // 봉인 유물은 팔거나 잃지 않음 (사용자 결정 12-11)
             // 언리얼 TArray::Remove = 같은 값 전부 제거
             if (_runState.Relics.RemoveAll(r => r == relicRow) == 0) return false;
 
@@ -552,7 +584,7 @@ namespace Terminus.Run
         public bool SwapRelic(string oldRelic, string newRelic)
         {
             int index = _runState.Relics.IndexOf(oldRelic);
-            if (index < 0 || oldRelic == newRelic) return false;
+            if (index < 0 || oldRelic == newRelic || IsSealed(oldRelic)) return false;
 
             _runState.Relics.RemoveAt(index);
             if (!GainRelic(newRelic))

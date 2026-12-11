@@ -111,7 +111,7 @@ namespace Terminus.Dungeon
             var ps = p.Run;
             var relic = GameData.FindRelicRow(relicRow);
             if (relic == null || !ps.RunState.Relics.Contains(relicRow)) return;
-            if (relic.RelicTier == RelicTier.Basic || !relic.CanSellInShop())
+            if (relic.RelicTier == RelicTier.Basic || !relic.CanSellInShop() || ps.IsSealed(relicRow))
             {
                 SendShop(p, "이 유물은 팔 수 없습니다.");
                 return;

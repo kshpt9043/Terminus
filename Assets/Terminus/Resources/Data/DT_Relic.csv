@@ -222,3 +222,7 @@ RLC_Monster_MEC03,응보 프로토콜,보호막이 있는 적을 공격하면 �
 RLC_Monster_MEC04,공장의 불씨,전투 시작 시 아군의 방어를 2 증가시킨다.,Basic,OnBattleStart,SolidAll,AllAllies,0,0,None,0,Solid,None,2,-1,-1,Monster,-1,230,426,
 RLC_Monster_MEC05,멈추지 않는 기관,"2턴마다 자신의 공격을 1 증가시킨다(용기, 누적).",Basic,OnTurnStart,BraveSelf,Self,0,0,None,0,Brave,2,1,-1,-1,Monster,-1,230,426,
 RLC_Monster_MEC06,만기 동조,함께 나온 메카가 쓰러지기 전까지 데미지를 1만 받는다. (아군 사망 시 해제),Basic,OnBattleStart,IndomitableSelfAllyDead,Self,0,0,None,0,Indomitable,None,0,-1,-1,Monster,-1,231,429,
+RLC_Quest_SealedChest,봉인된 재화 상자,의뢰인이 맡긴 상자. 퀘스트를 완료하면 봉인이 풀리며 던전 재화가 나온다.,Surface,OnBattleStart,ShieldSelf,Self,0,0,None,0,None,None,0,0,-1,Quest,-1,-1,0,
+RLC_Quest_Upgrade1,수련의 증표 I,봉인이 풀리면 보유한 픽업 스킬 중 무작위로 1회 +1강 강화한다,Surface,OnGainRelic,RandomUpgrade,Self,1,0,None,0,None,None,0,0,-1,Quest,-1,-1,0,
+RLC_Quest_Upgrade2,수련의 증표 II,봉인이 풀리면 보유한 픽업 스킬 중 무작위로 2회 +1강 강화한다,Mid,OnGainRelic,RandomUpgrade,Self,2,0,None,0,None,None,0,0,-1,Quest,-1,-1,0,
+RLC_Quest_Upgrade3,수련의 증표 III,봉인이 풀리면 보유한 픽업 스킬 중 무작위로 3회 +1강 강화한다,Deep,OnGainRelic,RandomUpgrade,Self,3,0,None,0,None,None,0,0,-1,Quest,-1,-1,0,

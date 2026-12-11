@@ -113,7 +113,7 @@ namespace Terminus.Dungeon
 
             foreach (var owned in p.RunState.Relics)
             {
-                if (SwapPool(p, owned, bHigherTier).Count > 0) result.Add(owned);
+                if (!p.IsSealed(owned) && SwapPool(p, owned, bHigherTier).Count > 0) result.Add(owned);
             }
             return result;
         }
@@ -127,7 +127,7 @@ namespace Terminus.Dungeon
             foreach (var owned in p.RunState.Relics)
             {
                 var relic = GameData.FindRelicRow(owned);
-                if (relic != null && IsSwappableTier(relic.RelicTier)) result.Add(owned);
+                if (relic != null && IsSwappableTier(relic.RelicTier) && !p.IsSealed(owned)) result.Add(owned);
             }
             return result;
         }

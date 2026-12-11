@@ -189,7 +189,7 @@ namespace Terminus.Dungeon
                 if (reward.RelicOffers.Contains(chosenRelic))
                 {
                     var discard = Ids.IsNone(replaceRelic) ? null : GameData.FindRelicRow(replaceRelic);
-                    if (discard != null && discard.RelicTier != RelicTier.Basic && Contains(p.Run.Relics, replaceRelic)
+                    if (discard != null && discard.RelicTier != RelicTier.Basic && Contains(p.Run.Relics, replaceRelic) && !p.Run.IsSealed(replaceRelic)
                         && p.Run.Relics.Count >= p.Run.GetRelicCapacity())
                     {
                         p.Run.RemoveRelic(replaceRelic);

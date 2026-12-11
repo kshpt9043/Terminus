@@ -58,6 +58,7 @@ h2 { margin: 0; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; text-wrap
 .mood, .bal { margin: 0; color: var(--muted); font-size: 14px; }
 .mood b, .bal b { color: var(--fg); font-weight: 500; margin-right: 6px; }
 .bal { padding: 10px 12px; border-left: 3px solid var(--pick); background: var(--panel); }
+.trait { border-left-color: var(--fg); }
 .keys { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
 .keys li { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--fg); }
 .jump { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -66,6 +67,15 @@ h2 { margin: 0; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; text-wrap
 section { padding-block: 26px 8px; border-bottom: 1px solid var(--line); }
 h3 { margin: 0 0 14px; font-size: 20px; }
 h3 small { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.quests { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.letter { background: #e9dfc7; color: #2b2418; border-radius: 4px; padding: 18px 20px; box-shadow: inset 0 0 40px rgba(120,90,40,.25); font-family: "Nanum Myeongjo", "Batang", serif; }
+.letter h4 { margin: 2px 0 10px; font-size: 18px; }
+.letter .qf { margin: 0; font-size: 12px; color: #7a6440; letter-spacing: .04em; }
+.letter .qb { margin: 0; line-height: 1.75; font-size: 14.5px; }
+.letter .qs { margin: 10px 0 12px; text-align: right; font-size: 13px; color: #5a4a30; }
+.letter dl { margin: 0; padding-top: 10px; border-top: 1px dashed #b3a07a; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font: 13px system-ui, sans-serif; }
+.letter dt { color: #7a6440; }
+.letter dd { margin: 0; }
 .mons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .mon { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; }
 .well { background: var(--well); background-image: linear-gradient(45deg, var(--check) 25%, transparent 25%, transparent 75%, var(--check) 75%), linear-gradient(45deg, var(--check) 25%, transparent 25%, transparent 75%, var(--check) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; display: flex; align-items: flex-end; justify-content: center; height: 210px; padding: 8px; }

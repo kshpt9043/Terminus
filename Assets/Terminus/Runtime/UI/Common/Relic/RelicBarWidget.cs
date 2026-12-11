@@ -70,15 +70,17 @@ namespace Terminus.UI.Common
         void OnPartyChanged()
         {
             var me = ClientState.Me;
-            SetRelics(me?.Run?.Relics ?? (IReadOnlyList<string>)Array.Empty<string>());
+            SetRelics(me?.Run?.Relics ?? (IReadOnlyList<string>)Array.Empty<string>(), me?.Run?.SealedRelics);
         }
 
         /// <summary>보여줄 유물 (DT_Relic 행 이름들). 같은 목록이면 다시 그리지 않음</summary>
-        public void SetRelics(IReadOnlyList<string> relics)
+        public void SetRelics(IReadOnlyList<string> relics, IList<string> sealedRelics = null)
         {
             relics ??= Array.Empty<string>();
-            if (_shownOnce && SameAsShown(relics)) return;
+            var sealedKey = sealedRelics == null ? "" : string.Join(";", sealedRelics);
+            if (_shownOnce && SameAsShown(relics) && sealedKey == _shownSealed) return;
             _shownOnce = true;
+            _shownSealed = sealedKey;
             _shown.Clear();
             for (int i = 0; i < relics.Count; ++i) _shown.Add(relics[i]);
 
@@ -100,10 +102,13 @@ namespace Terminus.UI.Common
                 slot.SetSlotSize(new Vector2(IconSize, IconSize));
                 slot.SlotIndex = i;
                 slot.SetRelic(relics[i]);
+                slot.SetUsable(sealedRelics == null || !sealedRelics.Contains(relics[i]));   // 봉인된 퀘스트 유물은 흐리게
                 slot.style.marginLeft = i == 0 ? 0f : Spacing;
                 _relicBox.Add(slot);
             }
         }
+
+        string _shownSealed = "";
 
         bool SameAsShown(IReadOnlyList<string> relics)
         {

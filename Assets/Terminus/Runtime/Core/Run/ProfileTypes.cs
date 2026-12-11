@@ -32,6 +32,11 @@ namespace Terminus.Run
         // 하드 모드에서 죽음: 창고에서 들고 간 시작 유물이 창고(도감)에서 지워짐 (사용자 결정 10-08)
         public List<string> LostStoredRelics = new List<string>();
 
+        // 퀘스트 보상 유물 중 보관 못 하고 무조건 팔리는 것 (그 퀘스트를 처음 깼거나 못 깸, 사용자 결정 12-11)
+        public List<string> ForcedSale = new List<string>();
+        // 이번 런에 깬 유물 보상 퀘스트 (정산 끝에 프로필 ClearedQuests 에 기록 -> 다음부터 그 퀘스트 유물은 보관 가능)
+        public List<string> ClearedQuests = new List<string>();
+
         // 추가 골드와 이유 (배신자 패배: 배신자 보스 유물 판매 분배 / 퀘스트 골드 보상)
         public int BonusGold = 0;
         public string BonusReason = "";
@@ -45,6 +50,8 @@ namespace Terminus.Run
             c.Relics = new List<string>(Relics);
             c.RelicGold = new List<int>(RelicGold);
             c.LostStoredRelics = new List<string>(LostStoredRelics);
+            c.ForcedSale = new List<string>(ForcedSale);
+            c.ClearedQuests = new List<string>(ClearedQuests);
             return c;
         }
     }
@@ -69,6 +76,9 @@ namespace Terminus.Run
         // 창고에 보관한 유물 (DT_Relic 행 이름). 정산에서 팔지 않고 '보유'를 고른 것
         // 도감처럼 개수 제한 없이 종류별로 하나씩. 던전에 들어갈 때 이 중 1개를 들고 갈 수 있음 (기획 UI 레퍼런스 > 게임 시작)
         public List<string> StoredRelics = new List<string>();
+
+        // 유물 보상을 받아 정산까지 마친 퀘스트 (DT_Quest 행). 두 번째부터 그 유물을 보관할 수 있음
+        public List<string> ClearedQuests = new List<string>();
 
         // 거점 강화 (직업마다). 연무장 스텟 / 훈련소 기본 스킬 단계
         public List<ClassUpgrades> Upgrades = new List<ClassUpgrades>();

@@ -1,102 +1,102 @@
-﻿RowName,QuestName,QuestDesc,Force,Theme,AppearanceWeight,bInjectSpecialRoom,SpecialRoomID,ConditionType,ConditionTargetID,ConditionValue,AcceptRewardType,AcceptRewardTargetID,AcceptRewardValue,ClearRewardType,ClearRewardTargetID,ClearRewardValue
-Q_SLI_001,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,마탑,슬라임 왕국,5,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
-Q_SLI_002,슬라임 왕국 조사,슬라임 왕국의 에이션트 슬라임을 발견 후 처치하세요.,마탑,슬라임 왕국,5,True,Room_AncientSlime,KillMonster,M_SLI_G03,1,None,None,0,GiveRelic,RLC_Surface_Q003,1
-Q_SLI_003,가디언 몬스터 조사 1,슬라임 왕국의 가디언 몬스터를 1마리 처치하세요.,마탑,슬라임 왕국,5,False,None,KillMonster,Guardian,1,None,None,0,UpgradeSkill,None,1
-Q_SLI_004,가디언 몬스터 조사 2,슬라임 왕국의 가디언 몬스터를 2마리 처치하세요.,마탑,슬라임 왕국,5,False,None,KillMonster,Guardian,2,None,None,0,UpgradeSkill,None,2
-Q_SLI_005,가디언 몬스터 조사 3,슬라임 왕국의 가디언 몬스터를 3마리 처치하세요.,마탑,슬라임 왕국,4,False,None,KillMonster,Guardian,3,None,None,0,UpgradeSkill,None,3
-Q_SLI_006,가디언 몬스터 조사 4,슬라임 왕국의 가디언 몬스터를 4마리 처치하세요.,마탑,슬라임 왕국,3,False,None,KillMonster,Guardian,4,None,None,0,GiveRelic,RLC_Surface_Q018,1
-Q_SLI_007,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,모험가 길드,슬라임 왕국,5,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
-Q_SLI_008,슬라임 왕국 생태 조사 1,최근 모험가들에게 큰 피해를 입히고 있는 라바 슬라임 4마리를 처치하세요.,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N03,4,None,None,0,GiveRelic,RLC_Surface_Q001,1
-Q_SLI_009,슬라임 왕국 생태 조사 2,최근 모험가들에게 큰 피해를 입히고 있는 아이스 슬라임 4마리를 처치하세요.,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N06,4,None,None,0,GiveRelic,RLC_Surface_Q002,1
-Q_SLI_010,슬라임 왕국 생태 조사 3,최근 모험가들에게 큰 피해를 입히고 있는 포이즌 슬라임 4마리를 처치하세요.,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N05,4,None,None,0,GiveRelic,RLC_Surface_Q005,1
-Q_SLI_011,슬라임 왕국 생태 조사 4,최근 모험가들에게 큰 피해를 입히고 있는 머드 슬라임 4마리를 처치하세요.,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N07,4,None,None,0,GiveRelic,RLC_Surface_Q006,1
-Q_SLI_012,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,테르미누스,슬라임 왕국,5,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
-Q_SLI_013,힐 슬라임 조사,다른 슬라임에게 체력 회복 스킬을 사용하는 힐 슬라임을 4마리 처치하세요.,테르미누스,슬라임 왕국,5,False,None,KillMonster,M_SLI_N02,4,None,None,0,GiveRelic,RLC_Surface_Q004,1
-Q_SLI_014,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,황실,슬라임 왕국,1,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
-Q_SLI_015,융합체 연구,3가지 속성이 융합된 퓨전 슬라임을 처치하고 핵을 회수하세요.,마탑,슬라임 왕국,4,False,None,KillMonster,M_SLI_B01,1,None,None,0,GiveRelic,RLC_Surface_Q007,1
-Q_SLI_016,산성 성소 정화,산성 점액으로 오염된 성소 방을 찾아 정화(클리어)하세요.,테르미누스,슬라임 왕국,4,True,Room_AcidShrine,CompleteSpecialRoom,Room_AcidShrine,1,None,None,0,GiveCurrency,DungeonGold,200
-Q_LAV_001,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,마탑,용암 지대,5,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveRelic,RLC_Surface_Q009,1
-Q_LAV_002,균열의 정령 조사,심층에서 유입된 약화된 이그니스를 처치하고 파편을 조사하세요.,마탑,용암 지대,4,False,None,KillMonster,M_LAV_B01,1,None,None,0,GiveRelic,RLC_Surface_Q010,1
-Q_LAV_003,마그마 골렘 핵 채취,특수 용암 동굴의 마그마 골렘을 발견 후 처치하세요.,마탑,용암 지대,5,True,Room_MagmaGolem,KillMonster,M_LAV_G01,1,None,None,0,GiveRelic,RLC_Surface_Q011,1
-Q_LAV_004,용암 가디언 조사 1,용암지대의 가디언 몬스터를 1마리 처치하세요.,마탑,용암 지대,5,False,None,KillMonster,Guardian,1,None,None,0,UpgradeSkill,None,1
-Q_LAV_005,용암 가디언 조사 2,용암지대의 가디언 몬스터를 2마리 처치하세요.,마탑,용암 지대,5,False,None,KillMonster,Guardian,2,None,None,0,UpgradeSkill,None,2
-Q_LAV_006,용암 가디언 조사 3,용암지대의 가디언 몬스터를 3마리 처치하세요.,마탑,용암 지대,4,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,DungeonGold,250
-Q_LAV_007,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,모험가 길드,용암 지대,5,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveRelic,RLC_Surface_Q009,1
-Q_LAV_008,용암지대 생태 조사 1,용암 웅덩이를 퍼뜨리는 마그마 임프 4마리를 처치하세요.,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N01,4,None,None,0,GiveRelic,RLC_Surface_Q012,1
-Q_LAV_009,용암지대 생태 조사 2,무리를 지어 습격하는 애쉬 하운드 4마리를 처치하세요.,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N02,4,None,None,0,GiveRelic,RLC_Surface_Q013,1
-Q_LAV_010,용암지대 생태 조사 3,날카로운 갑피와 독침을 지닌 옵시디언 스콜피온 4마리를 처치하세요.,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N06,4,None,None,0,GiveRelic,RLC_Surface_Q014,1
-Q_LAV_011,용암지대 생태 조사 4,단단한 등껍질을 가진 바살트 터틀 4마리를 처치하세요.,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N03,4,None,None,0,GiveCurrency,DungeonGold,180
-Q_LAV_012,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,테르미누스,용암 지대,5,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveRelic,RLC_Surface_Q009,1
-Q_LAV_013,재앙의 망령 정화,화산재 속에서 공포를 퍼뜨리는 애쉬 레이스를 처치하세요.,테르미누스,용암 지대,5,True,Room_AshAltar,KillMonster,M_LAV_G03,1,None,None,0,GiveRelic,RLC_Surface_Q015,1
-Q_LAV_014,부정한 가스 정화,유황 가스를 뿜어내는 설퍼 리자드 4마리를 처치하세요.,테르미누스,용암 지대,4,False,None,KillMonster,M_LAV_N05,4,None,None,0,GiveCurrency,DungeonGold,200
-Q_LAV_015,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,황실,용암 지대,2,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveCurrency,Gold,600
-Q_LIZ_001,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,마탑,리자드의 늪,5,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveRelic,RLC_Mid_Q001,1
-Q_LIZ_002,늪지대 주술 체계 분석,주술 의식장의 리자드맨 인도자를 발견 후 처치하세요.,마탑,리자드의 늪,5,True,Room_LizardRitual,KillMonster,M_LIZ_G04,1,None,None,0,GiveRelic,RLC_Mid_Q002,1
-Q_LIZ_003,늪지대 가디언 조사 1,리자드의 늪의 가디언 몬스터를 1마리 처치하세요.,마탑,리자드의 늪,5,False,None,KillMonster,Guardian,1,None,None,0,UpgradeSkill,None,1
-Q_LIZ_004,늪지대 가디언 조사 2,리자드의 늪의 가디언 몬스터를 2마리 처치하세요.,마탑,리자드의 늪,5,False,None,KillMonster,Guardian,2,None,None,0,UpgradeSkill,None,2
-Q_LIZ_005,늪지대 가디언 조사 3,리자드의 늪의 가디언 몬스터를 3마리 처치하세요.,마탑,리자드의 늪,4,False,None,KillMonster,Guardian,3,None,None,0,UpgradeSkill,None,3
-Q_LIZ_006,늪지대 유물 회수,리자드의 늪에서 유물을 1개 획득하여 마탑에 공유하세요.,마탑,리자드의 늪,4,False,None,AcquireRelic,Any,1,None,None,0,GiveCurrency,DungeonGold,250
-Q_LIZ_007,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,모험가 길드,리자드의 늪,5,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveRelic,RLC_Mid_Q001,1
-Q_LIZ_008,족장 토벌 의뢰,리자드 부족을 통솔하는 리자드맨 족장을 처치하세요.,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_B01,1,None,None,0,GiveRelic,RLC_Mid_Q003,1
-Q_LIZ_009,늪지대 생태 조사 1,모험가들을 포박하는 리자드맨 사냥꾼 4마리를 처치하세요.,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_N05,4,None,None,0,GiveRelic,RLC_Mid_Q004,1
-Q_LIZ_010,늪지대 생태 조사 2,날렵하게 활을 쏘는 리자드맨 정찰병 4마리를 처치하세요.,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_N06,4,None,None,0,GiveRelic,RLC_Mid_Q005,1
-Q_LIZ_011,늪지대 생태 조사 3,거대한 방패로 길을 막는 리자드맨 수호병 4마리를 처치하세요.,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_N07,4,None,None,0,GiveRelic,RLC_Mid_Q006,1
-Q_LIZ_012,암살자 수배령,모험가들을 암습하는 리자드맨 암살자를 처치하세요.,모험가 길드,리자드의 늪,4,True,Room_AssassinDen,KillMonster,M_LIZ_G02,1,None,None,0,GiveRelic,RLC_Mid_Q007,1
-Q_LIZ_013,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,테르미누스,리자드의 늪,5,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveRelic,RLC_Mid_Q001,1
-Q_LIZ_014,이단 주술사 처단,사악한 주술을 부리는 리자드맨 주술사 4마리를 처치하세요.,테르미누스,리자드의 늪,5,False,None,KillMonster,M_LIZ_N04,4,None,None,0,GiveRelic,RLC_Mid_Q008,1
-Q_LIZ_015,피의 토템 파괴,리자드의 늪에 세워진 주술 의식장을 찾아 정화(클리어)하세요.,테르미누스,리자드의 늪,4,True,Room_LizardRitual,CompleteSpecialRoom,Room_LizardRitual,1,None,None,0,GiveCurrency,DungeonGold,300
-Q_LIZ_016,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,황실,리자드의 늪,2,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveCurrency,Gold,1000
-Q_ELM_001,불의 정령왕 토벌,불의 정령왕 이프리트를 처치하고 코어를 확보하세요.,마탑,정령계,4,True,Room_Ifrit,KillMonster,M_ELM_B01,1,None,None,0,GiveRelic,RLC_Deep_Q001,1
-Q_ELM_002,물의 정령왕 토벌,물의 정령왕 나이아드를 처치하고 코어를 확보하세요.,마탑,정령계,4,True,Room_Naiad,KillMonster,M_ELM_B02,1,None,None,0,GiveRelic,RLC_Deep_Q002,1
-Q_ELM_003,바람의 정령왕 토벌,바람의 정령왕 실피드를 처치하고 코어를 확보하세요.,마탑,정령계,4,True,Room_Sylphid,KillMonster,M_ELM_B03,1,None,None,0,GiveRelic,RLC_Deep_Q003,1
-Q_ELM_004,땅의 정령왕 토벌,땅의 정령왕 오레아드를 처치하고 코어를 확보하세요.,마탑,정령계,4,True,Room_Oread,KillMonster,M_ELM_B04,1,None,None,0,GiveRelic,RLC_Deep_Q004,1
-Q_ELM_005,원소 융합 제단 조사,정령계 내부의 원소 제단 방을 발견하여 조사를 완료하세요.,마탑,정령계,5,True,Room_ElementalAltar,CompleteSpecialRoom,Room_ElementalAltar,1,None,None,0,GiveRelic,RLC_Deep_Q005,1
-Q_ELM_006,상급 정령 연구 1,정령계의 상급 정령(가디언)을 2마리 처치하세요.,마탑,정령계,5,False,None,KillMonster,Guardian,2,None,None,0,UpgradeSkill,None,2
-Q_ELM_007,상급 정령 연구 2,정령계의 상급 정령(가디언)을 3마리 처치하세요.,마탑,정령계,4,False,None,KillMonster,Guardian,3,None,None,0,UpgradeSkill,None,3
-Q_ELM_008,정령계 생태 조사 1,화염을 뿜어내는 샐러맨더 4마리를 처치하세요.,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N01,4,None,None,0,GiveRelic,RLC_Deep_Q006,1
-Q_ELM_009,정령계 생태 조사 2,돌풍을 일으키는 실프 4마리를 처치하세요.,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N03,4,None,None,0,GiveRelic,RLC_Deep_Q007,1
-Q_ELM_010,정령계 생태 조사 3,암석 피부를 지닌 노움 4마리를 처치하세요.,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N04,4,None,None,0,GiveRelic,RLC_Deep_Q008,1
-Q_ELM_011,정령계 생태 조사 4,혹한의 숨결을 내뿜는 프로스트 4마리를 처치하세요.,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N07,4,None,None,0,GiveCurrency,DungeonGold,350
-Q_ELM_012,상급 정령 수배령,폭풍을 부르는 상급 정령 진을 찾아 처치하세요.,모험가 길드,정령계,4,True,Room_StormCore,KillMonster,M_ELM_G03,1,None,None,0,GiveCurrency,DungeonGold,450
-Q_ELM_013,어둠의 침식 정화,과욕의 어둠을 퍼뜨리는 셰이드 4마리를 처치하세요.,테르미누스,정령계,5,False,None,KillMonster,M_ELM_N06,4,None,None,0,GiveRelic,RLC_Deep_Q009,1
-Q_ELM_014,거짓된 빛의 심판,눈부신 섬광으로 현혹하는 위스프 4마리를 처치하세요.,테르미누스,정령계,5,False,None,KillMonster,M_ELM_N05,4,None,None,0,GiveRelic,RLC_Deep_Q010,1
-Q_ELM_015,치유의 물 정화,생명의 물을 다루는 운디네 4마리를 처치하세요.,테르미누스,정령계,4,False,None,KillMonster,M_ELM_N02,4,None,None,0,GiveRelic,RLC_Deep_Q011,1
-Q_ELM_016,성스러운 유물 봉헌,정령계에서 유물을 2개 획득하여 교단에 증명하세요.,테르미누스,정령계,4,False,None,AcquireRelic,Any,2,None,None,0,GiveRelic,RLC_Deep_Q005,1
-Q_ELM_017,정령왕 제압 작전 1,심층의 위협인 불의 정령왕 이프리트를 처치하세요.,황실,정령계,2,False,None,KillMonster,M_ELM_B01,1,None,None,0,GiveCurrency,Gold,1500
-Q_ELM_018,정령왕 제압 작전 2,심층의 위협인 물의 정령왕 나이아드를 처치하세요.,황실,정령계,2,False,None,KillMonster,M_ELM_B02,1,None,None,0,GiveCurrency,Gold,1500
-Q_ELM_019,정령왕 제압 작전 3,심층의 위협인 바람의 정령왕 실피드를 처치하세요.,황실,정령계,2,False,None,KillMonster,M_ELM_B03,1,None,None,0,GiveCurrency,Gold,1500
-Q_ELM_020,정령왕 제압 작전 4,심층의 위협인 땅의 정령왕 오레아드를 처치하세요.,황실,정령계,2,False,None,KillMonster,M_ELM_B04,1,None,None,0,GiveCurrency,Gold,1500
-Q_S_001,던전 재화 조사 1,던전 내부에서 사용되는 던전 재화를 300개 모으세요.,황실,표층,5,False,None,EarnCurrency,DungeonGold,300,None,None,0,GiveCurrency,Gold,200
-Q_S_002,가디언 몬스터 조사 1,표층의 가디언 몬스터 2마리를 처치하세요.,황실,표층,5,False,None,KillMonster,Guardian,2,None,None,0,GiveCurrency,Gold,300
-Q_S_003,가디언 몬스터 조사 2,표층의 가디언 몬스터 3마리를 처치하세요.,황실,표층,5,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,Gold,500
-Q_S_004,가디언 몬스터 조사 3,표층의 가디언 몬스터 4마리를 처치하세요.,황실,표층,5,False,None,KillMonster,Guardian,4,None,None,0,GiveCurrency,Gold,700
-Q_S_005,가디언 몬스터 조사 4,표층의 가디언 몬스터 5마리를 처치하세요.,황실,표층,6,False,None,KillMonster,Guardian,5,None,None,0,GiveCurrency,Gold,1000
-Q_S_006,표층 개척 지원,표층의 끝인 2층에 도달하여 안전한 길을 확보하세요.,황실,표층,4,False,None,ReachFloor,2,1,GiveCurrency,DungeonGold,100,GiveCurrency,Gold,400
-Q_S_007,표층 강행군 1,표층의 한 층에서 몬스터 방에 4번 이상 입장하세요.,황실,표층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,4,None,None,0,GiveCurrency,Gold,250
-Q_S_008,표층 강행군 2,표층의 한 층에서 몬스터 방에 5번 이상 입장하세요.,황실,표층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,5,None,None,0,GiveCurrency,Gold,400
-Q_S_009,표층 완전 소탕,표층의 한 층에서 몬스터 방에 6번 이상 입장하세요.,황실,표층,4,False,None,EnterRoomInSingleFloor,MonsterRoom,6,None,None,0,GiveCurrency,Gold,650
-Q_S_010,표층 정예병 격파,표층의 한 층에서 가디언 방에 2번 이상 입장하세요.,황실,표층,4,False,None,EnterRoomInSingleFloor,GuardianRoom,2,None,None,0,GiveCurrency,DungeonGold,200
-Q_M_001,중층 재화 회수,중층에서 유통되는 던전 재화를 500개 모으세요.,황실,중층,5,False,None,EarnCurrency,DungeonGold,500,None,None,0,GiveCurrency,Gold,400
-Q_M_002,중층 가디언 토벌 1,중층의 가디언 몬스터 2마리를 처치하세요.,황실,중층,5,False,None,KillMonster,Guardian,2,None,None,0,GiveCurrency,Gold,500
-Q_M_003,중층 가디언 토벌 2,중층의 가디언 몬스터 3마리를 처치하세요.,황실,중층,5,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,Gold,800
-Q_M_004,중층 가디언 토벌 3,중층의 가디언 몬스터 4마리를 처치하세요.,황실,중층,4,False,None,KillMonster,Guardian,4,None,None,0,GiveCurrency,Gold,1200
-Q_M_005,중층 보급품 조달,중층 4층까지 진격로를 확보하세요. (군자금 선지급),황실,중층,4,False,None,ReachFloor,4,1,GiveCurrency,DungeonGold,150,GiveCurrency,Gold,700
-Q_M_006,황실 유물 회수령,중층 탐색 중 유물을 2개 획득하여 보고하세요.,황실,중층,4,False,None,AcquireRelic,Any,2,None,None,0,GiveCurrency,DungeonGold,300
-Q_M_007,중층 강행군 1,중층의 한 층에서 몬스터 방에 4번 이상 입장하세요.,황실,중층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,4,None,None,0,GiveCurrency,Gold,450
-Q_M_008,중층 강행군 2,중층의 한 층에서 몬스터 방에 5번 이상 입장하세요.,황실,중층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,5,None,None,0,GiveCurrency,Gold,750
-Q_M_009,중층 완전 소탕,중층의 한 층에서 몬스터 방에 6번 이상 입장하세요.,황실,중층,4,False,None,EnterRoomInSingleFloor,MonsterRoom,6,None,None,0,GiveCurrency,Gold,1100
-Q_M_010,중층 정예병 격파,중층의 한 층에서 가디언 방에 2번 이상 입장하세요.,황실,중층,4,False,None,EnterRoomInSingleFloor,GuardianRoom,2,None,None,0,GiveCurrency,DungeonGold,350
-Q_M_011,권갑의 한계 돌파,중층의 가디언 몬스터 3마리를 처치하여 투기를 증명하고 파쇄의 권갑을 천파의 신권으로 각성시키세요.,모험가 길드,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Fighter_002,1
-Q_M_012,마도 엔진 출력 개조,중층의 가디언 몬스터 3마리를 처치하고 고출력 코어를 회수하여 마도 엔진을 과충전 마도 엔진으로 개조하세요.,마탑,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Engineer_002,1
-Q_M_013,성물의 축성 의식,중층의 가디언 몬스터 3마리를 정화하여 신성력을 입증하고 빛의 석상을 자애로운 빛의 석상으로 축성하세요.,테르미누스,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Paladin_002,1
-Q_M_014,무영 비전 전수,중층의 가디언 몬스터 3마리를 암살하여 실력을 증명하고 체술 교본을 무영 체술 비전서로 완성하세요.,모험가 길드,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Assassin_002,1
-Q_D_001,심층 재화 회수,심층에서 유통되는 던전 재화를 800개 모으세요.,황실,심층,5,False,None,EarnCurrency,DungeonGold,800,None,None,0,GiveCurrency,Gold,800
-Q_D_002,심층 가디언 토벌 1,심층의 가디언 몬스터 2마리를 처치하세요.,황실,심층,5,False,None,KillMonster,Guardian,2,None,None,0,GiveCurrency,Gold,900
-Q_D_003,심층 가디언 토벌 2,심층의 가디언 몬스터 3마리를 처치하세요.,황실,심층,5,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,Gold,1400
-Q_D_004,심층 가디언 토벌 3,심층의 가디언 몬스터 4마리를 처치하세요.,황실,심층,4,False,None,KillMonster,Guardian,4,None,None,0,GiveCurrency,Gold,2000
-Q_D_005,심층 최심부 개척,심층의 끝인 6층에 도달하세요. (특수 군자금 선지급),황실,심층,4,False,None,ReachFloor,6,1,GiveCurrency,DungeonGold,250,GiveCurrency,Gold,1500
-Q_D_006,심층 고대 유물 확보,심층에서 유물을 3개 획득하여 황실에 증명하세요.,황실,심층,4,False,None,AcquireRelic,Any,3,None,None,0,GiveCurrency,DungeonGold,500
-Q_D_007,심층 강행군 1,심층의 한 층에서 몬스터 방에 4번 이상 입장하세요.,황실,심층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,4,None,None,0,GiveCurrency,Gold,800
-Q_D_008,심층 강행군 2,심층의 한 층에서 몬스터 방에 5번 이상 입장하세요.,황실,심층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,5,None,None,0,GiveCurrency,Gold,1300
-Q_D_009,심층 완전 소탕,심층의 한 층에서 몬스터 방에 6번 이상 입장하세요.,황실,심층,4,False,None,EnterRoomInSingleFloor,MonsterRoom,6,None,None,0,GiveCurrency,Gold,2000
-Q_D_010,심층 정예병 격파,심층의 한 층에서 가디언 방에 2번 이상 입장하세요.,황실,심층,4,False,None,EnterRoomInSingleFloor,GuardianRoom,2,None,None,0,GiveCurrency,DungeonGold,500
+﻿RowName,QuestName,QuestDesc,QuestStory,Force,Theme,AppearanceWeight,bInjectSpecialRoom,SpecialRoomID,ConditionType,ConditionTargetID,ConditionValue,AcceptRewardType,AcceptRewardTargetID,AcceptRewardValue,ClearRewardType,ClearRewardTargetID,ClearRewardValue
+Q_SLI_001,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,2층 성 안에는 슬라임 킹이 가디언을 앞세운 채 버티고 있다고 합니다. 가디언이 곁에 있는 동안에는 어떤 공격도 제대로 들어가지 않는다더군요. 왕을 쓰러뜨려 그 이유를 밝혀 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,5,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
+Q_SLI_002,슬라임 왕국 조사,슬라임 왕국의 에이션트 슬라임을 발견 후 처치하세요.,고대부터 살아남은 슬라임이 쓰러져도 몇 번이고 다시 일어난다는 보고가 있습니다. 그 슬라임이 있는 퀘스트 특수 방을 지도에 표시해 두었습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,5,True,Room_AncientSlime,KillMonster,M_SLI_G03,1,None,None,0,GiveRelic,RLC_Surface_Q003,1
+Q_SLI_003,가디언 몬스터 조사 1,슬라임 왕국의 가디언 몬스터를 1마리 처치하세요.,슬라임 왕국의 가디언들은 일반 슬라임과 체질부터 다릅니다. 표본 삼아 한 마리만 쓰러뜨리고 싸운 기록을 보내 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,5,False,None,KillMonster,Guardian,1,None,None,0,GiveRelic,RLC_Quest_Upgrade1,1
+Q_SLI_004,가디언 몬스터 조사 2,슬라임 왕국의 가디언 몬스터를 2마리 처치하세요.,지난번 기록으로는 가디언의 체질을 다 설명할 수 없었습니다. 가디언 두 마리를 더 부탁드립니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,5,False,None,KillMonster,Guardian,2,None,None,0,GiveRelic,RLC_Quest_Upgrade2,1
+Q_SLI_005,가디언 몬스터 조사 3,슬라임 왕국의 가디언 몬스터를 3마리 처치하세요.,가디언마다 버티는 방식이 제각각입니다. 세 마리의 기록이 모이면 공통점을 찾을 수 있을 것 같습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Quest_Upgrade3,1
+Q_SLI_006,가디언 몬스터 조사 4,슬라임 왕국의 가디언 몬스터를 4마리 처치하세요.,슬라임 왕국 가디언 연구의 마지막 단계입니다. 네 마리의 기록을 모아 주시면 연구를 마무리할 수 있습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,3,False,None,KillMonster,Guardian,4,None,None,0,GiveRelic,RLC_Surface_Q018,1
+Q_SLI_007,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,모험가들 사이에서 슬라임 킹을 쓰러뜨리면 이름을 날린다는 말이 돌고 있습니다. 길드가 그 소문을 사실로 만들어 줄 사람을 찾고 있습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,슬라임 왕국,5,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
+Q_SLI_008,슬라임 왕국 생태 조사 1,최근 모험가들에게 큰 피해를 입히고 있는 라바 슬라임 4마리를 처치하세요.,라바 슬라임에게 방어구가 녹아내려 돌아온 모험가가 이번 주에만 셋입니다. 놈들 수를 조금만 줄여 주십시오. 넷이면 됩니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N03,4,None,None,0,GiveRelic,RLC_Surface_Q001,1
+Q_SLI_009,슬라임 왕국 생태 조사 2,최근 모험가들에게 큰 피해를 입히고 있는 아이스 슬라임 4마리를 처치하세요.,아이스 슬라임의 냉기에 손이 굳어 무기를 놓친 모험가들이 늘고 있습니다. 넷만 쓰러뜨려 길을 터 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N06,4,None,None,0,GiveRelic,RLC_Surface_Q002,1
+Q_SLI_010,슬라임 왕국 생태 조사 3,최근 모험가들에게 큰 피해를 입히고 있는 포이즌 슬라임 4마리를 처치하세요.,포이즌 슬라임에게 당한 모험가들이 휴식터에서 며칠째 일어나지 못하고 있습니다. 넷을 쓰러뜨려 주시면 길드가 보답하겠습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N05,4,None,None,0,GiveRelic,RLC_Surface_Q005,1
+Q_SLI_011,슬라임 왕국 생태 조사 4,최근 모험가들에게 큰 피해를 입히고 있는 머드 슬라임 4마리를 처치하세요.,머드 슬라임은 맞을수록 진흙을 덮어써 더 단단해집니다. 길드 신참들이 번번이 지쳐서 돌아옵니다. 넷만 정리해 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,슬라임 왕국,4,False,None,KillMonster,M_SLI_N07,4,None,None,0,GiveRelic,RLC_Surface_Q006,1
+Q_SLI_012,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,슬라임 킹이 세운 왕국은 신이 허락한 질서가 아닙니다. 교단은 그 왕관을 내려놓게 할 사람을 찾고 있습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,슬라임 왕국,5,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
+Q_SLI_013,힐 슬라임 조사,다른 슬라임에게 체력 회복 스킬을 사용하는 힐 슬라임을 4마리 처치하세요.,쓰러뜨린 슬라임을 힐 슬라임이 다시 일으켜 세운다고 들었습니다. 생명을 함부로 되돌리는 일은 교단이 허락할 수 없습니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,슬라임 왕국,5,False,None,KillMonster,M_SLI_N02,4,None,None,0,GiveRelic,RLC_Surface_Q004,1
+Q_SLI_014,슬라임 학살자,슬라임 왕국의 지배자인 슬라임 킹을 처치하세요.,칙령. 표층 2층에 스스로 왕을 칭하는 슬라임이 있다는 보고가 올라왔다. 제국 아래 다른 왕은 없다. 황실이 내리는 유물을 지니고 가 그 왕을 쓰러뜨려라. 왕의 힘이 유물에 깃들 것이다.\n— 황실 원정 사령부,황실,슬라임 왕국,1,False,None,KillMonster,M_SLI_B02,1,None,None,0,GiveRelic,RLC_Surface_Q008,1
+Q_SLI_015,융합체 연구,3가지 속성이 융합된 퓨전 슬라임을 처치하고 핵을 회수하세요.,라바와 포이즌과 아이스 슬라임이 하나로 합쳐진 슬라임이 1층에서 목격되었습니다. 세 속성이 어떻게 한 몸에 섞였는지 마탑은 알아야 합니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,슬라임 왕국,4,False,None,KillMonster,M_SLI_B01,1,None,None,0,GiveRelic,RLC_Surface_Q007,1
+Q_SLI_016,산성 성소 정화,산성 점액으로 오염된 성소 방을 찾아 정화(클리어)하세요.,산성 점액이 흘러넘쳐 기도를 올릴 수 없게 된 방이 있습니다. 지도에 표시한 그 방을 정화해 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 테르미누스 교단 사제 엘린,테르미누스,슬라임 왕국,4,True,Room_AcidShrine,CompleteSpecialRoom,Room_AcidShrine,1,None,None,0,GiveCurrency,DungeonGold,200
+Q_LAV_001,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,1층 협곡을 지키는 볼카누스가 움직일 때마다 용암의 흐름이 바뀐다고 합니다. 그 거인의 힘이 어디서 오는지 알고 싶습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,용암 지대,5,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveRelic,RLC_Surface_Q009,1
+Q_LAV_002,균열의 정령 조사,심층에서 유입된 약화된 이그니스를 처치하고 파편을 조사하세요.,정령계에서 쫓겨난 이그니스가 2층 샐러맨더 신전에 숨어 있다는 보고가 있습니다. 힘을 잃었다지만 상급 정령은 상급 정령입니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,용암 지대,4,False,None,KillMonster,M_LAV_B01,1,None,None,0,GiveRelic,RLC_Surface_Q010,1
+Q_LAV_003,마그마 골렘 핵 채취,특수 용암 동굴의 마그마 골렘을 발견 후 처치하세요.,용암 속에서 굳어 생겨난 골렘이 있는 방을 찾았습니다. 그 몸을 이루는 핵은 마탑에서도 처음 보는 물질일지 모릅니다. 지도에 표시한 퀘스트 특수 방으로 가 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,용암 지대,5,True,Room_MagmaGolem,KillMonster,M_LAV_G01,1,None,None,0,GiveRelic,RLC_Surface_Q011,1
+Q_LAV_004,용암 가디언 조사 1,용암지대의 가디언 몬스터를 1마리 처치하세요.,용암 지대의 가디언은 열기 속에서도 지치지 않습니다. 한 마리를 쓰러뜨리고 싸운 기록을 보내 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,용암 지대,5,False,None,KillMonster,Guardian,1,None,None,0,GiveRelic,RLC_Quest_Upgrade1,1
+Q_LAV_005,용암 가디언 조사 2,용암지대의 가디언 몬스터를 2마리 처치하세요.,가디언마다 열을 다루는 방식이 다릅니다. 두 마리의 기록을 더 부탁드립니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,용암 지대,5,False,None,KillMonster,Guardian,2,None,None,0,GiveRelic,RLC_Quest_Upgrade2,1
+Q_LAV_006,용암 가디언 조사 3,용암지대의 가디언 몬스터를 3마리 처치하세요.,용암 지대 가디언 연구를 마무리하려 합니다. 세 마리의 기록을 모아 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 마탑 연구원 베르나,마탑,용암 지대,4,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,DungeonGold,250
+Q_LAV_007,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,볼카누스를 쓰러뜨렸다는 모험가는 아직 한 명도 없습니다. 길드의 첫 번째 이름이 되어 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,용암 지대,5,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveRelic,RLC_Surface_Q009,1
+Q_LAV_008,용암지대 생태 조사 1,용암 웅덩이를 퍼뜨리는 마그마 임프 4마리를 처치하세요.,마그마 임프들이 지나간 자리마다 용암이 고여 다음 모험가들이 발을 디딜 곳이 없습니다. 넷만 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N01,4,None,None,0,GiveRelic,RLC_Surface_Q012,1
+Q_LAV_009,용암지대 생태 조사 2,무리를 지어 습격하는 애쉬 하운드 4마리를 처치하세요.,애쉬 하운드는 무리를 지어 쫓아옵니다. 혼자 남은 모험가가 먼저 당합니다. 넷을 쓰러뜨려 무리를 흩어 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N02,4,None,None,0,GiveRelic,RLC_Surface_Q013,1
+Q_LAV_010,용암지대 생태 조사 3,날카로운 갑피와 독침을 지닌 옵시디언 스콜피온 4마리를 처치하세요.,옵시디언 스콜피온의 갑피는 웬만한 무기로는 흠집도 나지 않습니다. 넷을 쓰러뜨려 길드에 증명해 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N06,4,None,None,0,GiveRelic,RLC_Surface_Q014,1
+Q_LAV_011,용암지대 생태 조사 4,단단한 등껍질을 가진 바살트 터틀 4마리를 처치하세요.,바살트 터틀이 길목을 막고 꿈쩍도 하지 않는다는 불평이 끊이지 않습니다. 넷만 치워 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 모험가 길드 담당관 하든,모험가 길드,용암 지대,4,False,None,KillMonster,M_LAV_N03,4,None,None,0,GiveCurrency,DungeonGold,180
+Q_LAV_012,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,교단은 용암 지대를 다스리는 거인을 거짓 신으로 정했습니다. 볼카누스를 쓰러뜨려 그것이 신이 아님을 보여 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,용암 지대,5,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveRelic,RLC_Surface_Q009,1
+Q_LAV_013,재앙의 망령 정화,화산재 속에서 공포를 퍼뜨리는 애쉬 레이스를 처치하세요.,화산재가 쌓인 제단에서 애쉬 레이스가 공포를 퍼뜨리고 있습니다. 지도에 표시한 그 방으로 가 망령을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,용암 지대,5,True,Room_AshAltar,KillMonster,M_LAV_G03,1,None,None,0,GiveRelic,RLC_Surface_Q015,1
+Q_LAV_014,부정한 가스 정화,유황 가스를 뿜어내는 설퍼 리자드 4마리를 처치하세요.,설퍼 리자드가 뿜는 유황 가스에 순례자들이 쓰러지고 있습니다. 넷을 쓰러뜨려 공기를 맑게 해 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 테르미누스 교단 사제 엘린,테르미누스,용암 지대,4,False,None,KillMonster,M_LAV_N05,4,None,None,0,GiveCurrency,DungeonGold,200
+Q_LAV_015,화산의 지배자 토벌,용암지대의 군주 볼카누스를 처치하세요.,칙령. 표층 용암 지대의 볼카누스가 제국 원정의 길을 막고 있다. 그 거인을 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,용암 지대,2,False,None,KillMonster,M_LAV_B02,1,None,None,0,GiveCurrency,Gold,600
+Q_LIZ_001,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,흩어졌던 리자드 부족을 다시 하나로 묶은 것이 리자드 킹이라고 합니다. 왕이 쓰러지면 부족들도 다시 흩어질 겁니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,리자드의 늪,5,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveRelic,RLC_Mid_Q001,1
+Q_LIZ_002,늪지대 주술 체계 분석,주술 의식장의 리자드맨 인도자를 발견 후 처치하세요.,리자드맨 인도자가 주술 의식을 치르는 방을 찾았습니다. 그 주술이 무리 전체를 어떻게 강하게 만드는지 알아야 합니다. 지도에 표시한 퀘스트 특수 방으로 가 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,리자드의 늪,5,True,Room_LizardRitual,KillMonster,M_LIZ_G04,1,None,None,0,GiveRelic,RLC_Mid_Q002,1
+Q_LIZ_003,늪지대 가디언 조사 1,리자드의 늪의 가디언 몬스터를 1마리 처치하세요.,리자드의 늪 가디언들은 무기마다 싸우는 방식이 뚜렷합니다. 한 마리를 쓰러뜨리고 기록을 보내 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,리자드의 늪,5,False,None,KillMonster,Guardian,1,None,None,0,GiveRelic,RLC_Quest_Upgrade1,1
+Q_LIZ_004,늪지대 가디언 조사 2,리자드의 늪의 가디언 몬스터를 2마리 처치하세요.,지난 기록으로는 무기별 연계를 다 파악하지 못했습니다. 가디언 두 마리를 더 부탁드립니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,리자드의 늪,5,False,None,KillMonster,Guardian,2,None,None,0,GiveRelic,RLC_Quest_Upgrade2,1
+Q_LIZ_005,늪지대 가디언 조사 3,리자드의 늪의 가디언 몬스터를 3마리 처치하세요.,세 마리의 기록이 모이면 리자드맨의 전투 방식을 정리할 수 있을 것 같습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,리자드의 늪,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Quest_Upgrade3,1
+Q_LIZ_006,늪지대 유물 회수,리자드의 늪에서 유물을 1개 획득하여 마탑에 공유하세요.,늪에 잠긴 리자드 왕국 유적에는 오래된 유물이 남아 있을지 모릅니다. 하나만 찾아 마탑과 나눠 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 마탑 연구원 베르나,마탑,리자드의 늪,4,False,None,AcquireRelic,Any,1,None,None,0,GiveCurrency,DungeonGold,250
+Q_LIZ_007,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,리자드 킹이 다시 부족을 모으면서 늪을 지나는 모험가들의 피해가 크게 늘었습니다. 길드는 왕을 쓰러뜨릴 사람을 찾고 있습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,리자드의 늪,5,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveRelic,RLC_Mid_Q001,1
+Q_LIZ_008,족장 토벌 의뢰,리자드 부족을 통솔하는 리자드맨 족장을 처치하세요.,리자드맨 족장은 언제나 부하들을 거느리고 나타납니다. 족장만 쓰러뜨리면 무리는 흩어질 겁니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_B01,1,None,None,0,GiveRelic,RLC_Mid_Q003,1
+Q_LIZ_009,늪지대 생태 조사 1,모험가들을 포박하는 리자드맨 사냥꾼 4마리를 처치하세요.,리자드맨 사냥꾼의 그물에 걸려 꼼짝 못 하다 당한 모험가가 많습니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_N05,4,None,None,0,GiveRelic,RLC_Mid_Q004,1
+Q_LIZ_010,늪지대 생태 조사 2,날렵하게 활을 쏘는 리자드맨 정찰병 4마리를 처치하세요.,리자드맨 정찰병은 날렵해서 화살 한 발 맞히기도 어렵습니다. 넷을 쓰러뜨려 길을 열어 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_N06,4,None,None,0,GiveRelic,RLC_Mid_Q005,1
+Q_LIZ_011,늪지대 생태 조사 3,거대한 방패로 길을 막는 리자드맨 수호병 4마리를 처치하세요.,커다란 방패를 든 리자드맨 수호병이 길목마다 서 있습니다. 넷만 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,리자드의 늪,4,False,None,KillMonster,M_LIZ_N07,4,None,None,0,GiveRelic,RLC_Mid_Q006,1
+Q_LIZ_012,암살자 수배령,모험가들을 암습하는 리자드맨 암살자를 처치하세요.,수배. 대상: 리자드맨 암살자. 혼자 쉬는 모험가를 노린다. 3층의 특수 방에서 마지막으로 목격되어 지도에 표시해 두었다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,리자드의 늪,4,True,Room_AssassinDen,KillMonster,M_LIZ_G02,1,None,None,0,GiveRelic,RLC_Mid_Q007,1
+Q_LIZ_013,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,리자드 킹은 늪의 짐승들에게 거짓 신앙을 심었습니다. 교단은 그 왕을 쓰러뜨릴 사람을 찾고 있습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,리자드의 늪,5,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveRelic,RLC_Mid_Q001,1
+Q_LIZ_014,이단 주술사 처단,사악한 주술을 부리는 리자드맨 주술사 4마리를 처치하세요.,리자드맨 주술사들이 늪에서 사악한 주술을 퍼뜨리고 있습니다. 넷을 쓰러뜨려 그 목소리를 멈춰 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,리자드의 늪,5,False,None,KillMonster,M_LIZ_N04,4,None,None,0,GiveRelic,RLC_Mid_Q008,1
+Q_LIZ_015,피의 토템 파괴,리자드의 늪에 세워진 주술 의식장을 찾아 정화(클리어)하세요.,피로 세운 토템이 늪의 주술 의식장에 서 있습니다. 지도에 표시한 그 방을 정화해 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 테르미누스 교단 사제 엘린,테르미누스,리자드의 늪,4,True,Room_LizardRitual,CompleteSpecialRoom,Room_LizardRitual,1,None,None,0,GiveCurrency,DungeonGold,300
+Q_LIZ_016,리자드 왕권 찬탈,리자드의 부흥을 이끈 리자드 킹을 처치하세요.,칙령. 중층 리자드의 늪에 스스로 왕을 칭하는 자가 있다. 제국 아래 다른 왕은 없다. 그 왕을 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,리자드의 늪,2,False,None,KillMonster,M_LIZ_B02,1,None,None,0,GiveCurrency,Gold,1000
+Q_ELM_001,불의 정령왕 토벌,불의 정령왕 이프리트를 처치하고 코어를 확보하세요.,불의 정령왕 이프리트가 있는 방을 찾았습니다. 정령왕의 코어는 마탑이 수백 년 동안 찾아 온 것입니다. 지도에 표시한 퀘스트 특수 방으로 가 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,4,True,Room_Ifrit,KillMonster,M_ELM_B01,1,None,None,0,GiveRelic,RLC_Deep_Q001,1
+Q_ELM_002,물의 정령왕 토벌,물의 정령왕 나이아드를 처치하고 코어를 확보하세요.,물의 정령왕 나이아드가 있는 방을 찾았습니다. 쓰러뜨리는 동안에도 스스로를 치유한다니 서두르셔야 할 겁니다. 지도에 표시한 퀘스트 특수 방으로 가 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,4,True,Room_Naiad,KillMonster,M_ELM_B02,1,None,None,0,GiveRelic,RLC_Deep_Q002,1
+Q_ELM_003,바람의 정령왕 토벌,바람의 정령왕 실피드를 처치하고 코어를 확보하세요.,바람의 정령왕 실피드가 있는 방을 찾았습니다. 눈으로 좇기 어려울 만큼 빠르게 몰아친다고 합니다. 지도에 표시한 퀘스트 특수 방으로 가 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,4,True,Room_Sylphid,KillMonster,M_ELM_B03,1,None,None,0,GiveRelic,RLC_Deep_Q003,1
+Q_ELM_004,땅의 정령왕 토벌,땅의 정령왕 오레아드를 처치하고 코어를 확보하세요.,땅의 정령왕 오레아드가 있는 방을 찾았습니다. 공격하는 순간에도 몸을 단단히 굳힌다고 합니다. 지도에 표시한 퀘스트 특수 방으로 가 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,4,True,Room_Oread,KillMonster,M_ELM_B04,1,None,None,0,GiveRelic,RLC_Deep_Q004,1
+Q_ELM_005,원소 융합 제단 조사,정령계 내부의 원소 제단 방을 발견하여 조사를 완료하세요.,여러 원소가 한데 모이는 제단이 6층에서 발견되었습니다. 그 방을 지키는 정령을 쓰러뜨리고 제단을 조사해 주십시오. 지도에 표시해 두었습니다. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,5,True,Room_ElementalAltar,CompleteSpecialRoom,Room_ElementalAltar,1,None,None,0,GiveRelic,RLC_Deep_Q005,1
+Q_ELM_006,상급 정령 연구 1,정령계의 상급 정령(가디언)을 2마리 처치하세요.,상급 정령은 같은 원소의 하급 정령과 함께 다닙니다. 상급 정령 두 기를 쓰러뜨리고 기록을 보내 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,5,False,None,KillMonster,Guardian,2,None,None,0,GiveRelic,RLC_Quest_Upgrade2,1
+Q_ELM_007,상급 정령 연구 2,정령계의 상급 정령(가디언)을 3마리 처치하세요.,상급 정령 연구의 마지막 단계입니다. 세 기의 기록을 모아 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,정령계,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Quest_Upgrade3,1
+Q_ELM_008,정령계 생태 조사 1,화염을 뿜어내는 샐러맨더 4마리를 처치하세요.,샐러맨더가 뿜는 화염에 모험가들의 방어가 녹아내립니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N01,4,None,None,0,GiveRelic,RLC_Deep_Q006,1
+Q_ELM_009,정령계 생태 조사 2,돌풍을 일으키는 실프 4마리를 처치하세요.,실프가 일으키는 돌풍에 모험가들이 낭떠러지로 밀려나고 있습니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N03,4,None,None,0,GiveRelic,RLC_Deep_Q007,1
+Q_ELM_010,정령계 생태 조사 3,암석 피부를 지닌 노움 4마리를 처치하세요.,노움의 바위 피부에 무기가 튕겨 나온다는 불평이 많습니다. 넷을 쓰러뜨려 길드에 증명해 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N04,4,None,None,0,GiveRelic,RLC_Deep_Q008,1
+Q_ELM_011,정령계 생태 조사 4,혹한의 숨결을 내뿜는 프로스트 4마리를 처치하세요.,프로스트의 숨결에 몸이 굳어 힘을 쓰지 못하는 모험가들이 늘고 있습니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 모험가 길드 담당관 하든,모험가 길드,정령계,4,False,None,KillMonster,M_ELM_N07,4,None,None,0,GiveCurrency,DungeonGold,350
+Q_ELM_012,상급 정령 수배령,폭풍을 부르는 상급 정령 진을 찾아 처치하세요.,수배. 대상: 상급 정령 진. 폭풍을 부르며 모험가들을 겁에 질리게 한다. 5층의 특수 방에서 목격되어 지도에 표시해 두었다. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 모험가 길드 담당관 하든,모험가 길드,정령계,4,True,Room_StormCore,KillMonster,M_ELM_G03,1,None,None,0,GiveCurrency,DungeonGold,450
+Q_ELM_013,어둠의 침식 정화,과욕의 어둠을 퍼뜨리는 셰이드 4마리를 처치하세요.,셰이드가 퍼뜨리는 어둠은 사람의 욕심을 부풀립니다. 교단은 그 어둠을 거둘 사람을 찾고 있습니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,정령계,5,False,None,KillMonster,M_ELM_N06,4,None,None,0,GiveRelic,RLC_Deep_Q009,1
+Q_ELM_014,거짓된 빛의 심판,눈부신 섬광으로 현혹하는 위스프 4마리를 처치하세요.,위스프의 빛은 신의 빛이 아닙니다. 그 섬광에 눈이 먼 순례자들이 길을 잃고 있습니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,정령계,5,False,None,KillMonster,M_ELM_N05,4,None,None,0,GiveRelic,RLC_Deep_Q010,1
+Q_ELM_015,치유의 물 정화,생명의 물을 다루는 운디네 4마리를 처치하세요.,운디네가 다루는 물은 생명을 함부로 되돌립니다. 그것은 신만이 하실 수 있는 일입니다. 넷을 쓰러뜨려 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,정령계,4,False,None,KillMonster,M_ELM_N02,4,None,None,0,GiveRelic,RLC_Deep_Q011,1
+Q_ELM_016,성스러운 유물 봉헌,정령계에서 유물을 2개 획득하여 교단에 증명하세요.,정령계에서 나온 유물에는 신의 손길이 닿아 있을지 모릅니다. 두 점을 찾아 교단에 봉헌해 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,정령계,4,False,None,AcquireRelic,Any,2,None,None,0,GiveRelic,RLC_Deep_Q005,1
+Q_ELM_017,정령왕 제압 작전 1,심층의 위협인 불의 정령왕 이프리트를 처치하세요.,칙령. 심층의 불의 정령왕 이프리트가 제국의 위협으로 지목되었다. 그 정령왕을 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,정령계,2,False,None,KillMonster,M_ELM_B01,1,None,None,0,GiveCurrency,Gold,1500
+Q_ELM_018,정령왕 제압 작전 2,심층의 위협인 물의 정령왕 나이아드를 처치하세요.,칙령. 심층의 물의 정령왕 나이아드가 제국의 위협으로 지목되었다. 그 정령왕을 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,정령계,2,False,None,KillMonster,M_ELM_B02,1,None,None,0,GiveCurrency,Gold,1500
+Q_ELM_019,정령왕 제압 작전 3,심층의 위협인 바람의 정령왕 실피드를 처치하세요.,칙령. 심층의 바람의 정령왕 실피드가 제국의 위협으로 지목되었다. 그 정령왕을 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,정령계,2,False,None,KillMonster,M_ELM_B03,1,None,None,0,GiveCurrency,Gold,1500
+Q_ELM_020,정령왕 제압 작전 4,심층의 위협인 땅의 정령왕 오레아드를 처치하세요.,칙령. 심층의 땅의 정령왕 오레아드가 제국의 위협으로 지목되었다. 그 정령왕을 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,정령계,2,False,None,KillMonster,M_ELM_B04,1,None,None,0,GiveCurrency,Gold,1500
+Q_S_001,던전 재화 조사 1,던전 내부에서 사용되는 던전 재화를 300개 모으세요.,칙령. 던전 재화의 흐름을 파악하라는 명이 내려왔다. 표층에서 던전 재화 300을 모으면 정산 때 골드로 보상한다.\n— 황실 원정 사령부,황실,표층,5,False,None,EarnCurrency,DungeonGold,300,None,None,0,GiveCurrency,Gold,200
+Q_S_002,가디언 몬스터 조사 1,표층의 가디언 몬스터 2마리를 처치하세요.,칙령. 표층의 가디언이 원정로를 위협하고 있다. 두 마리를 쓰러뜨린 자에게 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,5,False,None,KillMonster,Guardian,2,None,None,0,GiveCurrency,Gold,300
+Q_S_003,가디언 몬스터 조사 2,표층의 가디언 몬스터 3마리를 처치하세요.,칙령. 표층의 가디언 세 마리를 쓰러뜨려 원정로를 넓혀라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,5,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,Gold,500
+Q_S_004,가디언 몬스터 조사 3,표층의 가디언 몬스터 4마리를 처치하세요.,칙령. 표층의 가디언 네 마리를 쓰러뜨려 원정로를 확보하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,5,False,None,KillMonster,Guardian,4,None,None,0,GiveCurrency,Gold,700
+Q_S_005,가디언 몬스터 조사 4,표층의 가디언 몬스터 5마리를 처치하세요.,칙령. 표층의 가디언 다섯 마리를 쓰러뜨린 자는 제국의 이름으로 치하한다. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,6,False,None,KillMonster,Guardian,5,None,None,0,GiveCurrency,Gold,1000
+Q_S_006,표층 개척 지원,표층의 끝인 2층에 도달하여 안전한 길을 확보하세요.,"칙령. 표층의 끝인 2층까지 길을 열어라. 군자금으로 던전 재화를 먼저 내리고, 도착하면 정산 때 골드를 더한다.\n— 황실 원정 사령부",황실,표층,4,False,None,ReachFloor,2,1,GiveCurrency,DungeonGold,100,GiveCurrency,Gold,400
+Q_S_007,표층 강행군 1,표층의 한 층에서 몬스터 방에 4번 이상 입장하세요.,칙령. 표층 한 층에서 몬스터 방을 네 번 이상 돌파하여 원정로의 위협을 줄여라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,4,None,None,0,GiveCurrency,Gold,250
+Q_S_008,표층 강행군 2,표층의 한 층에서 몬스터 방에 5번 이상 입장하세요.,칙령. 표층 한 층에서 몬스터 방을 다섯 번 이상 돌파하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,5,None,None,0,GiveCurrency,Gold,400
+Q_S_009,표층 완전 소탕,표층의 한 층에서 몬스터 방에 6번 이상 입장하세요.,칙령. 표층 한 층의 몬스터 방을 여섯 번 이상 돌파하여 그 층을 완전히 소탕하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,표층,4,False,None,EnterRoomInSingleFloor,MonsterRoom,6,None,None,0,GiveCurrency,Gold,650
+Q_S_010,표층 정예병 격파,표층의 한 층에서 가디언 방에 2번 이상 입장하세요.,칙령. 표층 한 층에서 가디언 방을 두 번 이상 돌파하라. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 황실 원정 사령부,황실,표층,4,False,None,EnterRoomInSingleFloor,GuardianRoom,2,None,None,0,GiveCurrency,DungeonGold,200
+Q_M_001,중층 재화 회수,중층에서 유통되는 던전 재화를 500개 모으세요.,칙령. 중층에서 던전 재화 500을 모아 그 흐름을 보고하라. 정산 때 골드로 보상한다.\n— 황실 원정 사령부,황실,중층,5,False,None,EarnCurrency,DungeonGold,500,None,None,0,GiveCurrency,Gold,400
+Q_M_002,중층 가디언 토벌 1,중층의 가디언 몬스터 2마리를 처치하세요.,칙령. 중층의 가디언 두 마리를 쓰러뜨려라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,중층,5,False,None,KillMonster,Guardian,2,None,None,0,GiveCurrency,Gold,500
+Q_M_003,중층 가디언 토벌 2,중층의 가디언 몬스터 3마리를 처치하세요.,칙령. 중층의 가디언 세 마리를 쓰러뜨려 원정로를 넓혀라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,중층,5,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,Gold,800
+Q_M_004,중층 가디언 토벌 3,중층의 가디언 몬스터 4마리를 처치하세요.,칙령. 중층의 가디언 네 마리를 쓰러뜨려 원정로를 확보하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,중층,4,False,None,KillMonster,Guardian,4,None,None,0,GiveCurrency,Gold,1200
+Q_M_005,중층 보급품 조달,중층 4층까지 진격로를 확보하세요. (군자금 선지급),"칙령. 중층 4층까지 진격로를 확보하라. 군자금으로 던전 재화를 먼저 내리고, 도착하면 정산 때 골드를 더한다.\n— 황실 원정 사령부",황실,중층,4,False,None,ReachFloor,4,1,GiveCurrency,DungeonGold,150,GiveCurrency,Gold,700
+Q_M_006,황실 유물 회수령,중층 탐색 중 유물을 2개 획득하여 보고하세요.,칙령. 중층에서 유물 두 점을 찾아 보고하라. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 황실 원정 사령부,황실,중층,4,False,None,AcquireRelic,Any,2,None,None,0,GiveCurrency,DungeonGold,300
+Q_M_007,중층 강행군 1,중층의 한 층에서 몬스터 방에 4번 이상 입장하세요.,칙령. 중층 한 층에서 몬스터 방을 네 번 이상 돌파하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,중층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,4,None,None,0,GiveCurrency,Gold,450
+Q_M_008,중층 강행군 2,중층의 한 층에서 몬스터 방에 5번 이상 입장하세요.,칙령. 중층 한 층에서 몬스터 방을 다섯 번 이상 돌파하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,중층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,5,None,None,0,GiveCurrency,Gold,750
+Q_M_009,중층 완전 소탕,중층의 한 층에서 몬스터 방에 6번 이상 입장하세요.,칙령. 중층 한 층의 몬스터 방을 여섯 번 이상 돌파하여 그 층을 완전히 소탕하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,중층,4,False,None,EnterRoomInSingleFloor,MonsterRoom,6,None,None,0,GiveCurrency,Gold,1100
+Q_M_010,중층 정예병 격파,중층의 한 층에서 가디언 방에 2번 이상 입장하세요.,칙령. 중층 한 층에서 가디언 방을 두 번 이상 돌파하라. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 황실 원정 사령부,황실,중층,4,False,None,EnterRoomInSingleFloor,GuardianRoom,2,None,None,0,GiveCurrency,DungeonGold,350
+Q_M_011,권갑의 한계 돌파,중층의 가디언 몬스터 3마리를 처치하여 투기를 증명하고 파쇄의 권갑을 천파의 신권으로 각성시키세요.,무도가의 권갑은 강한 상대와 부딪힐수록 깨어납니다. 중층 가디언 세 마리와 겨뤄 그 권갑을 한 단계 더 깨워 보십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Fighter_002,1
+Q_M_012,마도 엔진 출력 개조,중층의 가디언 몬스터 3마리를 처치하고 고출력 코어를 회수하여 마도 엔진을 과충전 마도 엔진으로 개조하세요.,마도 엔진은 더 높은 출력을 견딜 수 있습니다. 중층 가디언 세 마리를 쓰러뜨려 과충전에 필요한 힘을 모아 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 마탑 연구원 베르나,마탑,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Engineer_002,1
+Q_M_013,성물의 축성 의식,중층의 가디언 몬스터 3마리를 정화하여 신성력을 입증하고 빛의 석상을 자애로운 빛의 석상으로 축성하세요.,빛의 석상은 신성한 힘을 받아들일수록 자애로워집니다. 중층 가디언 세 마리를 정화하여 석상을 축성해 주십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 테르미누스 교단 사제 엘린,테르미누스,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Paladin_002,1
+Q_M_014,무영 비전 전수,중층의 가디언 몬스터 3마리를 암살하여 실력을 증명하고 체술 교본을 무영 체술 비전서로 완성하세요.,체술 교본의 마지막 장은 직접 증명한 자에게만 열립니다. 중층 가디언 세 마리를 쓰러뜨려 비전을 완성하십시오. 함께 보내는 유물을 지니고 가 주십시오. 그 힘이 유물에 깃들 것입니다.\n— 모험가 길드 담당관 하든,모험가 길드,중층,4,False,None,KillMonster,Guardian,3,None,None,0,GiveRelic,RLC_Assassin_002,1
+Q_D_001,심층 재화 회수,심층에서 유통되는 던전 재화를 800개 모으세요.,칙령. 심층에서 던전 재화 800을 모아 그 흐름을 보고하라. 정산 때 골드로 보상한다.\n— 황실 원정 사령부,황실,심층,5,False,None,EarnCurrency,DungeonGold,800,None,None,0,GiveCurrency,Gold,800
+Q_D_002,심층 가디언 토벌 1,심층의 가디언 몬스터 2마리를 처치하세요.,칙령. 심층의 가디언 두 마리를 쓰러뜨려라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,심층,5,False,None,KillMonster,Guardian,2,None,None,0,GiveCurrency,Gold,900
+Q_D_003,심층 가디언 토벌 2,심층의 가디언 몬스터 3마리를 처치하세요.,칙령. 심층의 가디언 세 마리를 쓰러뜨려 원정로를 넓혀라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,심층,5,False,None,KillMonster,Guardian,3,None,None,0,GiveCurrency,Gold,1400
+Q_D_004,심층 가디언 토벌 3,심층의 가디언 몬스터 4마리를 처치하세요.,칙령. 심층의 가디언 네 마리를 쓰러뜨려 원정로를 확보하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,심층,4,False,None,KillMonster,Guardian,4,None,None,0,GiveCurrency,Gold,2000
+Q_D_005,심층 최심부 개척,심층의 끝인 6층에 도달하세요. (특수 군자금 선지급),"칙령. 던전의 끝인 6층까지 도달하라. 특수 군자금으로 던전 재화를 먼저 내리고, 도착하면 정산 때 골드를 더한다.\n— 황실 원정 사령부",황실,심층,4,False,None,ReachFloor,6,1,GiveCurrency,DungeonGold,250,GiveCurrency,Gold,1500
+Q_D_006,심층 고대 유물 확보,심층에서 유물을 3개 획득하여 황실에 증명하세요.,칙령. 심층에서 유물 세 점을 찾아 황실에 증명하라. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 황실 원정 사령부,황실,심층,4,False,None,AcquireRelic,Any,3,None,None,0,GiveCurrency,DungeonGold,500
+Q_D_007,심층 강행군 1,심층의 한 층에서 몬스터 방에 4번 이상 입장하세요.,칙령. 심층 한 층에서 몬스터 방을 네 번 이상 돌파하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,심층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,4,None,None,0,GiveCurrency,Gold,800
+Q_D_008,심층 강행군 2,심층의 한 층에서 몬스터 방에 5번 이상 입장하세요.,칙령. 심층 한 층에서 몬스터 방을 다섯 번 이상 돌파하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,심층,5,False,None,EnterRoomInSingleFloor,MonsterRoom,5,None,None,0,GiveCurrency,Gold,1300
+Q_D_009,심층 완전 소탕,심층의 한 층에서 몬스터 방에 6번 이상 입장하세요.,칙령. 심층 한 층의 몬스터 방을 여섯 번 이상 돌파하여 그 층을 완전히 소탕하라. 정산 때 골드를 내린다.\n— 황실 원정 사령부,황실,심층,4,False,None,EnterRoomInSingleFloor,MonsterRoom,6,None,None,0,GiveCurrency,Gold,2000
+Q_D_010,심층 정예병 격파,심층의 한 층에서 가디언 방에 2번 이상 입장하세요.,칙령. 심층 한 층에서 가디언 방을 두 번 이상 돌파하라. 함께 보내는 상자는 일을 마치면 봉인이 풀립니다.\n— 황실 원정 사령부,황실,심층,4,False,None,EnterRoomInSingleFloor,GuardianRoom,2,None,None,0,GiveCurrency,DungeonGold,500

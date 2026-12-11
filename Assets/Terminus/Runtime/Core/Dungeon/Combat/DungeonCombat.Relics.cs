@@ -73,7 +73,7 @@ namespace Terminus.Dungeon
             {
                 if (IsValid(p))
                 {
-                    AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.Relics : null);
+                    AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.ActiveRelics : null);
                 }
             }
 
