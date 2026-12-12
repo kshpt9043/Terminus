@@ -20,10 +20,10 @@ mon_lizardspearman,M_LIZ_N02,리자드맨 창병,Normal,리자드의 늪,중층,
 mon_lizardwarrior,M_LIZ_N03,리자드맨 전사,Normal,리자드의 늪,중층,66,1,1,lizard_sword_first_form,5,lizard_defense_second_form,5,,0,,,,,적당한 공격력과 적당한 방어력을 보유한 리자드 맨
 mon_lizardpowwow,M_LIZ_N04,리자드맨 주술사,Normal,리자드의 늪,중층,56,1,0,courage_spell,1,fortitude_spell,1,spell_attack,4,RLC_Monster_LIZ01,,,,버프와 디버프를 활용하는 리자드맨
 mon_lizardhunter,M_LIZ_N05,리자드맨 사냥꾼,Normal,리자드의 늪,중층,56,2,-1,lizard_archery_first_form,5,swift_movement,2,lizard_defense_first_form,5,,,,,포박(에너지 사용량 증가)을 활용한 리자드맨
-mon_lizardscout,M_LIZ_N06,리자드맨 정찰병,Normal,리자드의 늪,중층,62,1,1,lizard_dagger_second_form,5,swift_movement,3,lizard_defense_first_form,5,,,,,"회피와 활을 활용한 강력한 공격력을 보유한 리자드맨, 방어력이 낮음"
+mon_lizardscout,M_LIZ_N06,리자드맨 정찰병,Normal,리자드의 늪,중층,62,1,1,lizard_dagger_second_form,5,swift_movement,2,lizard_defense_first_form,5,,,,,"회피와 활을 활용한 강력한 공격력을 보유한 리자드맨, 방어력이 낮음"
 mon_lizardguard,M_LIZ_N07,리자드맨 수호병,Normal,리자드의 늪,중층,73,0,3,lizard_shield_first_form,5,lizard_shield_second_form,5,,0,,,,,높은 방어력을 보유한 리자드맨
 mon_lizardchampion,M_LIZ_G01,리자드맨 투사,Guardian,리자드의 늪,중층,156,2,0,martial_arts_first_form,3,martial_arts_second_form,5,lizard_defense_third_form,5,,,,,강력한 공격력을 보유한 투사
-mon_lizardassassin,M_LIZ_G02,리자드맨 암살자,Guardian,리자드의 늪,중층,112,2,-1,lizard_ambush_first_form,3,lizard_ambush_second_form,3,swift_movement,3,RLC_Monster_LIZ02,,,,"독과 암기, 회피를 활용한 공격을 하는 암살자"
+mon_lizardassassin,M_LIZ_G02,리자드맨 암살자,Guardian,리자드의 늪,중층,112,2,-1,lizard_ambush_first_form,3,lizard_ambush_second_form,3,swift_movement,2,RLC_Monster_LIZ02,,,,"독과 암기, 회피를 활용한 공격을 하는 암살자"
 mon_lizarddestroyer,M_LIZ_G03,리자드맨 파괴자,Guardian,리자드의 늪,중층,172,2,1,lizard_mace_first_form,5,lizard_mace_second_form,5,lizard_defense_third_form,5,RLC_Monster_LIZ03,,,,철퇴를 활용하여 굉장히 강력한 공격력을 보유한 파괴자. 한번 공격한 후에는 적의 공격에 무력해진다.
 mon_lizardleader,M_LIZ_G04,리자드맨 인도자,Guardian,리자드의 늪,중층,128,0,2,guides_fear_spell,1,guides_courage_spell,1,guides_spell_attack,4,RLC_Monster_LIZ04,,,,일반 몬스터와 함께 등장하며 다양한 버프와 디버프를 활용하는 주술사의 상위존재.
 mon_lizardchieftain,M_LIZ_B01,리자드맨 족장,Boss,리자드의 늪,3층,248,2,2,lizard_spear_second_form,3,lizard_shield_final_form,3,lizard_spear_final_form,5,RLC_Monster_LIZ05,,,,일반 몬스터와 함께 소환되며 강력한 공격력과 방어력을 소유한 공방일체의 존재.

@@ -227,7 +227,7 @@ courage_spell,SK_LIZ_007,용기의 주술,Monster,Common,Special,Mid,BraveAll,Al
 fortitude_spell,SK_LIZ_008,견고의 주술,Monster,Common,Special,Mid,SolidAll,AllAllies,0,0,0,None,0,0,0,Solid,1,-1,0,,,,,견고의 주술을 걸어 아군 전체의 방어를 1 증가시킨다.,몬스터 스킬(리자드의 늪),0,0
 spell_attack,SK_LIZ_009,주술 공격,Monster,Common,Attack,Mid,HitAllEnemiesShield,AllEnemies,0,0,6,ATK,1,1,6,None,0,0,0,,,,,"주술 파동을 날려 적 전체에게 (7+공격)의 피해를 입히고, 자신에게 (6+방어)의 보호막을 생성한다.",몬스터 스킬(리자드의 늪),0,0
 lizard_archery_first_form,SK_LIZ_010,리자드식 궁술 제 1장,Monster,Common,Attack,Mid,HitAllEnemies,AllEnemies,0,0,10,ATK,1,1,0,None,0,0,0,,,,,일제 사격을 가해 적 전체에게 (12+공격)의 피해를 입힌다.,몬스터 스킬(리자드의 늪),0,0
-swift_movement,SK_LIZ_011,신속한 몸놀림,Monster,Common,Special,Mid,EvasionSelf,Self,0,0,0,None,0,0,0,Evasion,2,-1,0,,,,,재빠른 몸놀림으로 자신의 회피를 2 증가시킨다.,몬스터 스킬(리자드의 늪),0,0
+swift_movement,SK_LIZ_011,신속한 몸놀림,Monster,Common,Special,Mid,EvasionSelf,Self,0,0,0,None,0,0,0,Evasion,1,-1,0,,,,,재빠른 몸놀림으로 자신의 회피를 1 증가시킨다.,몬스터 스킬(리자드의 늪),0,0
 lizard_shield_first_form,SK_LIZ_012,리자드식 방패술 제 1장,Monster,Common,Attack,Mid,HitAllEnemiesShield,AllEnemies,0,0,6,ATK,1,1,8,None,0,0,0,,,,,"방패로 밀어쳐 적 전체에게 (7+공격)의 피해를 입히고, 자신에게 (8+방어)의 보호막을 생성한다.",몬스터 스킬(리자드의 늪),0,0
 lizard_shield_second_form,SK_LIZ_013,리자드식 방패술 제 2장,Monster,Common,Defense,Mid,ShieldSelf,Self,0,0,15,DEF,1,1,0,None,0,0,0,,,,,대형 방패를 세워 자신에게 (15+방어)의 보호막을 생성한다.,몬스터 스킬(리자드의 늪),0,0
 martial_arts_first_form,SK_LIZ_014,정권 지르기,Monster,Common,Attack,Mid,HitAllEnemiesMark,AllEnemies,0,0,11,ATK,1,1,0,Mark,1,1,0,,,,,"정권을 내지르며 적 전체에게 (14+공격)의 피해를 입히고, 1사이클 동안 급소를 부여한다.",몬스터 스킬(리자드의 늪)(가디언),0,0
