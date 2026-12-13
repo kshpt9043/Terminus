@@ -26,6 +26,9 @@
   "end_blend": {"defend": 3} 이 동작의 마지막 k 프레임을 기본 이미지 쪽으로 점점 섞음 (끝 색이 대기와 다를 때: 라바 크랩·마그마 골렘·파이로 웜)
   "cut": {"hit": 6} 이 동작을 앞 n 프레임만 쓰고 기본 이미지로 끝냄 (생성본이 뒤에서 한 번 더 번쩍일 때: 약화된 샐러맨더 피격)
   "end_on_base": ["special"] 이 동작의 마지막 프레임을 기본 이미지로 바꿈 (설퍼 리자드 가스)
+  "keep_main": ["hit"] 가장 큰 덩어리(몸)만 남기고 떨어진 픽셀을 지움 (생성본 섬광이 발밑 등 엉뚱한 곳에 뜰 때: 리자드 파괴자 피격)
+  "close_eyes": {"death": {"from": 9, "box": [x0, y0, x1, y1]}} from 번째 프레임부터, box(왼쪽을 보는 기준) 안의
+    밝은 노란 눈을 감은 눈으로 바꿈 (쓰러진 뒤에도 눈을 뜨고 있을 때: 리자드 파괴자)
   "attack_local": "<폴더>" (이름 폴더 기준, attack_mode raw 일 때) 공격 생성본 대신 이 폴더의 frame_N.png(오른쪽을 봄)를 씀
     (킹: 생성본 검이 뒤로 휘둘러져서, 생성본 앞부분 + 앞으로 내려친 자세까지 보간 + 복귀 보간으로 다시 조립)
   "defend_local": "<폴더>" (이름 폴더 기준) 방어 생성본 대신 이 폴더의 frame_N.png(오른쪽을 봄)를 씀.
@@ -292,6 +295,74 @@ def save_anim(out_dir, name, anim, frames):
     print(anim, len(frames))
 
 
+def keep_main_blob(im):
+    """가장 큰 덩어리(몸)만 남기고 떨어져 있는 픽셀(엉뚱한 곳의 섬광·파티클)을 지움 (파괴자 피격)."""
+    im = im.convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    seen = [[False] * h for _ in range(w)]
+    blobs = []
+    for sx in range(w):
+        for sy in range(h):
+            if seen[sx][sy] or px[sx, sy][3] == 0:
+                continue
+            stack, blob = [(sx, sy)], []
+            seen[sx][sy] = True
+            while stack:
+                x, y = stack.pop()
+                blob.append((x, y))
+                for nx in range(x - 1, x + 2):
+                    for ny in range(y - 1, y + 2):
+                        if 0 <= nx < w and 0 <= ny < h and not seen[nx][ny] and px[nx, ny][3] > 0:
+                            seen[nx][ny] = True
+                            stack.append((nx, ny))
+            blobs.append(blob)
+    if not blobs:
+        return im
+    main = max(blobs, key=len)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    op = out.load()
+    for x, y in main:
+        op[x, y] = px[x, y]
+    return out
+
+
+def close_eyes(im, box, ce=None):
+    """box(왼쪽을 보는 기준) 안의 눈 픽셀을 피부색으로 덮고 아래쪽에 감은 눈 선을 그림.
+    ce 에 "eye": [[r,g,b],...] 가 있으면 그 색(±tol)을 눈으로 봄(숲 늑대·멧돼지),
+    없으면 밝은 노란 눈(파괴자). "fill"/"line" 색, "pad"(선을 양옆으로 늘릴 칸)도 지정 가능."""
+    ce = ce or {}
+    im = im.convert("RGBA")
+    px = im.load()
+    x0, y0, x1, y1 = box
+    if ce.get("eye"):
+        tol = ce.get("tol", 12)
+        cols = [tuple(c) for c in ce["eye"]]
+        is_eye = lambda p: p[3] > 0 and any(max(abs(p[i] - c[i]) for i in range(3)) <= tol for c in cols)
+    else:
+        is_eye = lambda p: p[3] > 0 and p[0] > 200 and p[1] > 200 and p[2] < 210
+    eye = [(x, y) for x in range(x0, x1) for y in range(y0, y1) if is_eye(px[x, y])]
+    if eye and ce.get("topmost"):     # 눈 아래 입·코의 비슷한 색은 빼고 가장 위 무리만
+        ymin = min(y for _, y in eye)
+        eye = [(x, y) for x, y in eye if y <= ymin + ce.get("topmost_h", 1)]
+    if not eye:
+        return im
+    fill = tuple(ce.get("fill", (55, 86, 56)))
+    line = tuple(ce.get("line", (10, 3, 0)))
+    pad = ce.get("pad", 0)
+    ex0, ex1 = min(x for x, _ in eye) - pad, max(x for x, _ in eye) + pad
+    ey1 = max(y for _, y in eye)
+    if ce.get("fill_bbox"):     # 눈 칸 안의 동공(검정)까지 함께 덮음
+        ey0 = min(y for _, y in eye)
+        eye = [(x, y) for x in range(ex0 + pad, ex1 - pad + 1) for y in range(ey0, ey1 + 1) if px[x, y][3] > 0]
+    for x, y in eye:
+        px[x, y] = fill + (px[x, y][3],)
+    for x in range(ex0, ex1 + 1):
+        if px[x, ey1][3] > 0:
+            px[x, ey1] = line + (px[x, ey1][3],)
+    return im
+
+
 def main():
     cfg = json.load(open(sys.argv[1], encoding="utf-8"))
     name, obj = cfg["name"], cfg["object"]
@@ -323,6 +394,11 @@ def main():
                 frames[i] = Image.blend(frames[i].convert("RGBA"), base.convert("RGBA"), (j + 1) / k)
         if anim in cfg.get("end_on_base", []):
             frames = frames[:-1] + [base]
+        if anim in cfg.get("keep_main", []):
+            frames = [keep_main_blob(f) for f in frames]
+        ce = cfg.get("close_eyes", {}).get(anim)
+        for c in ([ce] if isinstance(ce, dict) else ce or []):
+            frames = [close_eyes(f, c["box"], c) if i >= c["from"] else f for i, f in enumerate(frames)]
         save_anim(out_dir, name, anim, frames)
     base.save(os.path.join(out_dir, f"{name}_{base.width}.png"))
     base.resize((512, 512), Image.NEAREST).save(os.path.join(out_dir, f"{name}_preview_512.png"))

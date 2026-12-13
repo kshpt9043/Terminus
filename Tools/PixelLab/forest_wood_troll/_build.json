@@ -1,0 +1,5 @@
+{"name":"forest_wood_troll","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/3c724c4d-54c5-494d-aabc-62120ae724fc",
+ "idle":"16368bf5-bb36-4370-8b8d-6a44d2bb3d17","attack":"cdcfa55d-42f3-494f-b309-3c6dd03abaf7",
+ "hit":"ef5fd741-3d6a-41c1-bf75-93773fa83497","defend":"c1ec748d-e088-4f38-a5e5-b706e0f73ca3",
+ "special":"8daf6c2e-322b-438e-bb4a-e56e4899260b","death":"540ea3e5-9962-45de-815c-603d53c45134",
+ "attack_mode":"raw","hit_mode":"raw"}

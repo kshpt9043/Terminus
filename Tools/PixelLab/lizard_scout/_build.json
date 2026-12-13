@@ -1,0 +1,4 @@
+{"name":"lizard_scout","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/56f595e1-4315-4e92-aff1-24465f5eb631",
+"idle":"afd443c2-0ebe-45a5-88db-1f48db2a9d7c","attack":"3d9ba8f7-3f36-41c7-9e86-ecf339120d55","hit":"c25ef139-29da-456b-9d05-7b316528ca45",
+"defend":"6d8ff523-2b14-4f6a-a2c5-c175afa9d164","special":"a65cb0b2-1721-42ee-ab78-b6e716d76385","death":"2de2c395-2b5d-46f1-a155-e1979574cf3a",
+"attack_mode":"raw","hit_mode":"raw"}

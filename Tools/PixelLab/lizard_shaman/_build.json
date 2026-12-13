@@ -1,0 +1,12 @@
+{
+  "name": "lizard_shaman",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/5549c1bd-908e-492b-a42c-3a3edb79a20f",
+  "idle": "b341a0ee-ecd1-442e-9c08-b74169266a2f",
+  "attack": "d62650ad-073e-4918-9be8-129a97943495",
+  "hit": "3b18476e-de8f-4d83-9b88-3dcf22acb2ae",
+  "defend": "708a97c1-a86e-42a1-b349-7292cf42a6c6",
+  "special": "c89377cc-6e96-4359-8b40-ec92935be6e4",
+  "death": "daad6531-de39-4389-9e3f-d7b6721ef5e8",
+  "attack_mode": "raw",
+  "hit_mode": "raw"
+}

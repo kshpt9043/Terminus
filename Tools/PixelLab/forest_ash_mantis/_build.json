@@ -1,0 +1,5 @@
+{"name":"forest_ash_mantis","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/c8be31aa-8efa-457a-8dd7-158afea201a5",
+ "idle":"eb75c786-849a-4d76-a7a6-a52805880869","attack":"96ae850a-b164-48d9-94a7-8457e4be6312",
+ "hit":"e71b564a-c2a5-4398-a4b6-a2c950c1b02b","defend":"25ef3635-e635-481e-8c33-1600f6c4ebaa",
+ "special":"e38eb0ae-e63f-4d3e-b4c6-17d290cf38af","death":"785449d2-5e2e-4dc2-8217-2006a5fc1dd9",
+ "attack_mode":"raw","hit_mode":"raw"}
