@@ -1,4 +1,4 @@
-# 몬스터 그림 생성 가이드 (아티팩트 "Terminus 몬스터 생성 가이드"): python guide.py [추가 그림 폴더...]  ->  Temp/MonsterGuide/index.html
+# 몬스터 그림 생성 가이드: python guide.py [추가 그림 폴더...]  ->  Docs/monster-art-guide.md (팀원용, 커밋) + Temp/MonsterGuide/index.html (아티팩트 "Terminus 몬스터 생성 가이드")
 # 규격은 monsters.json, 지금 그림 크기는 Assets/Terminus/Art/Monsters (+ 인자로 준 폴더) 의 대기 첫 장에서 잼
 import csv, json, os, sys
 from html import escape as esc
@@ -35,19 +35,21 @@ for r in table("DT_Monster.csv"):
 
 def status(s, n):
     if not n: return "new", "새로 만들기"
-    return ("ok", "그대로") if abs(n[1] - s[1]) <= max(2, s[1] * 0.1) else ("redo", "다시 만들기")
+    return ("ok", "그대로") if abs(n[1] - s[1]) <= 2 else ("redo", "다시 만들기")
 
 counts = {"new": 0, "redo": 0, "ok": 0}
-secs, toc = [], []
+secs, toc, md = [], [], []
 for i, t in enumerate(order):
     rows = []
     for r in themes[t]:
         s, n = spec[r["RowName"]], now(r["RowName"])
         k, label = status(s, n); counts[k] += 1
         cur = f'{n[0]} / {n[1]}' if n else "-"
+        md.append(f'| {r["DisplayName_KR"]} `{r["RowName"]}` | {CAT[r["MonsterCategory"]]} | {s[0]} | **{s[1]}** | {cur} | {label} | {s[2]} | {s[3]} |')
         rows.append(f'<tr><td><b>{esc(r["DisplayName_KR"])}</b><br><code>{r["RowName"]}</code></td><td>{CAT[r["MonsterCategory"]]}</td>'
                     f'<td class="n">{s[0]}</td><td class="n big">{s[1]}</td><td class="n">{cur}</td><td><span class="st {k}">{label}</span></td>'
                     f'<td>{esc(s[2])}</td><td class="lore">{esc(s[3])}</td></tr>')
+    md.insert(len(md) - len(rows), f"\n## {t} ({len(rows)})\n\n| 몬스터 | 등급 | 캔버스 px | 몸 px | 지금 그림 캔버스 / 몸 | 할 일 | 설정 키 | 외형·설정 |\n|---|---|---|---|---|---|---|---|")
     toc.append(f'<a href="#t{i}">{esc(t)}</a>')
     secs.append(f'<section id="t{i}"><h2>{esc(t)} <small>{len(rows)}</small></h2><div class="wrap"><table><thead><tr><th>몬스터</th><th>등급</th>'
                 f'<th>캔버스 px</th><th>몸 px</th><th>지금 그림<br>캔버스 / 몸</th><th>할 일</th><th>설정 키</th><th>외형·설정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
@@ -99,6 +101,26 @@ td.lore {{ color: var(--muted); min-width: 280px; }} code {{ font-family: var(--
 <nav aria-label="테마">{"".join(toc)}</nav>
 {"".join(secs)}
 </main></body></html>'''
+RULES = """1. **화면 배율은 모든 캐릭터가 1이다.** 직업과 몬스터 모두 그림 1픽셀 = 화면 도트 격자(640x360) 1칸. 몬스터마다 배율을 따로 주지 않고, **크기 차이는 그림 속 몸 픽셀로만** 낸다.
+2. **몸 px** = 대기 첫 장에서 투명하지 않은 부분의 긴 쪽(가로·세로 중 큰 값). 이 숫자에 ±2px 안으로 맞춘다.
+3. **캔버스 px** 로 생성한다. PixelLab `size` 에 이 값(16~256). 캔버스는 몸이 90% 안에 들어가는 8의 배수.
+4. **만든 뒤에 늘리거나 줄이지 않는다.** 기계로 줄이면 외곽선과 눈이 깨진다. 크기가 안 맞으면 다시 생성한다.
+5. 보스는 등급과 상관없이 설정대로 크게도 작게도 그린다 (볼카누스·아틀라스 크게, 므네모시네·약화된 이그니스 작게).
+6. 직업 그림이 몬스터보다 1.5배 크다는 기존 규칙을 유지한 숫자다 (예전 0.75 화면 기준 크기 x 2/3).
+7. 나머지 절차(6개 동작, 방향, 내보내기)는 `Tools/PixelLab/PIPELINE.md`. 게임 프레임은 왼쪽을 본다.
+
+**확인:** 대기 첫 장의 `Image.open(p).getbbox()` 긴 쪽을 표의 몸 px 와 비교. 설정 키(cm·m)는 게임 도감에 보여 줄 숫자이고 그림 크기는 몸 px 를 따른다."""
+open(ROOT + "Docs/monster-art-guide.md", "w", encoding="utf-8", newline="\n").write(
+    "# 몬스터 그림 생성 가이드\n\n> 자동 생성 파일: `python Tools/ThemeGallery/guide.py` 로 다시 만든다. 규격 원본은 `Tools/ThemeGallery/monsters.json` ([캔버스, 몸 px, 키, 설명]). 직접 고치지 말고 json 을 고칠 것.\n\n"
+    "## 몬스터 그림 담당 팀원(과 그 Claude)에게: 확인 요청\n\n"
+    "12-15 부터 전투 화면 배율이 직업·몬스터 모두 1 (640x360 도트 격자, 커밋 f893d04e) 로 바뀌었습니다. 예전에는 몬스터를 0.75 배로 그려서 "
+    "64/96/128px 그림이 작게 보였지만, 이제 그림 크기가 그대로 화면 크기라 지금 그림들이 직업보다 커 보입니다. "
+    "몬스터마다 배율을 따로 주면 도트 크기가 들쭉날쭉해져서, 크기는 그림 속 몸 픽셀로만 맞추기로 했습니다.\n\n"
+    "- 아래 규칙과 표를 확인하고, 몬스터를 새로 만들거나 다시 만들 때 표의 **캔버스 px / 몸 px** 에 맞춰 주세요.\n"
+    "- 리자드의 늪·침묵의 숲(`_build.json` 만 있는 것)은 아직 그림이 저장소에 없어서 '새로 만들기'로 나옵니다. 이미 만들었다면 이 규격과 비교해 주세요.\n"
+    "- 규격이 이상하거나 PixelLab 에서 안 맞는 크기가 있으면 이 파일 아래 '의견' 에 적거나 기획 담당(LJH)에게 알려 주세요. 숫자는 `monsters.json` 에서 고칩니다.\n\n"
+    "## 규칙\n\n" + RULES + f"\n\n## 할 일\n\n- 새로 만들기 {counts['new']} (그림 없음)\n- 다시 만들기 {counts['redo']} (지금 그림이 규격과 다름)\n- 그대로 {counts['ok']}\n"
+    + "\n".join(md) + "\n\n## 의견\n\n(팀원 확인 후 여기에)\n")
 os.makedirs(OUT, exist_ok=True)
 open(OUT + "/index.html", "w", encoding="utf-8").write(html)
 print(counts)
