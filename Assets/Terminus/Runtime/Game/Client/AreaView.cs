@@ -23,26 +23,24 @@ namespace Terminus.Game.Client
 
         // 발이 닿는 높이 (화면 아래에서 비율). 아래쪽은 전투 HUD 의 스킬 판 / 체력바가 씀
         public const float GroundViewY = 0.37f;
-        // 앞줄(플레이어 가까이 줄 + 몬스터) / 뒷줄 발 높이. 몬스터를 앞줄에 맞춰야 혼자일 때 플레이어가 몬스터보다 낮아 보이지 않음
+        // 플레이어·몬스터 발 높이 (한 줄)
         public const float FrontRowViewY = GroundViewY - 0.02f;
-        public const float BackRowViewY = GroundViewY + 0.025f;
 
-        // 직업 / 몬스터 그림 배율 (64px = 0.75 유닛). 배경 확인 미리보기(BackdropPreview)도 같은 값
-        public const float ActorScale = 0.75f;
-        // 직업 그림은 몬스터보다 1.5배 (사용자 확정)
-        public const float PlayerScale = ActorScale * 1.5f;
+        // 직업 / 몬스터 그림 배율. 화면 도트 격자(640x360, StageBackgroundView.GridPPU)에 맞춰 1 (12-14: 큰 화면에서 도트 크기를 배경과 같게).
+        // 예전 0.75 / 직업 1.125 는 격자와 안 맞아 도트가 들쭉날쭉. 직업은 화면에서 예전과 거의 같은 크기, 몬스터는 1.5배 커짐
+        public const float ActorScale = 1f;
+        public const float PlayerScale = 1f;
 
         // 피격 번쩍임
         const float FlashSeconds = 0.22f;
         static readonly Color FlashColor = new Color(1f, 0.38f, 0.34f, 1f);
         static readonly Color DeadPlayerColor = new Color(0.55f, 0.55f, 0.6f, 0.45f);
 
-        // 플레이어 4명은 2x2 진형 (화면 비율 x, 발 높이 y). 0 앞줄-가까이, 1 앞줄-멀리, 2 뒷줄-가까이, 3 뒷줄-멀리.
-        // 멀리 줄은 왼쪽 위로 비껴 서서 가까이 줄에 가리지 않음. 발 높이는 바닥 판석 띠 안 (앞줄 / 뒷줄)
+        // 플레이어 4명은 앞줄 높이에 한 줄로, 간격 0.095 (12-15 사용자: 앞뒤 2x2 는 어색, 모이면 애니메이션·파티클이 겹쳐 오른쪽으로 넓힘). 0 이 몬스터 쪽
         static readonly Vector2[] PlayerSlots =
         {
-            new Vector2(0.37f, FrontRowViewY), new Vector2(0.31f, BackRowViewY),
-            new Vector2(0.21f, FrontRowViewY), new Vector2(0.15f, BackRowViewY),
+            new Vector2(0.45f, FrontRowViewY), new Vector2(0.355f, FrontRowViewY),
+            new Vector2(0.26f, FrontRowViewY), new Vector2(0.165f, FrontRowViewY),
         };
 
         /// <summary>플레이어 자리 (화면 비율, 발밑). 배경 미리보기도 씀</summary>
@@ -233,6 +231,8 @@ namespace Terminus.Game.Client
         // ------------------------------------------------------------ 스킬 이펙트
 
         const int EffectSortingOrder = 20;   // 캐릭터(10~11) 위
+        const int BehindSortingOrder = 5;    // 캐릭터 아래 (발밑 고리처럼 몸에 가려져야 하는 이펙트)
+        static readonly HashSet<string> BehindEffects = new HashSet<string> { "FighterGuard" };
         const float EffectScale = 0.8f;      // 캐릭터 배율 대비 (플레이 확인 후 0.8)
         static readonly Dictionary<string, SpriteFlipbook> _effects = new Dictionary<string, SpriteFlipbook>();
 
@@ -386,7 +386,7 @@ namespace Terminus.Game.Client
             go.transform.position = at;
             go.transform.localScale = Vector3.one * scale;
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sortingOrder = EffectSortingOrder;
+            sr.sortingOrder = BehindEffects.Contains(fb.name) ? BehindSortingOrder : EffectSortingOrder;
             sr.flipX = flipX;
             go.AddComponent<FlipbookPlayer>().Play(fb, false, () => Destroy(go));
         }

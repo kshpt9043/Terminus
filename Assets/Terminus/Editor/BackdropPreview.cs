@@ -77,7 +77,7 @@ namespace Terminus.EditorTools
                 cam.transform.SetParent(root.transform, false);
                 cam.transform.position = new Vector3(1000f, 0f, -10f);   // 열린 씬과 겹치지 않게 먼 곳
                 cam.orthographic = true;
-                cam.orthographicSize = 3.2f;
+                cam.orthographicSize = StageBackgroundView.GridOrthoSize;   // 게임과 같은 640x360 격자 (1280x720 은 정확히 2배)
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = Color.black;
                 cam.aspect = 16f / 9f;

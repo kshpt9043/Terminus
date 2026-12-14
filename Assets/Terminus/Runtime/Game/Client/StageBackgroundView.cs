@@ -1,5 +1,6 @@
 // [클라] 전투 무대 뒤 배경: 지금 층 테마(+층)의 StageBackdrop (베이스 + 오브젝트 + 환경광) 을 카메라에 맞춰 깔기
-//  - 베이스는 화면을 꽉 채우게 늘림 (비율이 달라 남는 쪽은 잘림), 오브젝트는 화면 비율 자리에 발밑을 맞춤
+//  - 화면은 640x360 도트 격자 (PixelPerfectCamera, 정수배로만 키움: 720p 2 / 1080p 3 / 1440p 4 / 4K 6, 16:9 가 아니면 검은 띠)
+//  - 베이스는 정수 배율(보통 1)로 깔고 화면 밖은 잘림, 오브젝트는 화면 비율 자리에 발밑을 맞춤
 //  - 오브젝트 배치는 방 번호 시드로 방마다 조금씩 다름 (같은 방은 늘 같음)
 //  - 배경 그림은 정렬 레이어 Background (캐릭터 / 몬스터의 Default 보다 항상 뒤)
 //  - 빛: 배경 레이어에 분위기 전역광, Default 레이어에 캐릭터용 전역광 (따로 둬야 배경을 어둡게 해도 캐릭터가 잘 보임),
@@ -15,6 +16,24 @@ namespace Terminus.Game.Client
     public sealed class StageBackgroundView : MonoBehaviour
     {
         public const string SortingLayerName = "Background";
+
+        // 화면 도트 격자: 화면 높이 360도트, 그림 64px = 1유닛 (모든 그림을 배율 1 로 그리면 도트 크기가 다 같음)
+        public const int GridWidth = 640, GridHeight = 360, GridPPU = 64;
+        public const float GridOrthoSize = GridHeight / (2f * GridPPU);
+
+        /// <summary>카메라를 640x360 격자로: 낮은 해상도로 그려 정수배로 키움 (큰 화면에서 도트가 들쭉날쭉하지 않게)</summary>
+        public static void UsePixelGrid(Camera cam)
+        {
+            if (cam == null) return;
+            cam.orthographicSize = GridOrthoSize;
+            if (!Application.isPlaying || cam.GetComponent<PixelPerfectCamera>() != null) return;
+            var ppc = cam.gameObject.AddComponent<PixelPerfectCamera>();
+            ppc.assetsPPU = GridPPU;
+            ppc.refResolutionX = GridWidth;
+            ppc.refResolutionY = GridHeight;
+            ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            ppc.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;   // shortcut: 16:9 가 아니면 검은 띠, 배경을 864x400 으로 넉넉히 그리면 None 으로 바꿔 더 보이게
+        }
 
         // 오브젝트를 화면 끝에서 이만큼(화면 비율) 안쪽에 둠
         const float EdgeMargin = 0.015f;
@@ -140,6 +159,7 @@ namespace Terminus.Game.Client
             _pulses.Clear();
             _beats.Clear();
             if (backdrop == null || cam == null) return;
+            UsePixelGrid(cam);
             _shownAspect = cam.aspect;
 
             float camH = cam.orthographicSize * 2f;
@@ -159,7 +179,8 @@ namespace Terminus.Game.Client
             if (baseSprite != null)
             {
                 var size = baseSprite.bounds.size;
-                float scale = Mathf.Max(camW / size.x, camH / size.y);
+                // 정수 배율만 (보통 1: 688x384 베이스가 640x360 화면을 덮음)
+                float scale = Mathf.Max(1f, Mathf.Ceil(Mathf.Max(camW / size.x, camH / size.y) - 0.01f));
                 var sr = MakeSprite("Base", baseSprite, -100);
                 var pos = center;
                 if (backdrop.BaseGroundLine > 0f)
@@ -170,7 +191,7 @@ namespace Terminus.Game.Client
                     float shift = target - lineFromCenter * scale;
                     for (int i = 0; i < 4 && size.y * scale < Mathf.Abs(shift) * 2f + camH; ++i)
                     {
-                        scale = (Mathf.Abs(shift) * 2f + camH) / size.y;
+                        scale = Mathf.Ceil((Mathf.Abs(shift) * 2f + camH) / size.y - 0.01f);
                         shift = target - lineFromCenter * scale;
                     }
                     pos.y += shift;
@@ -189,8 +210,7 @@ namespace Terminus.Game.Client
                         var osr = MakeSprite("Overlay", first, -99);
                         osr.transform.SetParent(sr.transform, false);
                         // 베이스 피벗(가운데) 기준 위치, 베이스 배율 1 단위
-                        osr.transform.localPosition = new Vector3((ov.Pixel.x + w * 0.5f - baseSprite.rect.width * 0.5f) / ppu,
-                                                                  (baseSprite.rect.height * 0.5f - ov.Pixel.y - h * 0.5f) / ppu, 0f);
+                        osr.transform.localPosition = BasePixelToLocal(baseSprite, ov.Pixel, w, h);
                         if (ov.BeatInterval.x > 0f) _beats.Add(new BeatState { Sr = osr, Interval = ov.BeatInterval, Next = Random.Range(1f, ov.BeatInterval.y) });
                         else if (ov.Pulse > 0f) _pulses.Add((osr, ov.Pulse, Random.value * 100f));
                         else osr.gameObject.AddComponent<FlipbookPlayer>().Play(ov.Flipbook, true);
@@ -465,6 +485,13 @@ namespace Terminus.Game.Client
             _shadowSprite = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 64f);
             _shadowSprite.hideFlags = HideFlags.DontSave;
             return _shadowSprite;
+        }
+
+        // 베이스 그림의 왼쪽 위 픽셀 자리 -> 베이스 자식 위치 (베이스 피벗 가운데, 배율 1 단위). 조각 / 레이어의 피벗도 가운데
+        static Vector3 BasePixelToLocal(Sprite baseSprite, Vector2Int pixel, float w, float h)
+        {
+            float ppu = baseSprite.pixelsPerUnit;
+            return new Vector3((pixel.x + w * 0.5f - baseSprite.rect.width * 0.5f) / ppu, (baseSprite.rect.height * 0.5f - pixel.y - h * 0.5f) / ppu, 0f);
         }
 
         SpriteRenderer MakeSprite(string name, Sprite sprite, int order)

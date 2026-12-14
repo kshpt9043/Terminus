@@ -46,17 +46,22 @@ namespace Terminus.UI.Menu
             AddToClassList("tm-fill");
             pickingMode = PickingMode.Position;
 
-            // 픽셀 UI 템플릿 6.1 (2026-12-03): 오른쪽에 슬라임 왕국 그림, 왼쪽을 어둡게 해서 로고 + 버튼 열
-            var bg = MenuStyle.FullScreen(null, PickingMode.Ignore);
-            var backdrop = Resources.Load<Terminus.Art.StageBackdrop>(Terminus.Art.StageBackdrop.ResourceFolder + "/slime");
-            if (backdrop != null && backdrop.Base != null)
+            // 배경: 게임 맵 배경(모든 테마·가디언·보스 방 베이스)을 돌아가며 천천히 바꿈 (12-14). 없으면 옛 그림
+            // shortcut: 맵 배경만 모음, 주점·마을·세력 건물 그림이 생기면 Bases() 에 더함
+            var bases = Bases();
+            if (bases.Count > 0)
             {
-                bg.style.backgroundImage = new StyleBackground(backdrop.Base);
-                bg.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
-                bg.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Bottom);
+                var back = MenuBg(bases[0]);
+                var front = MenuBg(bases[0]);
+                Add(back); Add(front);
+                if (bases.Count > 1) RotateBackground(front, back, bases);
             }
-            else MenuStyle.Background(bg, "/Game/KSH/Asset/T_UI_BG_Main");
-            Add(bg);
+            else
+            {
+                var bg = MenuStyle.FullScreen(null, PickingMode.Ignore);
+                MenuStyle.Background(bg, "/Game/KSH/Asset/T_UI_BG_Main");
+                Add(bg);
+            }
             // 노션 배치 (2026-12-03): 타이틀 왼쪽, 메뉴 오른쪽 열 -> 양 끝만 계단식으로 어둡게, 가운데는 배경 그림이 보이게
             AddShade(0f, 22f, 0.85f);
             AddShade(22f, 30f, 0.6f);
@@ -186,6 +191,48 @@ namespace Terminus.UI.Menu
 
             RegisterCallback<AttachToPanelEvent>(_ => OnAttached());
             RegisterCallback<DetachFromPanelEvent>(_ => OnDetached());
+        }
+
+        const float BgHold = 8f, BgFade = 1.5f;   // 한 장 보여 주는 초, 넘어가는 초
+
+        static System.Collections.Generic.List<Sprite> Bases()
+        {
+            var list = new System.Collections.Generic.List<Sprite>();
+            foreach (var b in Resources.LoadAll<Terminus.Art.StageBackdrop>(Terminus.Art.StageBackdrop.ResourceFolder))
+            {
+                if (b.Base != null && !list.Contains(b.Base)) list.Add(b.Base);
+                if (b.BaseAlternates != null)
+                    foreach (var s in b.BaseAlternates) if (s != null && !list.Contains(s)) list.Add(s);
+            }
+            for (int i = list.Count - 1; i > 0; --i) { int j = Random.Range(0, i + 1); (list[i], list[j]) = (list[j], list[i]); }   // 매번 다른 순서
+            return list;
+        }
+
+        static VisualElement MenuBg(Sprite s)
+        {
+            var bg = MenuStyle.FullScreen(null, PickingMode.Ignore);
+            bg.style.backgroundImage = new StyleBackground(s);
+            bg.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+            bg.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Bottom);
+            return bg;
+        }
+
+        // 앞 그림을 옅게 지우면 뒤에 깔아 둔 다음 그림이 드러남 -> 다 지워지면 앞에 그 그림을 올리고 뒤엔 그다음
+        void RotateBackground(VisualElement front, VisualElement back, System.Collections.Generic.List<Sprite> bases)
+        {
+            int next = 1; float t = 0f;
+            back.style.backgroundImage = new StyleBackground(bases[next]);
+            schedule.Execute(() =>
+            {
+                t += 0.05f;
+                front.style.opacity = t < BgHold ? 1f : Mathf.Clamp01(1f - (t - BgHold) / BgFade);
+                if (t < BgHold + BgFade) return;
+                front.style.backgroundImage = new StyleBackground(bases[next]);
+                front.style.opacity = 1f;
+                next = (next + 1) % bases.Count;
+                back.style.backgroundImage = new StyleBackground(bases[next]);
+                t = 0f;
+            }).Every(50);
         }
 
         static Button AddPlate(VisualElement box, string label, PlateKind kind, System.Action onClick)
