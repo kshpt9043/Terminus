@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: Status_Flooding_S
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 363e208d1391dab4dbc3ab7763457652, type: 3}
+  - {fileID: 21300000, guid: 9c497b162aaaebd4b8027ee833c600e9, type: 3}
+  - {fileID: 21300000, guid: 332b6296646a1ef46a1f508038755605, type: 3}
+  - {fileID: 21300000, guid: e1488da2045bd8547b35962b2f645081, type: 3}
+  - {fileID: 21300000, guid: bc6fa8ebc5e9b8f4b88cb3573089487e, type: 3}
+  - {fileID: 21300000, guid: b226aa99a4a8b9a4088cc3739fb043db, type: 3}
+  - {fileID: 21300000, guid: d13d8168d057d3e4ea12cfaae0a91108, type: 3}
+  - {fileID: 21300000, guid: ea3014842275b384bab8c9d097d53c33, type: 3}
+  - {fileID: 21300000, guid: f5021cafe57c16d43a682d833bbc30bc, type: 3}
+  FramesPerSecond: 12

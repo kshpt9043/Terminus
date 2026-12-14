@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: MonsterHarden_S
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: d06c9d919932f344084b1cf75ff8174c, type: 3}
+  - {fileID: 21300000, guid: 32bcefcd3e2ad5340981f4382230ee99, type: 3}
+  - {fileID: 21300000, guid: e516fd2e9c75e1d4ba73bd880030b0dd, type: 3}
+  - {fileID: 21300000, guid: 240ae81da070f0a40aa1c33ffb9d6d8d, type: 3}
+  - {fileID: 21300000, guid: b22a3844cf6968044bf4230d5bb4c32d, type: 3}
+  - {fileID: 21300000, guid: e302f3ccea5b42844a7fac7d037df981, type: 3}
+  - {fileID: 21300000, guid: 03e4a43e9e4df0446bfec54db04c415d, type: 3}
+  - {fileID: 21300000, guid: 3abf19862d565f549afb205607091e5b, type: 3}
+  - {fileID: 21300000, guid: 2f6903d4a87c0f147b7148802257b731, type: 3}
+  - {fileID: 21300000, guid: 012a3c458e2dcca479321887cc028848, type: 3}
+  - {fileID: 21300000, guid: 69a9b99a98a6a0640ae313cbd4dafff9, type: 3}
+  FramesPerSecond: 12

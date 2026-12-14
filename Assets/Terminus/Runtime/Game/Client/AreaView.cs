@@ -71,6 +71,7 @@ namespace Terminus.Game.Client
             public float FlashLeft;
             public Color FlashTint = FlashColor;
             public List<StatusInstance> LastStatuses;
+            public bool Monster;
         }
 
         readonly Dictionary<ulong, Actor> _players = new Dictionary<ulong, Actor>();
@@ -233,7 +234,6 @@ namespace Terminus.Game.Client
         const int EffectSortingOrder = 20;   // 캐릭터(10~11) 위
         const int BehindSortingOrder = 5;    // 캐릭터 아래 (발밑 고리처럼 몸에 가려져야 하는 이펙트)
         static readonly HashSet<string> BehindEffects = new HashSet<string> { "FighterGuard" };
-        const float EffectScale = 0.8f;      // 캐릭터 배율 대비 (플레이 확인 후 0.8)
         static readonly Dictionary<string, SpriteFlipbook> _effects = new Dictionary<string, SpriteFlipbook>();
 
         // 자기 몸에 거는 이펙트 (발밑 기준, 상태이상 배율, 적 쪽을 봄). 나머지는 맞는 대상 가운데
@@ -313,21 +313,35 @@ namespace Terminus.Game.Client
             if (fb == null) return;
             bool self = SelfEffects.Contains(name);
             foreach (var id in msg.MonsterIds)
-                if (_monsters.TryGetValue(id, out var a)) SpawnOn(fb, a, self);
+                if (_monsters.TryGetValue(id, out var a)) SpawnOn(SizedEffect(name, a, fb), a, self);
             foreach (var id in msg.PlayerIds)
-                if (_players.TryGetValue(id, out var a)) SpawnOn(fb, a, self);
+                if (_players.TryGetValue(id, out var a)) SpawnOn(SizedEffect(name, a, fb), a, self);
         }
 
         void SpawnOn(SpriteFlipbook fb, Actor a, bool self)
         {
             if (!GetBounds(a, out var b)) return;
             bool left = FacesLeft(b.center);
-            if (self) SpawnEffect(fb, a.Root.transform.position, StatusEffectScale, !left);   // 방패는 적 쪽으로
-            else SpawnEffect(fb, b.center, ActorScale * EffectScale, left);
+            if (self) SpawnEffect(fb, a.Root.transform.position, !left);   // 방패는 적 쪽으로
+            else SpawnEffect(fb, b.center, left);
         }
 
-        // 상태이상 이펙트는 pixelfx 기본 인형(38px) 기준으로 그려짐 -> 우리 그림(64px x ActorScale)에 맞춤
-        const float StatusEffectScale = ActorScale * 64f / 38f * 0.8f;
+        // 이펙트는 몸 크기 단계마다 그 크기로 따로 그려 둠 (Tools/EffectGen, 기준은 Docs/monster-art-guide.md 의 몸 px).
+        // 몬스터는 그림 캔버스 긴 변으로 고름: 40 이하 작음(_S), 56 이하 보통(_M), 88 이하 큼(접미사 없음), 112 이하 거대(_XL), 그 위 초거대(_XXL).
+        // 플레이어(몸 57px)는 큼. 단계 그림이 없으면 큼.
+        static string SizeSuffix(Actor a)
+        {
+            var sp = a.Monster && a.Sprite != null ? a.Sprite.sprite : null;
+            if (sp == null) return "";
+            float side = Mathf.Max(sp.rect.width, sp.rect.height);
+            return side <= 40f ? "_S" : side <= 56f ? "_M" : side <= 88f ? "" : side <= 112f ? "_XL" : "_XXL";
+        }
+
+        static SpriteFlipbook SizedEffect(string name, Actor a, SpriteFlipbook normal)
+        {
+            var suffix = SizeSuffix(a);
+            return suffix.Length > 0 ? LoadEffect(name + suffix) ?? normal : normal;
+        }
 
         // 물들일 색 (이펙트 색과 맞춤). 없는 종류는 이펙트만
         static readonly Dictionary<StatusEffect, Color> StatusTints = new Dictionary<StatusEffect, Color>
@@ -367,7 +381,7 @@ namespace Terminus.Game.Client
                 var old = prev.Find(x => x.Type == s.Type);
                 if (old != null && s.Value <= old.Value && s.Duration <= old.Duration) continue;
                 var fb = LoadEffect("Status_" + s.Type);
-                if (fb != null) SpawnEffect(fb, a.Root.transform.position, StatusEffectScale);
+                if (fb != null) SpawnEffect(SizedEffect("Status_" + s.Type, a, fb), a.Root.transform.position);
                 if (StatusTints.TryGetValue(s.Type, out var tint)) Flash(a, tint);
             }
         }
@@ -379,12 +393,12 @@ namespace Terminus.Game.Client
             return cam != null && target.x < cam.transform.position.x;
         }
 
-        void SpawnEffect(SpriteFlipbook fb, Vector3 at, float scale, bool flipX = false)
+        // 배율 1 (640x360 도트 격자): 크기는 그림에 이미 들어 있음
+        void SpawnEffect(SpriteFlipbook fb, Vector3 at, bool flipX = false)
         {
             var go = new GameObject("FX_" + fb.name);
             go.transform.SetParent(transform, false);
             go.transform.position = at;
-            go.transform.localScale = Vector3.one * scale;
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sortingOrder = BehindEffects.Contains(fb.name) ? BehindSortingOrder : EffectSortingOrder;
             sr.flipX = flipX;
@@ -501,6 +515,7 @@ namespace Terminus.Game.Client
                 if (!_monsters.TryGetValue(m.Id, out var actor))
                 {
                     actor = MakeActor("M_" + m.Name, ActorScale);
+                    actor.Monster = true;
                     var visual = MonsterVisualSet.LoadBySource(m.VisualSource) ?? MonsterVisualSet.LoadBySource("slime_blue");
                     actor.MonsterAnim = actor.Body.gameObject.AddComponent<MonsterAnimator>();
                     if (visual != null) actor.MonsterAnim.SetVisual(visual);

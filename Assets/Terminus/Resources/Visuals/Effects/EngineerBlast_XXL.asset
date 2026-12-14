@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: EngineerBlast_XXL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 23881f0d7097c574bb798e8d4e65c438, type: 3}
+  - {fileID: 21300000, guid: 9cea5877a7a03024aa30d748d860c96f, type: 3}
+  - {fileID: 21300000, guid: d328fdccb60fa3d40804b3dbedbedb74, type: 3}
+  - {fileID: 21300000, guid: 666e055a5bb783f40812c2e1c8582c33, type: 3}
+  - {fileID: 21300000, guid: ba5bcea60ca63114a839c5aaf8ad753d, type: 3}
+  - {fileID: 21300000, guid: a35a523ff7d38ca4f831b4a4d91c8cde, type: 3}
+  - {fileID: 21300000, guid: c19901e78ac62e046af4fa6451a60536, type: 3}
+  - {fileID: 21300000, guid: 7f7eafaf1ec383446a60ef5563e502c0, type: 3}
+  - {fileID: 21300000, guid: 323b35b0b0ce6614fa7a3c03b7a46397, type: 3}
+  - {fileID: 21300000, guid: d1b1993d91daedc42b0a51357d4281f8, type: 3}
+  - {fileID: 21300000, guid: f5db3bb8685ddbc46b81e0f175895adf, type: 3}
+  - {fileID: 21300000, guid: 0caae26fbfc0e4a4c831e30270613365, type: 3}
+  - {fileID: 21300000, guid: d44c9dd4f7ea5a046b718552e1e38087, type: 3}
+  FramesPerSecond: 12

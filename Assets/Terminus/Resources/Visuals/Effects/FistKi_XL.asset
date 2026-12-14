@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FistKi_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 2c808a8a856fda048b16073363fe397c, type: 3}
+  - {fileID: 21300000, guid: 10095d2ca527c2a41bba2829b0fe9cb8, type: 3}
+  - {fileID: 21300000, guid: a1ab5fac11f7520449b06038344fc35d, type: 3}
+  - {fileID: 21300000, guid: f2481eeea9ece1c4db04b8c9654801b9, type: 3}
+  - {fileID: 21300000, guid: 055ab3b9e08ab194b80bd0bbb66a15a5, type: 3}
+  - {fileID: 21300000, guid: 0373e0926e0300345b2bf5dac2df7d22, type: 3}
+  - {fileID: 21300000, guid: d3550d6dbaf39684b97e783dbdb45535, type: 3}
+  - {fileID: 21300000, guid: 2a04437131ba5e04fb3e9e5fb20c406a, type: 3}
+  FramesPerSecond: 12

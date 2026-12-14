@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: Status_Ice_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: f6633679f21eac84896aa484d8654060, type: 3}
+  - {fileID: 21300000, guid: b37879392a8769446aa047e03e0e38f6, type: 3}
+  - {fileID: 21300000, guid: 8fd251a23c1dbde46899b06d0b68ecf9, type: 3}
+  - {fileID: 21300000, guid: a183be5148d589a4ab793f5a1bbd5be0, type: 3}
+  - {fileID: 21300000, guid: fed9353327c41254ab243b9117c8a8c3, type: 3}
+  - {fileID: 21300000, guid: c6267383c984e8544a306e5ba56df97d, type: 3}
+  - {fileID: 21300000, guid: 0bb3e5ac4f09c1f41bf2475e2e01317a, type: 3}
+  - {fileID: 21300000, guid: d0f8f43b877507241b6a610a135318d0, type: 3}
+  - {fileID: 21300000, guid: 35ca438e63a423d4ba0f991a0d004d0b, type: 3}
+  FramesPerSecond: 12

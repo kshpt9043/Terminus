@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: Status_Counter_M
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: c28dfdf371f094d45943fbdb93d648eb, type: 3}
+  - {fileID: 21300000, guid: 9b60a5cf1ce3caf4188039ef7921ebd3, type: 3}
+  - {fileID: 21300000, guid: b7a2973e221d2af4794cf85f455dd48a, type: 3}
+  - {fileID: 21300000, guid: 02f7b4abd55b4274893c99b70a51d7ea, type: 3}
+  - {fileID: 21300000, guid: d1ebf179c48935845bb53e83d41bcab2, type: 3}
+  - {fileID: 21300000, guid: d95548f5159e0f74db53c54c7ac2b796, type: 3}
+  - {fileID: 21300000, guid: fa81fd1f204d37c448c544921ef21e95, type: 3}
+  - {fileID: 21300000, guid: 1a971be687d290f4eb16b28f4994a2c3, type: 3}
+  - {fileID: 21300000, guid: 728c85aeb3547df49a15e72cc9746cff, type: 3}
+  FramesPerSecond: 12

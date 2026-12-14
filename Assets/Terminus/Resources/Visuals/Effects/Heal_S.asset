@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: Heal_S
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 4feda8d6d470d8b449216ec5b9c14f43, type: 3}
+  - {fileID: 21300000, guid: a7b5c56a7653aac40ae22630c62438ca, type: 3}
+  - {fileID: 21300000, guid: 89f4be0277cd9bf4b9efb839807b8273, type: 3}
+  - {fileID: 21300000, guid: a076ce551990a9f459183afe8242ad1e, type: 3}
+  - {fileID: 21300000, guid: 8c7e14cee0c0ef849ad31e58fbff5ae0, type: 3}
+  - {fileID: 21300000, guid: 4a07a4ee24576674cac949448d0fd360, type: 3}
+  - {fileID: 21300000, guid: 9cfc092939b3c0341b2eb5cdcb316890, type: 3}
+  - {fileID: 21300000, guid: d639a6c3a0daae741ba25d0e2fa1d4c6, type: 3}
+  - {fileID: 21300000, guid: f6ab606ca6890664fa8df3c53e8904dc, type: 3}
+  FramesPerSecond: 12

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: PaladinSlash_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 825c5648b39c88c47bcbf7b773e2c0bf, type: 3}
+  - {fileID: 21300000, guid: 8f14f0281f2d3e8469df02120f244969, type: 3}
+  - {fileID: 21300000, guid: 1e0171cba4400854f961c76f9bb3e502, type: 3}
+  - {fileID: 21300000, guid: d8d5b59f9d82a1941956bc79d75230c9, type: 3}
+  - {fileID: 21300000, guid: 9dff4faebb3181f438fa95ec099d586d, type: 3}
+  - {fileID: 21300000, guid: 6bc20f5e57e52f94d8a04dbeb64eaf38, type: 3}
+  - {fileID: 21300000, guid: 85dfef26d7232ce4287fea08dddca80c, type: 3}
+  - {fileID: 21300000, guid: 17aa316c0d4118c4f92e4605fd6352cf, type: 3}
+  - {fileID: 21300000, guid: 636722842b18c844683bc81d82baaad6, type: 3}
+  - {fileID: 21300000, guid: 87bc0f7e9be55764e95f937789980722, type: 3}
+  FramesPerSecond: 12

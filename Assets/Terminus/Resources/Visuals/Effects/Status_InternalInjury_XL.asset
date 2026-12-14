@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: Status_InternalInjury_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 7fb5d8b5271857347a0c900bada45eb3, type: 3}
+  - {fileID: 21300000, guid: bda9295fbd34361428b459afb5a17c27, type: 3}
+  - {fileID: 21300000, guid: 63da8a5eb9c32bf468934e5bd31e025e, type: 3}
+  - {fileID: 21300000, guid: 8583477f43c89ca46bdd6d8bb0fce121, type: 3}
+  - {fileID: 21300000, guid: 56558b40c16a0774281209ba885d6c75, type: 3}
+  - {fileID: 21300000, guid: b8b332237c7c72841bb84c1dfbfb7c80, type: 3}
+  - {fileID: 21300000, guid: 3b5169df644a94f4b83252cda1e641e4, type: 3}
+  - {fileID: 21300000, guid: 410b52ad490164d4c854b1a0c4ec4ec2, type: 3}
+  - {fileID: 21300000, guid: f9de0f01b5aad3345a57666b449f3fcc, type: 3}
+  FramesPerSecond: 12

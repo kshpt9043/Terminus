@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: ArcaneWave_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 8d8ed710dc60dd54794944d0245b9135, type: 3}
+  - {fileID: 21300000, guid: 375d89a3894ad6741b265a05d42f7cc5, type: 3}
+  - {fileID: 21300000, guid: 977d56e079631e7479f8569b4e05e6c4, type: 3}
+  - {fileID: 21300000, guid: e88f5e9bca05be94eaaf7b87f4bcae67, type: 3}
+  - {fileID: 21300000, guid: ac4b39421e7e14c4cae5ef4355f3c4ed, type: 3}
+  - {fileID: 21300000, guid: 70c547a4d2be3e446a53c2e018659d2c, type: 3}
+  - {fileID: 21300000, guid: 1d9ef7a9b62dc2a4187c1b01d708743e, type: 3}
+  - {fileID: 21300000, guid: 61a94077e57962e4d92afc4003f0d00c, type: 3}
+  - {fileID: 21300000, guid: 0c5ccf663f92116469fc87eb13bcea0c, type: 3}
+  - {fileID: 21300000, guid: 5ed3499122486f545b62905f866a7155, type: 3}
+  - {fileID: 21300000, guid: 1d8b14fd9b0496e43b21db24cd89e641, type: 3}
+  - {fileID: 21300000, guid: 65b780b48daf5fd4890b28a7775eb27f, type: 3}
+  - {fileID: 21300000, guid: cffec4b597e60714091f6b45444029ae, type: 3}
+  - {fileID: 21300000, guid: 0dfcdd59e005b3a4b9f50bcd75625e24, type: 3}
+  FramesPerSecond: 12

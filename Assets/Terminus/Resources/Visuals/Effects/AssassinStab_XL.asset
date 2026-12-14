@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: AssassinStab_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 6ce890adb6da06649ba72165f050427e, type: 3}
+  - {fileID: 21300000, guid: f35a53b35a5a1b1439f49b103573f2e5, type: 3}
+  - {fileID: 21300000, guid: 53d17fb54a6fcad47aa94731e3cdcd5a, type: 3}
+  - {fileID: 21300000, guid: 0eed3d67ba844934f91a551b4fa0557a, type: 3}
+  - {fileID: 21300000, guid: d5e1807d6cb5f6a43be42a016899a7a5, type: 3}
+  - {fileID: 21300000, guid: 0b65dfe30261f1049a0c8c342b035f1e, type: 3}
+  - {fileID: 21300000, guid: 2466085e079a2dd43be788fe2d89ac49, type: 3}
+  - {fileID: 21300000, guid: 843671f0a45b262468a9adde02f19dd0, type: 3}
+  - {fileID: 21300000, guid: cf4700d38b7a0714fb6ea4b2988a4596, type: 3}
+  - {fileID: 21300000, guid: 01d07cc8d108d3f47935c390b74916e9, type: 3}
+  - {fileID: 21300000, guid: 4c64af574290b9447bdbb4b3b46624c7, type: 3}
+  FramesPerSecond: 12

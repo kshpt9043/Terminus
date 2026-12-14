@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: CounterHit_XL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 4fe3b2697c68fa64a8d306bb67667060, type: 3}
+  - {fileID: 21300000, guid: 779df69a24f880645a1f074af0d99a32, type: 3}
+  - {fileID: 21300000, guid: 0906dc283c8cb824ab43510624f8c0c4, type: 3}
+  - {fileID: 21300000, guid: a42beef65dcd1b04389abe27f9673f76, type: 3}
+  - {fileID: 21300000, guid: 710bda3bac1a10a44be400fedc90f005, type: 3}
+  - {fileID: 21300000, guid: f5fdc02fd5044c14c9cc450a21dd85be, type: 3}
+  - {fileID: 21300000, guid: 39fc7d0d7c559c04887d481042957f1c, type: 3}
+  - {fileID: 21300000, guid: 83a2ea62a9864064da9ba858b00938dd, type: 3}
+  - {fileID: 21300000, guid: c709adef066a44549b31f156220e0463, type: 3}
+  FramesPerSecond: 12
