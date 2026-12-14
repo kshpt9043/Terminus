@@ -30,41 +30,7 @@
      "tag": "베이스 후보 · 움직임"
     }
    ],
-   "objects": [
-    {
-     "src": "pre:anim_obsidian_spire_a.webp",
-     "label": "흑요석 첨탑 A",
-     "file": "obsidian_spire_a",
-     "desc": "동굴 양 끝, 유황 빛",
-     "tag": "움직임",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_obsidian_spire_b.webp",
-     "label": "흑요석 첨탑 B",
-     "file": "obsidian_spire_b",
-     "desc": "",
-     "tag": "움직임",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_obsidian_spire_c.webp",
-     "label": "흑요석 첨탑 C",
-     "file": "obsidian_spire_c",
-     "desc": "",
-     "tag": "움직임",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_obsidian_spire_d.webp",
-     "label": "흑요석 첨탑 D",
-     "file": "obsidian_spire_d",
-     "desc": "",
-     "tag": "움직임",
-     "tagclass": "new"
-    }
-   ],
-   "note": "오브젝트는 베이스마다 따로, 화면 양 끝에만 (가운데는 비움). 화산재 평원은 양 끝에 기둥이 그려져 있어 오브젝트 없음, 흑요석 동굴은 양 끝에 흑요석 첨탑(유황 빛, 각각 20% 빠짐)."
+   "note": "오브젝트는 12-15 에 모두 뺌 (어색해서). 빛만 남김."
   },
   {
    "id": "f2",
@@ -91,72 +57,6 @@
      "src": "lava_temple/base_arches.png",
      "label": "base_arches · 용암 위 아치 회랑",
      "tag": "베이스 후보"
-    }
-   ],
-   "objects": [
-    {
-     "src": "lava_temple/salamander_statue_a.png",
-     "label": "샐러맨더 석상 A",
-     "file": "salamander_statue_a",
-     "desc": "회랑 양 끝",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "lava_temple/salamander_statue_b.png",
-     "label": "샐러맨더 석상 B",
-     "file": "salamander_statue_b",
-     "desc": "",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "lava_temple/salamander_statue_c.png",
-     "label": "샐러맨더 석상 C",
-     "file": "salamander_statue_c",
-     "desc": "",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "lava_temple/salamander_statue_d.png",
-     "label": "샐러맨더 석상 D",
-     "file": "salamander_statue_d",
-     "desc": "",
-     "tag": "랜덤 후보",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_offering_urns_a.webp",
-     "label": "공물 항아리 A",
-     "file": "offering_urns_a",
-     "desc": "신전 양 끝, 0.65배, 촛불 빛",
-     "tag": "움직임",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_offering_urns_b.webp",
-     "label": "공물 항아리 B",
-     "file": "offering_urns_b",
-     "desc": "",
-     "tag": "움직임",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_offering_urns_c.webp",
-     "label": "공물 항아리 C",
-     "file": "offering_urns_c",
-     "desc": "",
-     "tag": "움직임",
-     "tagclass": "new"
-    },
-    {
-     "src": "pre:anim_offering_urns_d.webp",
-     "label": "공물 항아리 D",
-     "file": "offering_urns_d",
-     "desc": "",
-     "tag": "움직임",
-     "tagclass": "new"
     }
    ],
    "note": "불의 신전은 양 끝에 공물 항아리(0.65배, 촛불 빛), 아치 회랑은 양 끝에 샐러맨더 석상. 각각 20% 빠짐. 화로·룬 오벨리스크는 뺌."

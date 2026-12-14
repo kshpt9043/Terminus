@@ -20,75 +20,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a21431b02b4bb8543affddf06ca4bd35, type: 3}
   BaseRandomFlip: 1
   BaseGroundLine: 243
-  Props:
-  - Sprite: {fileID: 21300000, guid: 7634f8304e0247bf981722dbd9fb6356, type: 3}
-    Alternates:
-    - {fileID: 21300000, guid: d6852cb3599e40debc0e155cec416940, type: 3}
-    - {fileID: 21300000, guid: 3ce60b39f877456097f8591063fea823, type: 3}
-    - {fileID: 21300000, guid: a2f458fe3b7047c6a968d25a38ccae54, type: 3}
-    ViewPos: {x: 0.06, y: 0.395}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0.2
-    XJitter: 0.01
-    OnlyBase: 1
-    Scale: 0.65
-    GlowColor: {r: 1, g: 0.7, b: 0.35, a: 1}
-    GlowIntensity: 0.4
-    GlowRadius: 0.7
-    GlowOffset: {x: 0, y: 0.03}
-  - Sprite: {fileID: 21300000, guid: 7634f8304e0247bf981722dbd9fb6356, type: 3}
-    Alternates:
-    - {fileID: 21300000, guid: d6852cb3599e40debc0e155cec416940, type: 3}
-    - {fileID: 21300000, guid: 3ce60b39f877456097f8591063fea823, type: 3}
-    - {fileID: 21300000, guid: a2f458fe3b7047c6a968d25a38ccae54, type: 3}
-    ViewPos: {x: 0.94, y: 0.395}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0.2
-    XJitter: 0.01
-    OnlyBase: 1
-    Scale: 0.65
-    GlowColor: {r: 1, g: 0.7, b: 0.35, a: 1}
-    GlowIntensity: 0.4
-    GlowRadius: 0.7
-    GlowOffset: {x: 0, y: 0.03}
-  - Sprite: {fileID: 21300000, guid: 917943a4ceef4f658dde0b81a4fc60d1, type: 3}
-    Alternates:
-    - {fileID: 21300000, guid: 4b5ebd0d55a74ea484a4e8a54d391b22, type: 3}
-    - {fileID: 21300000, guid: 477a91972fc6424186b6b9c1cfe29859, type: 3}
-    - {fileID: 21300000, guid: 60e3ba9fd1b54cf19d098ee918f52f28, type: 3}
-    ViewPos: {x: 0.06, y: 0.395}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0.2
-    XJitter: 0.01
-    OnlyBase: 2
-    Scale: 0
-    GlowColor: {r: 0, g: 0, b: 0, a: 0}
-    GlowIntensity: 0
-    GlowRadius: 0
-    GlowOffset: {x: 0, y: 0}
-  - Sprite: {fileID: 21300000, guid: 917943a4ceef4f658dde0b81a4fc60d1, type: 3}
-    Alternates:
-    - {fileID: 21300000, guid: 4b5ebd0d55a74ea484a4e8a54d391b22, type: 3}
-    - {fileID: 21300000, guid: 477a91972fc6424186b6b9c1cfe29859, type: 3}
-    - {fileID: 21300000, guid: 60e3ba9fd1b54cf19d098ee918f52f28, type: 3}
-    ViewPos: {x: 0.94, y: 0.395}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0.2
-    XJitter: 0.01
-    OnlyBase: 2
-    Scale: 0
-    GlowColor: {r: 0, g: 0, b: 0, a: 0}
-    GlowIntensity: 0
-    GlowRadius: 0
-    GlowOffset: {x: 0, y: 0}
+  Props: []
   AmbientColor: {r: 0.85, g: 0.6, b: 0.55, a: 1}
   AmbientIntensity: 0.6
   AmbientIntensityJitter: 0.12
@@ -103,14 +35,10 @@ MonoBehaviour:
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
   Spawns: []
-  PropAnimations:
-  - {fileID: 11400000, guid: e883bdc356345f0429f2b81f64255339, type: 2}
-  - {fileID: 11400000, guid: 8a51fabf3d29abd4b8b28b058fb1aa9c, type: 2}
-  - {fileID: 11400000, guid: 3c44b368019d395498ea230f01a66eb0, type: 2}
-  - {fileID: 11400000, guid: 509944041ad7abf4096fe2c0d4b6f761, type: 2}
+  PropAnimations: []
   BaseOverlays:
   - OnlyBase: 1
-    Pixel: {x: 304, y: 108}
+    Pixel: {x: 304, y: 98}
     Flipbook: {fileID: 11400000, guid: bb2643213616c1643bdd585d7ee00841, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}

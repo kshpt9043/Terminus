@@ -19,78 +19,8 @@ MonoBehaviour:
   BaseAlternates:
   - {fileID: 21300000, guid: e2d84c8edeb1a8e40ba6adaddc147e7f, type: 3}
   BaseRandomFlip: 1
-  BaseGroundLine: 243
-  Props:
-  - Sprite: {fileID: 21300000, guid: 0beadd6f25b82014e91eb39ea452cb04, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.04, y: 0.4}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 0
-    SkipChance: 0
-    XJitter: 0.015
-    OnlyBase: 0
-    Scale: 0
-    GlowColor: {r: 0.55, g: 1, b: 0.45, a: 1}
-    GlowIntensity: 0.9
-    GlowRadius: 2.2
-    GlowOffset: {x: 0, y: 0.3}
-  - Sprite: {fileID: 21300000, guid: 5a9fe5c39b7123545a186e52b773363e, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.965, y: 0.4}
-    Order: -60
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0.3
-    XJitter: 0.01
-    OnlyBase: 0
-    Scale: 0
-    GlowColor: {r: 0, g: 0, b: 0, a: 0}
-    GlowIntensity: 0
-    GlowRadius: 0
-    GlowOffset: {x: 0, y: 0}
-  - Sprite: {fileID: 21300000, guid: 63952917bd8eec647aeb8bec6c7b1163, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.51, y: 0.4}
-    Order: -61
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0
-    XJitter: 0.03
-    OnlyBase: 0
-    Scale: 0
-    GlowColor: {r: 0.85, g: 1, b: 0.45, a: 1}
-    GlowIntensity: 0.7
-    GlowRadius: 2
-    GlowOffset: {x: 0, y: 0.17}
-  - Sprite: {fileID: 21300000, guid: 0beadd6f25b82014e91eb39ea452cb04, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.575, y: 0.4}
-    Order: -62
-    FlipX: 0
-    RandomFlip: 0
-    SkipChance: 0.5
-    XJitter: 0.01
-    OnlyBase: 0
-    Scale: 0
-    GlowColor: {r: 0.55, g: 1, b: 0.45, a: 1}
-    GlowIntensity: 0.8
-    GlowRadius: 2
-    GlowOffset: {x: 0, y: 0.3}
-  - Sprite: {fileID: 21300000, guid: 6e9c0f7b100875c49b72a9bcf730c4e0, type: 3}
-    Alternates: []
-    ViewPos: {x: 0.45, y: 0.345}
-    Order: -20
-    FlipX: 0
-    RandomFlip: 1
-    SkipChance: 0.4
-    XJitter: 0.04
-    OnlyBase: 0
-    Scale: 0
-    GlowColor: {r: 0, g: 0, b: 0, a: 0}
-    GlowIntensity: 0
-    GlowRadius: 0
-    GlowOffset: {x: 0, y: 0}
+  BaseGroundLine: 240
+  Props: []
   AmbientColor: {r: 0.5, g: 0.52, b: 0.85, a: 1}
   AmbientIntensity: 0.6
   AmbientIntensityJitter: 0.12
@@ -105,8 +35,7 @@ MonoBehaviour:
   LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
   LightningIntensity: 1.2
   Spawns: []
-  PropAnimations:
-  - {fileID: 11400000, guid: 78a1544dcea95c749a706ce02ead229a, type: 2}
+  PropAnimations: []
   BaseOverlays: []
   GlowFlicker: 0.15
   ParticleColor: {r: 0, g: 0, b: 0, a: 0}

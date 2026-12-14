@@ -39,8 +39,8 @@ namespace Terminus.Game.Client
         // 플레이어 4명은 앞줄 높이에 한 줄로, 간격 0.095 (12-15 사용자: 앞뒤 2x2 는 어색, 모이면 애니메이션·파티클이 겹쳐 오른쪽으로 넓힘). 0 이 몬스터 쪽
         static readonly Vector2[] PlayerSlots =
         {
-            new Vector2(0.45f, FrontRowViewY), new Vector2(0.355f, FrontRowViewY),
-            new Vector2(0.26f, FrontRowViewY), new Vector2(0.165f, FrontRowViewY),
+            new Vector2(0.355f, FrontRowViewY), new Vector2(0.26f, FrontRowViewY),
+            new Vector2(0.165f, FrontRowViewY), new Vector2(0.07f, FrontRowViewY),
         };
 
         /// <summary>플레이어 자리 (화면 비율, 발밑). 배경 미리보기도 씀</summary>

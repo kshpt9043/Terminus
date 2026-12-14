@@ -18,7 +18,7 @@ MonoBehaviour:
   Base: {fileID: 21300000, guid: 663e9f98f997a1941a708e7722f0b566, type: 3}
   BaseAlternates: []
   BaseRandomFlip: 0
-  BaseGroundLine: 243
+  BaseGroundLine: 233
   Props:
   - Sprite: {fileID: 0}
     Alternates: []
