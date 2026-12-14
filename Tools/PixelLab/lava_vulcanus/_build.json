@@ -1,0 +1,12 @@
+{
+  "name": "lava_vulcanus",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/a5778664-1f36-4e47-b3b5-6f54fb8692ee",
+  "idle": "8c2bda1c-813d-4b9b-b2b5-da936ff1e194",
+  "attack": "9dd89872-8eda-42de-89c0-94981b70f20c",
+  "hit": "3c90c3a0-ab10-41d3-8d44-3f6d00639621",
+  "defend": "4aba93ba-c96d-4fee-b2d3-499b2056d0c8",
+  "special": "5fcaee98-59a0-4700-883c-f48f7a3f87fe",
+  "death": "df415229-d09a-42b0-9678-909f12bdebd7",
+  "attack_mode": "raw",
+  "hit_mode": "raw"
+}

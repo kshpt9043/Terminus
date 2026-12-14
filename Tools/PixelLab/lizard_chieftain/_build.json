@@ -1,0 +1,4 @@
+{"name":"lizard_chieftain","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/638fd1b5-549d-4226-8f14-2d73eb6ab29b",
+"idle":"49815a32-d0b2-4e74-908b-96e08593f753","attack":"d578368c-af5c-4f3e-a756-5fb73682ab9e","hit":"330dcd3d-7e0b-473a-bb8c-09d02a0857f3",
+"defend":"8909c39f-bbc7-4dc3-bebf-44d5f5a2ff0b","special":"82baaef8-cd42-46b8-a259-968eedb1663f","death":"e382fee7-9d83-4ab1-833d-2c2e9c3c7894",
+"attack_mode":"raw","hit_mode":"raw"}

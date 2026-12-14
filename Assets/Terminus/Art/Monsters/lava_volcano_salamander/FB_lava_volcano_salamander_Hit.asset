@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_volcano_salamander_Hit
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: cc173b2935d161c46970a31efff97834, type: 3}
+  - {fileID: 21300000, guid: 054f1c9f2477e904abdac195959d18d3, type: 3}
+  - {fileID: 21300000, guid: 288afa3c5105c60459cd6f383fb6db10, type: 3}
+  - {fileID: 21300000, guid: 19b1e1de0560b8445b7fc4198ca485f0, type: 3}
+  - {fileID: 21300000, guid: a2d1d738f6f21bd4f88ed53df8f44f09, type: 3}
+  - {fileID: 21300000, guid: a9f542da43c3efb43b28726d0ea9e2da, type: 3}
+  - {fileID: 21300000, guid: 0aabc6e0d15394742ae805224c06f2c9, type: 3}
+  FramesPerSecond: 10

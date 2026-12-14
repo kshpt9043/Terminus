@@ -1,0 +1,4 @@
+{"name":"lizard_assassin","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/32c173e7-983a-472c-9897-e43da99307f2",
+"idle":"9663ac7f-1ba7-4bb1-a01b-177b5dc9bcfc","attack":"a34cac70-4ccd-49c1-bce2-f6edd3fd8b20","hit":"f9d2f4fd-38b7-4e3b-a703-f46ef7dc5753",
+"defend":"5f674f6e-7ffe-4a89-aef3-7969a3aa9b55","special":"364dcd9c-ff4a-4d5a-8315-e485d9550647","death":"87487fd7-f901-4ad3-8150-4224e200fa73",
+"attack_mode":"raw","hit_mode":"raw"}

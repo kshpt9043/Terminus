@@ -1,0 +1,4 @@
+{"name":"lizard_guardian","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/50583ee9-5a58-4d21-ab43-401a0069caff",
+"idle":"52ee17c2-7fc0-4bec-8174-2265dda82568","attack":"e78f3270-0077-4049-a602-c938aaa36168","hit":"1a76f76d-ac51-41eb-a1ac-457665bac3fc",
+"defend":"c7d72ac6-f1aa-494d-acb3-4674b54cfb6d","special":"3df3fa56-8faa-4400-8da1-c3330191c92f","death":"ce12c17f-9086-400e-9a32-16d3d6eb69ae",
+"attack_mode":"raw","hit_mode":"raw","no_mirror":true}

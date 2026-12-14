@@ -1,0 +1,4 @@
+{"name":"lizard_champion","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/0161a5cf-5a12-4c31-941a-d55e1a5321bc",
+"idle":"77a6be07-971c-437a-96c5-1787c2f58ec7","attack":"38a762d3-c77f-4a16-81a0-7960a4fa2535","hit":"392d346e-f37a-4591-82cc-cfb31fb9d5e7",
+"defend":"731a84bf-d8d6-4cc3-b29e-8be1ab447ec5","special":"d6c9fa50-45c6-4d11-9161-95252aa45447","death":"113c3eac-f939-4eca-9da2-038273164f14",
+"attack_mode":"raw","hit_mode":"raw"}

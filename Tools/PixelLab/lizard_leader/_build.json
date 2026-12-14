@@ -1,0 +1,4 @@
+{"name":"lizard_leader","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/c345f7a8-c98b-4d86-9971-bb2f1addc9f8",
+"idle":"ac642259-bd44-447a-8462-8315167c1493","attack":"d19ff60b-0d87-4a48-8ad9-9ccd68ce72ff","hit":"db7a3732-7fc3-43c3-9734-41a13a73cc86",
+"defend":"fef7e3e8-e049-43f8-be23-e356e44f34ac","special":"0f997356-d80b-4c89-bdfa-1c6144cc8e1b","death":"c62543a7-6ebe-4f55-b6d2-e24fb3c5a2ef",
+"attack_mode":"raw","hit_mode":"raw"}

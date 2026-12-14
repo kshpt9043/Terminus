@@ -1,0 +1,12 @@
+{
+  "name": "lava_ash_wraith",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/0169ec0a-3ab3-4e06-afc6-6d03f7a1dc70",
+  "idle": "c8a50ff7-cb00-4856-bcdc-16b219bc660c",
+  "attack": "ce39b9ff-c36f-4665-9d8f-9c80205c4aa1",
+  "hit": "dce3071f-ffab-40c6-9b14-607f8238e68f",
+  "defend": "a78d12e5-18c2-4eb1-84e3-e25a28b2e90d",
+  "special": "54f618d5-b85f-4a0d-a24d-076f1b56d2cc",
+  "death": "ccf4aa7e-2b07-450a-a8f9-4f6e9509d1fc",
+  "attack_mode": "raw",
+  "hit_mode": "raw"
+}

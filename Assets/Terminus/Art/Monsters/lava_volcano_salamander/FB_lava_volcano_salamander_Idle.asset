@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_volcano_salamander_Idle
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 3af78dc872b684e4fb5295659898bf02, type: 3}
+  - {fileID: 21300000, guid: 9e26047bdd1856641b664be4f378f6f0, type: 3}
+  - {fileID: 21300000, guid: 40b1211bb3e291843a5242bcf5cd4963, type: 3}
+  - {fileID: 21300000, guid: 4a7ca27b94e774d4b840eaa0e5d9739b, type: 3}
+  - {fileID: 21300000, guid: 30ae17ed59c63954e8df896d0a351996, type: 3}
+  - {fileID: 21300000, guid: 38e79415e2f941d4d9f3440fbf258ae6, type: 3}
+  - {fileID: 21300000, guid: 39c02f5493b4c384ab45029c0cdb75d2, type: 3}
+  - {fileID: 21300000, guid: 9395ca369eb00aa46af13cc1c35f1164, type: 3}
+  - {fileID: 21300000, guid: e0a384c42af423b45a3278a164f50bee, type: 3}
+  FramesPerSecond: 10

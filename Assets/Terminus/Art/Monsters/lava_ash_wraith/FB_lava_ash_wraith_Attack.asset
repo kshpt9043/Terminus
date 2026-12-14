@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_ash_wraith_Attack
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 2e9361cc041178940a9f26bd223449ce, type: 3}
+  - {fileID: 21300000, guid: 76c79aa70844f484aa71266214244538, type: 3}
+  - {fileID: 21300000, guid: afa2772a8465d52479a061742ad2e643, type: 3}
+  - {fileID: 21300000, guid: cf3365062cf518a4bbcf19ebc6875c3d, type: 3}
+  - {fileID: 21300000, guid: eb8cb9b8dfcafc942a2367557f41b8b5, type: 3}
+  - {fileID: 21300000, guid: 38fdbae1ce5c3bc4c87e180a6e895795, type: 3}
+  - {fileID: 21300000, guid: fc2b0a251a8a0a84892d1fd54cf6febd, type: 3}
+  - {fileID: 21300000, guid: 5b27c82995f866142a338412e8839692, type: 3}
+  - {fileID: 21300000, guid: f1f83dfef50ca1a4e8d9dc71faa2033f, type: 3}
+  FramesPerSecond: 10

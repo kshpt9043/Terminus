@@ -1,0 +1,12 @@
+{
+  "name": "lizard_spearman",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/619dc7b9-8a72-479c-a5b8-ab4af3740fa2",
+  "idle": "9da8a12e-ca71-48ad-9d97-8a973b6c7c3f",
+  "attack": "75cd229f-b2e1-4c33-976b-a87b74b88f2b",
+  "hit": "20185ce3-8d1c-4e2c-a7cb-8b82704e2e64",
+  "defend": "00bdb950-d34f-4429-b741-78f30d931240",
+  "special": "621993a1-43ca-4e85-8d21-d80f034c370f",
+  "death": "edf6ff70-2784-4db3-9459-ddc8fc3134ef",
+  "attack_mode": "raw",
+  "hit_mode": "raw"
+}

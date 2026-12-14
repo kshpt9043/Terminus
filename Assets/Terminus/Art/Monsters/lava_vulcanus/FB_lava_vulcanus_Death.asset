@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_vulcanus_Death
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 199ec0da56f95604a92131715f92a7f0, type: 3}
+  - {fileID: 21300000, guid: 31da3ffc05a892f41b06260def508041, type: 3}
+  - {fileID: 21300000, guid: dce36c9d43579234e8ab955669aa6f6c, type: 3}
+  - {fileID: 21300000, guid: cdd01041c1bfc9c408618ff3a889af2e, type: 3}
+  - {fileID: 21300000, guid: a0a91b6f44930cd4192ace85c46f393c, type: 3}
+  - {fileID: 21300000, guid: 8faba76e7d53a0e44b915cf09592bb66, type: 3}
+  - {fileID: 21300000, guid: 02220f8e080a8fa41a1871d2b7280777, type: 3}
+  - {fileID: 21300000, guid: 83d6ccebc4370c6499fe848625369d6d, type: 3}
+  - {fileID: 21300000, guid: 38d0eb17c887e22458bc7ea1f46ec18d, type: 3}
+  - {fileID: 21300000, guid: b006ef87a89a60f4485c0f2383a73219, type: 3}
+  - {fileID: 21300000, guid: fe4c884674abb894da597a81c7e0dd34, type: 3}
+  - {fileID: 21300000, guid: 334841a525efce64b804aedbbbc77634, type: 3}
+  - {fileID: 21300000, guid: ebbd66b624ecc194db1c658d5359bdab, type: 3}
+  - {fileID: 21300000, guid: 32284945a2df9d34d9b2cb6afc5adaa8, type: 3}
+  - {fileID: 21300000, guid: a26bea1a6ad8ef64eb42ee7be4e20160, type: 3}
+  FramesPerSecond: 10

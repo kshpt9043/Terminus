@@ -1,0 +1,27 @@
+{
+ "name": "lizard_destroyer",
+ "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/73c495e6-b6f4-4ffa-a239-a84712e471ed",
+ "idle": "1395f57a-3371-4f5e-82a2-8dc8f3b23c65",
+ "attack": "6b018472-2e26-4560-b668-7f5fdf3eb246",
+ "hit": "fe66db88-34e3-4b95-8193-ce6af150f9f7",
+ "defend": "ce7b26b2-8d13-4ed4-b0fa-61d736b5663c",
+ "special": "076a9c20-65d9-45a8-97c7-222b54ee2f18",
+ "death": "ce7805b4-e6cd-418f-9e2c-9cc98b646557",
+ "attack_mode": "raw",
+ "hit_mode": "raw",
+ "keep_main": [
+  "hit",
+  "attack"
+ ],
+ "close_eyes": {
+  "death": {
+   "from": 9,
+   "box": [
+    14,
+    60,
+    34,
+    78
+   ]
+  }
+ }
+}

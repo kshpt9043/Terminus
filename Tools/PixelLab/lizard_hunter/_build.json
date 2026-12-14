@@ -1,0 +1,4 @@
+{"name":"lizard_hunter","object":"https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/21262b0e-41b1-4c32-a653-721884e37599",
+"idle":"09ca738a-2f15-4ee0-a49c-d34bfca77be7","attack":"139377ec-f0ef-478f-bdd0-8ea804527379","hit":"fb348958-9930-44ae-afd3-be506ee235b8",
+"defend":"113b12a3-20fd-45f4-b0b4-9f157d231046","special":"22c57155-f234-4153-9923-c0b20bbd11ab","death":"06b00e19-33a3-4dfe-aa40-2c0db220cbfa",
+"attack_mode":"raw","hit_mode":"raw"}

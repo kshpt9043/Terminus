@@ -1,0 +1,12 @@
+{
+  "name": "lizard_warrior",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/1be49f73-e5ca-44e1-9f05-48925d632a30",
+  "idle": "494a0f89-3e95-4b6b-82dd-3377e999eb55",
+  "attack": "8548f4a4-2a64-4228-9df6-28a0acb6f699",
+  "hit": "c4aaa3a1-e78d-467c-aa22-ae2d09e65c3d",
+  "defend": "b5febd49-fe02-4cff-b79c-6dafa7b37253",
+  "special": "6b5b1132-2f8d-47ba-8708-5cace3f9ff1d",
+  "death": "0299d19f-79ba-4d88-838a-01dea167a8b8",
+  "attack_mode": "raw",
+  "hit_mode": "raw"
+}

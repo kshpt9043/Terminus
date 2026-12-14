@@ -1,0 +1,12 @@
+{
+  "name": "lizard_raider",
+  "object": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/a0e72fb6-30d5-48e6-8038-473d53fadd5f/3f56b8a6-9aec-4eea-9050-9435ba4820e4",
+  "idle": "d15061a8-0a12-49af-ab8a-1747def9814a",
+  "attack": "e6b02a19-59d9-45cb-9694-f2b354229ca0",
+  "hit": "748bf023-6890-4106-b7c7-a63a22ae4782",
+  "defend": "83b86c3e-f658-4517-b268-de5cc48916cb",
+  "special": "05b5bae0-be32-41fb-a371-e30dc005aaf2",
+  "death": "73f903b2-08d0-4f0d-845f-db399d01d4aa",
+  "attack_mode": "raw",
+  "hit_mode": "raw"
+}
