@@ -42,6 +42,16 @@ namespace Terminus.Run
             settlement.BonusGold = adjust.BonusGold;
             settlement.BonusReason = adjust.BonusReason ?? "";
 
+            // 분기 보상: 판매가 +10% / 단계 (던전의 힘이 진한 유물을 종교·마탑이 비싸게 삼)
+            float priceScale = BranchRules.SellPriceScale(runState.Branch);
+            if (priceScale != 1f)
+            {
+                for (int i = 0; i < settlement.RelicGold.Count; ++i)
+                {
+                    settlement.RelicGold[i] = (int)Math.Round(settlement.RelicGold[i] * priceScale, MidpointRounding.AwayFromZero);
+                }
+            }
+
             // 퀘스트 골드 보상 (대상 Gold). 깬 퀘스트 보상이라 전멸해도 줌
             if (runState.QuestGold > 0)
             {
@@ -49,6 +59,14 @@ namespace Terminus.Run
                 settlement.BonusReason = string.IsNullOrEmpty(settlement.BonusReason)
                     ? "퀘스트 보상"
                     : settlement.BonusReason + " · 퀘스트 보상";
+            }
+
+            // 퀘스트 보상 유물: 그 퀘스트를 전에 깬 적이 있고 이번에도 깼을 때만 보관 가능, 아니면 무조건 판매 (사용자 결정 12-11)
+            foreach (var e in runState.QuestRelics)
+            {
+                if (e.bCleared && !settlement.ClearedQuests.Contains(e.Quest)) settlement.ClearedQuests.Add(e.Quest);
+                bool keepable = e.bCleared && profile.HasClearedQuest(e.Quest);
+                if (!keepable && settlement.Relics.Contains(e.Relic) && !settlement.ForcedSale.Contains(e.Relic)) settlement.ForcedSale.Add(e.Relic);
             }
 
             // 하드 모드에서 죽으면 들고 간 창고 유물이 창고(도감)에서 사라짐 (사용자 결정 10-08)
@@ -83,8 +101,9 @@ namespace Terminus.Run
         }
 
         // 누를 때마다 보관 <-> 판매 (언리얼 HandleRelicClicked)
-        public static void ToggleKept(List<string> kept, string relicRow)
+        public static void ToggleKept(List<string> kept, string relicRow, PendingSettlement settlement = null)
         {
+            if (settlement != null && settlement.ForcedSale.Contains(relicRow)) return;   // 무조건 판매되는 퀘스트 유물
             if (!kept.Remove(relicRow)) kept.Add(relicRow);
         }
 
@@ -96,6 +115,7 @@ namespace Terminus.Run
             if (!profile.HasPendingSettlement) return null;
 
             var settlement = profile.GetPendingSettlement();
+            kept = new List<string>(kept).FindAll(r => !settlement.ForcedSale.Contains(r));
             var result = new SettlementResult();
             foreach (var row in kept)
             {

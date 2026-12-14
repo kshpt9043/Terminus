@@ -111,14 +111,14 @@ namespace Terminus.Dungeon
             var ps = p.Run;
             var relic = GameData.FindRelicRow(relicRow);
             if (relic == null || !ps.RunState.Relics.Contains(relicRow)) return;
-            if (relic.RelicTier == RelicTier.Basic || !relic.CanSellInShop())
+            if (relic.RelicTier == RelicTier.Basic || !relic.CanSellInShop() || ps.IsSealed(relicRow))
             {
                 SendShop(p, "이 유물은 팔 수 없습니다.");
                 return;
             }
 
             ps.RemoveRelic(relicRow);
-            ps.AddCurrency(relic.SellPrice_Dungeon);
+            ps.AddCurrency(relic.SellPrice_Dungeon, false);   // 정해진 판매가 (분기 감소 없음)
             ps.MarkRelicsSeen(new[] { relicRow });   // 판 유물은 이번 런엔 다시 안 나옴
             SendShop(p, $"판매: {relic.RelicName} (+{relic.SellPrice_Dungeon})");
         }
@@ -153,7 +153,7 @@ namespace Terminus.Dungeon
                 return;
             }
 
-            int cost = Settings.ShopUpgradeCostPerLevel * (level + 1);
+            int cost = BranchRules.ShopPrice(ps.Branch, Settings.ShopUpgradeCostPerLevel) * (level + 1);   // 진열 때 UpgradeCostPerLevel 과 같은 값
             if (ps.RunState.Currency < cost)
             {
                 SendShop(p, "던전 재화가 부족합니다.");

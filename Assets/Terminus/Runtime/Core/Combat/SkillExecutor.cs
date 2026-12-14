@@ -200,7 +200,22 @@ namespace Terminus.Combat
             }
             if (recipe.bStatusFromBase && recipe.BaseStatus != StatusEffect.None && skill.BaseValue > 0)
             {
-                caster.ApplyStatus(recipe.BaseStatus, skill.BaseValue, skill.StatusDuration);
+                int baseDuration = recipe.BaseStatusDuration != 0 ? recipe.BaseStatusDuration : skill.StatusDuration;
+                if (recipe.bBaseStatusToOpponents)
+                {
+                    foreach (var o in allOpponents)
+                    {
+                        if (o != null && !o.IsDead()) o.ApplyStatus(recipe.BaseStatus, skill.BaseValue, baseDuration);
+                    }
+                }
+                else
+                {
+                    caster.ApplyStatus(recipe.BaseStatus, skill.BaseValue, baseDuration);
+                }
+            }
+            if (recipe.SecondaryStatus != StatusEffect.None && skill.SecondaryValue > 0)
+            {
+                caster.ApplyStatus(recipe.SecondaryStatus, skill.SecondaryValue, skill.StatusDuration);
             }
 
             // ⑥ 반동. 컬럼이 0 보다 크면 시전자가 받음
@@ -322,6 +337,9 @@ namespace Terminus.Combat
             public bool bScaleStatus;           // 상태 수치에도 스텟 보정 (은신: (1+방어) 만큼 민첩)
             public bool bStatusFromBase;        // 상태 수치 = BaseValue (EvasionSelfPoisonAll 의 민첩)
             public StatusEffect BaseStatus;     // bStatusFromBase 로 거는 상태
+            public bool bBaseStatusToOpponents; // BaseStatus 를 시전자 대신 상대 편 전체에게
+            public int BaseStatusDuration;      // 0 이 아니면 BaseStatus 지속을 이 값으로 (StatusDuration 대신)
+            public StatusEffect SecondaryStatus; // 시전자에게 SecondaryValue 수치로 거는 상태 (StatusDuration)
         }
 
         static Recipe GetRecipe(ActionKind kind)
@@ -358,6 +376,8 @@ namespace Terminus.Combat
                 case ActionKind.HitAllEnemiesDarkAll:
                 case ActionKind.HitAllEnemiesFloodingAll:
                 case ActionKind.HitAllEnemiesContrarywindAll:
+                case ActionKind.HitAllEnemiesShockAll:
+                case ActionKind.HitEnemyGainMoney:      // 재화는 DungeonCombat 이 SecondaryValue 만큼
                     r.Use = ValueUse.Damage;
                     break;
 
@@ -369,8 +389,9 @@ namespace Terminus.Combat
                     r.bAoeDamage = true;
                     break;
 
-                // 위 + 상대 전체 중독
+                // 위 + 상대 전체 중독 / 용암
                 case ActionKind.HitEnemySingleAoePoison:
+                case ActionKind.HitEnemySingleAoeLavaAll:
                     r.Use = ValueUse.Damage;
                     r.bAoeDamage = true;
                     r.StatusTo = StatusTo.Opponents;
@@ -449,6 +470,11 @@ namespace Terminus.Combat
                     r.Use = ValueUse.Heal;
                     r.bOnCaster = true;
                     break;
+                case ActionKind.HealSelfProtectIronWallSelf:
+                    r.Use = ValueUse.Heal;
+                    r.bOnCaster = true;
+                    r.SecondaryStatus = StatusEffect.IronWall;
+                    break;
 
                 // 에너지 회복 (+ 자신 버프)
                 case ActionKind.GainEnergy:
@@ -485,6 +511,33 @@ namespace Terminus.Combat
                     break;
                 case ActionKind.StatusMarkFearAll:
                     r.ExtraStatus = StatusEffect.Fear;
+                    break;
+
+                // 상태(StatusValue) + 다른 상태(BaseValue) 를 시전자에게. 유물 칸에 SecondaryValue 가 없어서 BaseValue 를 씀
+                case ActionKind.BraveSelfLavaSelf:
+                case ActionKind.EvasionSelfLavaSelf:
+                    r.bStatusFromBase = true;
+                    r.BaseStatus = StatusEffect.Lava;
+                    break;
+                case ActionKind.SolidSelfIceSelf:
+                    r.bStatusFromBase = true;
+                    r.BaseStatus = StatusEffect.Ice;
+                    break;
+                case ActionKind.SolidSelfIronWallSelf:
+                    r.bStatusFromBase = true;
+                    r.BaseStatus = StatusEffect.IronWall;
+                    break;
+                case ActionKind.BraveSelfEvasionSelf:
+                    r.bStatusFromBase = true;
+                    r.BaseStatus = StatusEffect.Evasion;
+                    break;
+
+                // 자신 용기 + 적 전체 용암 (BaseValue, 1사이클)
+                case ActionKind.BraveSelfLavaAll:
+                    r.bStatusFromBase = true;
+                    r.BaseStatus = StatusEffect.Lava;
+                    r.bBaseStatusToOpponents = true;
+                    r.BaseStatusDuration = 1;
                     break;
 
                 // 나머지(상태만 거는 것, 반동만, 유물 전용)는 BaseValue 를 안 씀. 상태 / 반동은 컬럼이 따로 말해줌

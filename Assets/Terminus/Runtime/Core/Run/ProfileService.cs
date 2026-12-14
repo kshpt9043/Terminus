@@ -86,12 +86,15 @@ namespace Terminus.Run
         {
             if (p.OwnedSkills == null) p.OwnedSkills = new List<string>();
             if (p.StoredRelics == null) p.StoredRelics = new List<string>();
+            if (p.ClearedQuests == null) p.ClearedQuests = new List<string>();
             if (p.Upgrades == null) p.Upgrades = new List<ClassUpgrades>();
             if (p.PendingSettlement == null) p.PendingSettlement = new PendingSettlement();
             var s = p.PendingSettlement;
             if (s.Relics == null) s.Relics = new List<string>();
             if (s.RelicGold == null) s.RelicGold = new List<int>();
             if (s.LostStoredRelics == null) s.LostStoredRelics = new List<string>();
+            if (s.ForcedSale == null) s.ForcedSale = new List<string>();
+            if (s.ClearedQuests == null) s.ClearedQuests = new List<string>();
             foreach (var u in p.Upgrades)
             {
                 if (u.StatLevels == null) u.StatLevels = new List<int>();
@@ -320,10 +323,26 @@ namespace Terminus.Run
             return true;
         }
 
-        // [테스트] 강화 전부 0 으로
+        // 이 직업이 고를 수 있는 가장 높은 분기
+        public int GetBranchUnlocked(CharacterClass c) => BranchRules.Clamp(GetClassUpgrades(c).BranchUnlocked);
+
+        // 분기 clearedBranch 를 6층까지 깸 -> 다음 분기 해금. 새로 열렸으면 true
+        public bool UnlockBranchAfterClear(CharacterClass c, int clearedBranch)
+        {
+            int next = BranchRules.NextUnlock(clearedBranch);
+            var upgrades = FindOrAddUpgrades(c);
+            if (upgrades.BranchUnlocked >= next) return false;
+            upgrades.BranchUnlocked = next;
+            Save();
+            UpgradesChanged?.Invoke();
+            return true;
+        }
+
+        // [테스트] 강화 전부 0 으로 (분기 해금은 남김)
         public void ResetUpgrades()
         {
-            _profile.Upgrades.Clear();
+            _profile.Upgrades.RemoveAll(u => u.BranchUnlocked <= 0);
+            foreach (var u in _profile.Upgrades) { u.StatLevels.Clear(); u.SkillLevels.Clear(); }
             Save();
             UpgradesChanged?.Invoke();
         }
@@ -388,6 +407,8 @@ namespace Terminus.Run
             RunLog.Log($"[Profile] 정산 대기: 유물 {settlement.Relics.Count}개, 스킬 {settlement.KeptSkill}");
         }
 
+        public bool HasClearedQuest(string questRow) => _profile.ClearedQuests.Contains(questRow);
+
         public bool HasPendingSettlement => _profile.PendingSettlement != null && _profile.PendingSettlement.bValid;
 
         // 정산 대기 내용 (복사본)
@@ -414,8 +435,13 @@ namespace Terminus.Run
             // 고른 유물을 보관 (이미 있는 유물은 아무 일도 없음: 사용자 결정 10-06). 나머지는 판매되어 goldEarned 에 들어 있음
             foreach (var kept in keptRelics)
             {
-                if (done.Relics.Contains(kept)) AddStoredRelic(kept);
+                if (done.Relics.Contains(kept) && !done.ForcedSale.Contains(kept)) AddStoredRelic(kept);
             }
+            foreach (var quest in done.ClearedQuests)
+            {
+                if (!_profile.ClearedQuests.Contains(quest)) _profile.ClearedQuests.Add(quest);
+            }
+            Save();
             if (!Ids.IsNone(done.KeptSkill))
             {
                 AddOwnedSkill(done.KeptSkill);

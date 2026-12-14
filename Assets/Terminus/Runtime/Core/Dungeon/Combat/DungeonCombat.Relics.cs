@@ -36,7 +36,6 @@ namespace Terminus.Dungeon
             int index = _holders.Count;
             _holders.Add(holder);
 
-            bool bEvasionReduction = false;
             int shieldBonusPercent = 0;
             if (relics != null)
             {
@@ -46,12 +45,11 @@ namespace Terminus.Dungeon
                     if (relic == null) continue;
 
                     holder.Relics.Add(row);
-                    bEvasionReduction |= relic.ActionKind == ActionKind.EvasionDamageReduction;
                     if (relic.ActionKind == ActionKind.BonusDamageOnShield) shieldBonusPercent += relic.BaseValue;
                 }
             }
-            // 체술 / 보호막 관통은 발동형이 아니라 맞을 때마다 피해 계산에 끼어드는 거라 스텟에 켜 둠
-            stats.SetEvasionReduction(bEvasionReduction);
+            // 보호막 관통은 발동형이 아니라 맞을 때마다 피해 계산에 끼어드는 거라 스텟에 켜 둠
+            // (체술의 회피 감소는 12-10 부터 모든 유닛 공통이라 여기서 안 켬)
             stats.SetShieldBonusPercent(shieldBonusPercent);
 
             stats.OnDamaged += HandleStatsDamaged;
@@ -75,7 +73,7 @@ namespace Terminus.Dungeon
             {
                 if (IsValid(p))
                 {
-                    AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.Relics : null);
+                    AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.ActiveRelics : null);
                 }
             }
 
@@ -102,7 +100,6 @@ namespace Terminus.Dungeon
                 stats.OnSkillEnergySpent -= HandleSkillEnergySpent;
                 stats.OnDied -= HandleStatsDied;
                 stats.PreventDeath = null;
-                stats.SetEvasionReduction(false);
                 stats.SetShieldBonusPercent(0);
             }
             _holders.Clear();
@@ -163,6 +160,9 @@ namespace Terminus.Dungeon
                     if (!bMatch) continue;
                 }
 
+                // OnTurnStart: OnSkill 칸이 숫자 N(2 이상)이면 N 사이클마다만 (아틀라스 '멈추지 않는 기관' 2턴마다 공격 +1)
+                if (trigger == RelicTrigger.OnTurnStart && int.TryParse(relic.OnSkill, out int every) && every > 1 && _cycle % every != 0) continue;
+
                 LogInfo?.Invoke($"[Relic] {relic.RelicName} 발동 ({trigger})");
 
                 ++_relicDepth;
@@ -188,11 +188,21 @@ namespace Terminus.Dungeon
 
             switch (relic.ActionKind)
             {
-                // 부활은 죽는 순간(HandlePreventDeath)에서, 체술 / 보호막 관통은 피해 계산(ApplyDamage)에서
+                // 부활은 죽는 순간(HandlePreventDeath)에서, 보호막 관통은 피해 계산(ApplyDamage)에서
                 case ActionKind.RevivalSelfAll:
                 case ActionKind.RevivalSelfHalf:
-                case ActionKind.EvasionDamageReduction:
                 case ActionKind.BonusDamageOnShield:
+                    return;
+
+                // 체술은 회피 설명뿐 (회피 감소는 모든 유닛 공통). 상태 칸이 있으면 그것만 건다 (무영 체술 비전서: 회피 +1)
+                case ActionKind.EvasionDamageReduction:
+                    if (relic.StatusEffect == StatusEffect.None || relic.StatusValue <= 0) return;
+                    break;
+
+                // 에너지 + 자신 체력 감소. 체력 감소로는 죽지 않음 (과충전 마력 코어)
+                case ActionKind.GainEnergySelfDmg:
+                    owner.AddEnergy(relic.BaseValue, true);
+                    owner.ApplyDamage(System.Math.Min(relic.StatusValue, owner.State.Health - 1));
                     return;
 
                 // 런 전체에 남는 효과 (플레이어만)
@@ -222,6 +232,7 @@ namespace Terminus.Dungeon
                 ActionKind = relic.ActionKind,
                 TargetType = relic.TargetType,
                 BaseValue = relic.BaseValue,
+                SecondaryValue = relic.SecondaryValue,
                 ScalingStat = relic.ScalingStat,
                 ScalingRatio = relic.ScalingRatio,
                 HitCount = 1,

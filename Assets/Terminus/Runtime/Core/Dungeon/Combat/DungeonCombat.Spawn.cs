@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Terminus.Combat;
 using Terminus.Data;
 using Terminus.Map;
+using Terminus.Run;
 
 namespace Terminus.Dungeon
 {
@@ -88,8 +89,9 @@ namespace Terminus.Dungeon
             // 몬스터방 1~3 마리, 가디언 / 보스는 1 마리
             if (output.Count == 0)
             {
+                // 분기 6부터 일반 방 최소 2마리
                 int count = category == MonsterCategory.Normal
-                    ? CombatMath.Clamp(RandRange(_settings.NormalMonsterCount.X, _settings.NormalMonsterCount.Y), 1, maxCount)
+                    ? CombatMath.Clamp(Math.Max(RandRange(_settings.NormalMonsterCount.X, _settings.NormalMonsterCount.Y), BranchRules.MinNormalMonsters(PartyBranch)), 1, maxCount)
                     : 1;
 
                 for (int i = 0; i < count; ++i)
@@ -138,6 +140,14 @@ namespace Terminus.Dungeon
             // 기획(10-07): 테마의 두 번째 층 몬스터 / 가디언(보스 제외)은 기본 체력 +30%, 공방 +1
             bool bSecondFloorOfTheme = _host != null && FloorRules.IsThemeEndFloor(_host.CurrentFloor);
 
+            // 층별 체력 배율 (보스 포함). 표에 없는 층은 1
+            var floorTable = _settings.FloorHealthScale;
+            int floorIndex = _host != null ? _host.CurrentFloor - 1 : -1;
+            float floorScale = floorTable != null && floorIndex >= 0 && floorIndex < floorTable.Count ? floorTable[floorIndex] : 1f;
+
+            // 분기: 몬스터 체력 / 공격 (보스 포함, 7부터 가디언·보스 체력 더)
+            int branch = PartyBranch;
+
             // 기획: 멀티 체력 보정은 그 방에 들어온 인원 기준
             int partySize = Math.Max(1, _players.Count);
             var bonusTable = _settings.PartyHealthBonus;
@@ -159,14 +169,17 @@ namespace Terminus.Dungeon
                     stats.Defense += _settings.SecondFloorStatBonus;
                 }
 
-                // 멀티: 방에 들어온 플레이어 1명당 공방 +1 (보스 포함, 혼자여도 +1)
-                stats.Attack += _settings.PartyStatBonusPerPlayer * partySize;
-                stats.Defense += _settings.PartyStatBonusPerPlayer * partySize;
+                // 멀티: 방에 들어온 두 번째 플레이어부터 1명당 공방 +1 (보스 포함, 혼자면 0. 사용자 결정 12-07)
+                stats.Attack += _settings.PartyStatBonusPerPlayer * (partySize - 1);
+                stats.Defense += _settings.PartyStatBonusPerPlayer * (partySize - 1);
 
                 // 체력 랜덤은 보스 포함 (사용자 결정 10-08), 공방 랜덤은 보스 제외
                 float healthScale = 1f + partyBonus;
                 healthScale *= 1f + FRandRange(_settings.MonsterHealthRandom.X, _settings.MonsterHealthRandom.Y);
                 healthScale *= _nextSpawnHealthScale;   // 이벤트 '쉬는 가디언' 등
+                healthScale *= floorScale;
+                healthScale *= 1f + BranchRules.MonsterHealthBonus(branch, row.MonsterCategory != MonsterCategory.Normal);
+                stats.Attack += BranchRules.MonsterAttackBonus(branch);
                 if (!bBoss)
                 {
                     stats.Attack += RandRange(0, _settings.MonsterStatRandomMax);
@@ -174,6 +187,9 @@ namespace Terminus.Dungeon
                 }
                 stats.MaxHealth = Math.Max(1, CombatMath.RoundToInt(stats.MaxHealth * healthScale));
 
+                // 몬스터 에너지는 스킬 에너지 칸에 둠 (내상이 스킬 에너지를 쓸 때 걸려서)
+                stats.MaxSkillEnergy = _settings.MonsterEnergy;
+                stats.StartSkillEnergy = _settings.MonsterEnergy;
                 var combatStats = new CombatStats { DebugName = rows[i] };
                 combatStats.InitFrom(stats);
 

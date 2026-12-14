@@ -101,30 +101,29 @@ namespace Terminus.Tests
             Assert.AreEqual(99, Health(s), "정령화: 1 만 받음");
         }
 
-        // 체술: 회피 4. 3 은 무시, 보호막 5 가 먼저 받고 남은 5 에서 4 를 뺌
+        // 회피 4 (유물 없이도, 12-10 모든 유닛 공통). 3 은 무시, 보호막 5 가 먼저 받고 남은 5 에서 4 를 뺌
         [Test]
         public void EvasionReduction_AfterShield()
         {
             CombatStats s = MakeBattler(100, 0, 0, 4);
-            s.SetEvasionReduction(true);
             s.ApplyDamage(3);
-            Assert.AreEqual(100, Health(s), "체술: 회피 이하 무시");
+            Assert.AreEqual(100, Health(s), "회피 이하 무시");
             s.AddShield(5);
             s.ApplyDamage(10);
-            Assert.AreEqual(99, Health(s), "체술: 보호막 뒤 남은 피해에서 감소");
-            Assert.AreEqual(0, Shield(s), "체술: 보호막 다 깎임");
+            Assert.AreEqual(99, Health(s), "보호막 뒤 남은 피해에서 감소");
+            Assert.AreEqual(0, Shield(s), "보호막 다 깎임");
             s.ApplyStatus(StatusEffect.Evasion, 2, 1);
             s.ApplyDamage(7);
-            Assert.AreEqual(98, Health(s), "체술: 민첩도 더함 (7-6)");
+            Assert.AreEqual(98, Health(s), "민첩도 더함 (7-6)");
         }
 
-        // 체술 유물이 없으면 회피가 있어도 그대로 받음
+        // 회피 0 이면 그대로 받음
         [Test]
-        public void NoEvasionReduction_TakesFull()
+        public void NoEvasion_TakesFull()
         {
-            CombatStats s = MakeBattler(100, 0, 0, 4);
+            CombatStats s = MakeBattler(100, 0, 0, 0);
             s.ApplyDamage(3);
-            Assert.AreEqual(97, Health(s), "체술 없음");
+            Assert.AreEqual(97, Health(s), "회피 없음");
         }
 
         // 보호막 관통: 공격자 +20%. 보호막 없는 대상엔 그대로

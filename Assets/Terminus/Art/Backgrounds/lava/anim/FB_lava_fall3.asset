@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_lava_fall3
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 9b69af90914b1494991a86fb2e948a0b, type: 3}
+  - {fileID: 21300000, guid: 06ddbc75d6a19404ca48b21ce16fd64e, type: 3}
+  - {fileID: 21300000, guid: deb8870ce26c2c14b9ca3b15cfb7d323, type: 3}
+  - {fileID: 21300000, guid: c4f1e6d7b4df9384f8a45f1e1477336d, type: 3}
+  - {fileID: 21300000, guid: 9e7eb14eaac67b7438067eaa3ae0635b, type: 3}
+  - {fileID: 21300000, guid: 7f66d6884bf5ad34fa58701a1c26d0e6, type: 3}
+  - {fileID: 21300000, guid: 27fc82128bea48346aa3ae38ecd2422e, type: 3}
+  - {fileID: 21300000, guid: e129930688a72484592fd007a8310974, type: 3}
+  - {fileID: 21300000, guid: b8c3cf6ab0f233a4ebdacc5366eb3ee0, type: 3}
+  - {fileID: 21300000, guid: 2cf1490573ce3494882e054ee725d029, type: 3}
+  - {fileID: 21300000, guid: 85f49d806f983214086bed1191a67c6e, type: 3}
+  - {fileID: 21300000, guid: 38c726377fd68f9488ea022d64d22d32, type: 3}
+  - {fileID: 21300000, guid: 9a5d8002072dfe54a87f34e72f4c2199, type: 3}
+  - {fileID: 21300000, guid: 49fb9968b408165469b382d272c35cec, type: 3}
+  - {fileID: 21300000, guid: f6c0072e58dce284ca2b34dc9a742a64, type: 3}
+  - {fileID: 21300000, guid: 6db43e9b62277964aae3e3879a995a20, type: 3}
+  FramesPerSecond: 12

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_fusion_crystal
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: e5b3e4f4b8956a848912ae74e3a180df, type: 3}
+  - {fileID: 21300000, guid: 24bc9ce131dffd34fa93c1bc5d8738fb, type: 3}
+  - {fileID: 21300000, guid: 584a28b6cf1fda04b9a8faa189f1fbd8, type: 3}
+  - {fileID: 21300000, guid: 893a69ec6015b5341b7b620856a56bd0, type: 3}
+  - {fileID: 21300000, guid: 31759ab8b3cb1d04a90e7a109bd97f06, type: 3}
+  - {fileID: 21300000, guid: f2314aba1a9651e4fa78fe1617eabd90, type: 3}
+  - {fileID: 21300000, guid: 1d5d9d5ed1c4e4f4ba263b505d485777, type: 3}
+  - {fileID: 21300000, guid: 6612590cd0bd935429f8abae7f32d0d3, type: 3}
+  - {fileID: 21300000, guid: 5d3d422265065ab4b9f824de48221923, type: 3}
+  - {fileID: 21300000, guid: ec52a839c9f40f04f9cb8b63bf2aaf70, type: 3}
+  - {fileID: 21300000, guid: 43511e33236eb614cb484047adb83846, type: 3}
+  - {fileID: 21300000, guid: 6bc05cf68f950994680630855ff76513, type: 3}
+  - {fileID: 21300000, guid: cb5f22acba8375d4d9d69c47ea555563, type: 3}
+  - {fileID: 21300000, guid: 487168196ad89964c897efdbcbdd2710, type: 3}
+  - {fileID: 21300000, guid: 56d03efb022d9fc4ebd630f08bab18a9, type: 3}
+  - {fileID: 21300000, guid: 2d78ae8279650b546aa31dba4c0c4a42, type: 3}
+  FramesPerSecond: 12

@@ -1,0 +1,242 @@
+{
+ "title": "용암 지대 배경",
+ "lead": "1층은 화산재 평원과 흑요석 동굴, 2층은 화산 속 불의 신전. 가디언 4종과 보스 2종은 전용 방이 있고, 볼카누스 방은 4~9초마다 번개가 칩니다. 일반 방 오브젝트는 자리마다 고른 후보 4장 중 하나가 무작위로 나옵니다.",
+ "meta": "베이스 688×384 · 발 디딤 줄 243 · PPU 64 · 배경 에셋 Resources/Visuals/Backdrops/lava*",
+ "sections": [
+  {
+   "id": "f1",
+   "nav": "1층",
+   "title": "1층 일반 방",
+   "sub": "배경 에셋 lava (층 지정 없음). 방마다 베이스 둘 중 하나 + 좌우 반전, 오브젝트는 자리마다 4장 중 하나가 무작위로 나옴.",
+   "scenes": [
+    {
+     "src": "pre:g_lava_1.png",
+     "label": "전투 화면 예시 · 화산재 평원",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:g_lava_2.png",
+     "label": "전투 화면 예시 · 흑요석 동굴",
+     "tag": "미리보기"
+    },
+    {
+     "src": "lava/base.png",
+     "label": "base · 해 질 녘 화산재 평원",
+     "tag": "베이스"
+    },
+    {
+     "src": "pre:anim_base_cave.webp",
+     "label": "base_cave · 흑요석 동굴과 용암 폭포",
+     "tag": "베이스 후보 · 움직임"
+    }
+   ],
+   "objects": [
+    {
+     "src": "pre:anim_obsidian_spire_a.webp",
+     "label": "흑요석 첨탑 A",
+     "file": "obsidian_spire_a",
+     "desc": "동굴 양 끝, 유황 빛",
+     "tag": "움직임",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_obsidian_spire_b.webp",
+     "label": "흑요석 첨탑 B",
+     "file": "obsidian_spire_b",
+     "desc": "",
+     "tag": "움직임",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_obsidian_spire_c.webp",
+     "label": "흑요석 첨탑 C",
+     "file": "obsidian_spire_c",
+     "desc": "",
+     "tag": "움직임",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_obsidian_spire_d.webp",
+     "label": "흑요석 첨탑 D",
+     "file": "obsidian_spire_d",
+     "desc": "",
+     "tag": "움직임",
+     "tagclass": "new"
+    }
+   ],
+   "note": "오브젝트는 베이스마다 따로, 화면 양 끝에만 (가운데는 비움). 화산재 평원은 양 끝에 기둥이 그려져 있어 오브젝트 없음, 흑요석 동굴은 양 끝에 흑요석 첨탑(유황 빛, 각각 20% 빠짐)."
+  },
+  {
+   "id": "f2",
+   "nav": "2층",
+   "title": "2층 일반 방 (화산 속 신전)",
+   "sub": "배경 에셋 lava_temple (Floor 2). 오브젝트는 자리마다 4장 중 하나가 무작위.",
+   "scenes": [
+    {
+     "src": "pre:g_temple_3.png",
+     "label": "전투 화면 예시 · 불의 신전",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:g_temple_1.png",
+     "label": "전투 화면 예시 · 아치 회랑",
+     "tag": "미리보기"
+    },
+    {
+     "src": "pre:anim_temple_base.webp",
+     "label": "base · 불의 신전과 제단",
+     "tag": "베이스 · 움직임"
+    },
+    {
+     "src": "lava_temple/base_arches.png",
+     "label": "base_arches · 용암 위 아치 회랑",
+     "tag": "베이스 후보"
+    }
+   ],
+   "objects": [
+    {
+     "src": "lava_temple/salamander_statue_a.png",
+     "label": "샐러맨더 석상 A",
+     "file": "salamander_statue_a",
+     "desc": "회랑 양 끝",
+     "tag": "랜덤 후보",
+     "tagclass": "new"
+    },
+    {
+     "src": "lava_temple/salamander_statue_b.png",
+     "label": "샐러맨더 석상 B",
+     "file": "salamander_statue_b",
+     "desc": "",
+     "tag": "랜덤 후보",
+     "tagclass": "new"
+    },
+    {
+     "src": "lava_temple/salamander_statue_c.png",
+     "label": "샐러맨더 석상 C",
+     "file": "salamander_statue_c",
+     "desc": "",
+     "tag": "랜덤 후보",
+     "tagclass": "new"
+    },
+    {
+     "src": "lava_temple/salamander_statue_d.png",
+     "label": "샐러맨더 석상 D",
+     "file": "salamander_statue_d",
+     "desc": "",
+     "tag": "랜덤 후보",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_offering_urns_a.webp",
+     "label": "공물 항아리 A",
+     "file": "offering_urns_a",
+     "desc": "신전 양 끝, 0.65배, 촛불 빛",
+     "tag": "움직임",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_offering_urns_b.webp",
+     "label": "공물 항아리 B",
+     "file": "offering_urns_b",
+     "desc": "",
+     "tag": "움직임",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_offering_urns_c.webp",
+     "label": "공물 항아리 C",
+     "file": "offering_urns_c",
+     "desc": "",
+     "tag": "움직임",
+     "tagclass": "new"
+    },
+    {
+     "src": "pre:anim_offering_urns_d.webp",
+     "label": "공물 항아리 D",
+     "file": "offering_urns_d",
+     "desc": "",
+     "tag": "움직임",
+     "tagclass": "new"
+    }
+   ],
+   "note": "불의 신전은 양 끝에 공물 항아리(0.65배, 촛불 빛), 아치 회랑은 양 끝에 샐러맨더 석상. 각각 20% 빠짐. 화로·룬 오벨리스크는 뺌."
+  },
+  {
+   "id": "guard",
+   "nav": "가디언",
+   "title": "가디언 결투장",
+   "sub": "몸이 주황·빨강인 몬스터가 많아 결투장은 차가운 색으로 대비. 애쉬 레이스·샐러맨더는 몬스터 그림이 아직 없어 다른 몬스터로 미리보기.",
+   "scenes": [
+    {
+     "src": "pre:r2_3.png",
+     "label": "마그마 골렘 · 달밤의 현무암 기둥 협곡",
+     "desc": "주황 바위 몸 ↔ 남색 달빛",
+     "tag": "mon_magma_golem"
+    },
+    {
+     "src": "pre:fin_2b.png",
+     "label": "파이로 웜 · 마그마 맥이 지나는 지하 굴",
+     "desc": "주황 몸 ↔ 청록·회색",
+     "tag": "mon_pyro_wyrm"
+    },
+    {
+     "src": "pre:anim_wyrm_tunnel.webp",
+     "label": "파이로 웜 · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
+    },
+    {
+     "src": "pre:r2_4.png",
+     "label": "애쉬 레이스 · 재 폭풍 황무지",
+     "desc": "집·불 없이 잿빛 언덕과 돌이 된 고목",
+     "tag": "mon_ash_wraith"
+    },
+    {
+     "src": "pre:fin_3b.png",
+     "label": "약화된 샐러맨더 · 정령 문 사당",
+     "desc": "불의 정령 사당: 어두운 붉은 갈색 돌 + 붉은 포털과 화롯불",
+     "tag": "mon_volcano_salamander"
+    },
+    {
+     "src": "pre:anim_salamander_gate.webp",
+     "label": "약화된 샐러맨더 · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "nav": "보스",
+   "title": "보스 방",
+   "sub": "볼카누스·이그니스는 몬스터 그림이 아직 없어 다른 몬스터로 미리보기.",
+   "scenes": [
+    {
+     "src": "pre:r2_5.png",
+     "label": "볼카누스 (1층) · 밤의 칼데라",
+     "desc": "평소",
+     "tag": "mon_vulcanus"
+    },
+    {
+     "src": "pre:r2_6.png",
+     "label": "볼카누스 · 번개가 친 순간",
+     "desc": "4~9초마다, 위치는 매번 조금씩 다름",
+     "tag": "번개"
+    },
+    {
+     "src": "pre:fin_4b.png",
+     "label": "약화된 이그니스 (2층) · 흑요석 성소",
+     "desc": "불 정령 ↔ 보랏빛 균열",
+     "tag": "mon_weakened_ignis"
+    },
+    {
+     "src": "pre:anim_ignis_sanctum.webp",
+     "label": "약화된 이그니스 (2층) · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
+    }
+   ]
+  }
+ ],
+ "name": "용암 지대"
+}

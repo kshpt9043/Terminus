@@ -89,6 +89,9 @@ namespace Terminus.Map
         // 퀘스트 방이 있는 층 = 테마가 시작되는 층 (1 / 3 / 5층)
         public static bool HasQuestRoom(int floor) => !IsThemeEndFloor(floor);
 
+        // 던전 재화 계층 배율 (전투 보상 / 휴식 탐색). 사용자 결정 12-08: 표층 1 / 중층 1.2 / 심층 1.5
+        public static float CurrencyScale(int floor) => floor <= 2 ? 1f : (floor <= 4 ? 1.2f : 1.5f);
+
         // 층 이름. 1~2층 표층 / 3~4층 중층 / 5~6층 심층
         public static string GetTierName(int floor)
         {

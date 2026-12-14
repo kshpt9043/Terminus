@@ -16,14 +16,8 @@ namespace Terminus.Data
         Evasion,
         Energy,
         SkillEnergy,    // 전투 시작 때 갖고 시작하는 스킬 에너지
-        RelicCapacity,
+        RelicCapacity,  // 안 씀 (12-07 유물 상한 없앰). 저장된 단계 순서 때문에 자리만 남김
         PickupSlots,    // 강화 스킬 칸
-    }
-
-    public static class RelicCapacity
-    {
-        public const int Base = 6;
-        public const int Max = 15;
     }
 
     [System.Serializable]
@@ -57,6 +51,8 @@ namespace Terminus.Data
         public List<int> StatLevels = new List<int>();
         // 훈련소. 인덱스 = 기본 스킬 칸 (0~2, 전투 HUD 기본 칸 순서와 같음)
         public List<int> SkillLevels = new List<int>();
+        // 고를 수 있는 가장 높은 분기 (그 분기를 6층까지 깨면 +1). 직업마다 따로 (노션 기획: 캐릭터마다 적용)
+        public int BranchUnlocked = 0;
 
         public int GetStatLevel(StatUpgrade stat)
         {
@@ -71,7 +67,7 @@ namespace Terminus.Data
 
         public ClassUpgrades Clone()
         {
-            return new ClassUpgrades { Class = Class, StatLevels = new List<int>(StatLevels), SkillLevels = new List<int>(SkillLevels) };
+            return new ClassUpgrades { Class = Class, StatLevels = new List<int>(StatLevels), SkillLevels = new List<int>(SkillLevels), BranchUnlocked = BranchUnlocked };
         }
     }
 
@@ -83,14 +79,13 @@ namespace Terminus.Data
 
         public readonly Dictionary<StatUpgrade, StatUpgradeRule> StatRules = new Dictionary<StatUpgrade, StatUpgradeRule>
         {
-            { StatUpgrade.Health,        new StatUpgradeRule(10, 1000,  500, 5) },
-            { StatUpgrade.Attack,        new StatUpgradeRule(5,  1000,  500, 1) },
-            { StatUpgrade.Defense,       new StatUpgradeRule(5,  1000,  500, 1) },
-            { StatUpgrade.Evasion,       new StatUpgradeRule(3,  3000, 1500, 1) },
-            { StatUpgrade.Energy,        new StatUpgradeRule(2,  3000, 1500, 1) },
-            { StatUpgrade.SkillEnergy,   new StatUpgradeRule(3,  3000, 1500, 1) },
-            // 유물 칸: 기본 6 -> 최대 15. 한 단계 +1, 9단계
-            { StatUpgrade.RelicCapacity, new StatUpgradeRule(RelicCapacity.Max - RelicCapacity.Base, 1000, 500, 1) },
+            // 12-08 강화 분석: 가격을 골드당 효과에 맞춤 (밸런싱 페이지 강화 탭 C안). 12-11 체력·공격·방어·회피 다시 정함
+            { StatUpgrade.Health,        new StatUpgradeRule(5,   500,   250, 1) },   // 기획: 단계당 +1 (12-08). 500 750 1000 1250 1500
+            { StatUpgrade.Attack,        new StatUpgradeRule(2,  2000,  3000, 1) },   // 2000 5000
+            { StatUpgrade.Defense,       new StatUpgradeRule(2,  2000,  3000, 1) },   // 2000 5000
+            { StatUpgrade.Evasion,       new StatUpgradeRule(1, 10000,     0, 1) },   // 12-10 모든 직업에 효과 (받는 피해 −회피). 12-11 1단계 10000
+            { StatUpgrade.Energy,        new StatUpgradeRule(1, 20000,     0, 1) },   // 12-11 1단계만. 그것만으로 완주율 3배라 비싸게
+            { StatUpgrade.SkillEnergy,   new StatUpgradeRule(1,  5000,     0, 1) },   // 12-11 0 → 1 (MaxSkillEnergy 상한은 2)
             { StatUpgrade.PickupSlots,   new StatUpgradeRule(2, 10000, 5000, 1) },
         };
 
@@ -150,16 +145,12 @@ namespace Terminus.Data
             stats.MaxEnergy += Bonus(StatUpgrade.Energy);
             stats.StartSkillEnergy += Bonus(StatUpgrade.SkillEnergy);
             stats.EnhanceSlots += Bonus(StatUpgrade.PickupSlots);
-
-            // 유물 칸: 데이터에 값이 없으면(0) 기본 6 에서
-            int baseRelics = stats.MaxRelics > 0 ? stats.MaxRelics : RelicCapacity.Base;
-            stats.MaxRelics = Math.Min(baseRelics + Bonus(StatUpgrade.RelicCapacity), RelicCapacity.Max);
         }
 
         // 단계를 규칙 한도 안으로 (손님이 보낸 값 검증)
         public ClassUpgrades Sanitize(ClassUpgrades input)
         {
-            var output = new ClassUpgrades { Class = input.Class };
+            var output = new ClassUpgrades { Class = input.Class, BranchUnlocked = Terminus.Run.BranchRules.Clamp(input.BranchUnlocked) };
             for (int i = 0; i < ClassUpgrades.StatCount; ++i)
             {
                 var rule = FindStatRule((StatUpgrade)i);

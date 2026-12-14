@@ -164,6 +164,20 @@ namespace Terminus.Dungeon
         bool IAreaCombat.IsBetrayal => IsBetrayal();
 
         public int Cycle => _cycle;
+
+        // 이 전투의 분기 (파티 전원 같은 값. 혹시 다르면 높은 쪽)
+        public int PartyBranch
+        {
+            get
+            {
+                int branch = 0;
+                foreach (var p in _players)
+                {
+                    if (p?.Run != null) branch = Math.Max(branch, p.Run.Branch);
+                }
+                return branch;
+            }
+        }
         public int GetCycle() => _cycle;
 
         public IReadOnlyList<DungeonMonster> Monsters => _monsters;
@@ -482,7 +496,7 @@ namespace Terminus.Dungeon
                     ++joined;
                     ApplyTempBuffs(p);
 
-                    int holderIndex = AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.Relics : null);
+                    int holderIndex = AddRelicHolder(GetStats(p), p, false, p.Run != null ? p.Run.ActiveRelics : null);
                     if (holderIndex >= 0) joinerHolders.Add(holderIndex);
                 }
             }
@@ -553,6 +567,17 @@ namespace Terminus.Dungeon
             // 유탄 발사기처럼 시작하자마자 몬스터가 다 죽을 수도 있음
             HideDeadMonsters();
             if (CheckCombatEnd()) return;
+
+            // 분기 7: 가디언·보스 광폭화 (5사이클부터 2사이클마다 공격 +1 = 용기 1, 전투 끝까지). 의도보다 먼저
+            if (BranchRules.EnrageThisCycle(PartyBranch, _cycle))
+            {
+                foreach (var m in _monsters)
+                {
+                    if (m.IsDead() || m.Row == null || m.Row.MonsterCategory == MonsterCategory.Normal) continue;
+                    m.Stats.ApplyStatus(StatusEffect.Brave, 1, -1);
+                    LogInfo?.Invoke($"[Combat] {m.RowName} 광폭화: 공격 +1 (사이클 {_cycle})");
+                }
+            }
 
             ChooseIntents();
 
@@ -697,6 +722,8 @@ namespace Terminus.Dungeon
                 {
                     RaiseSkillUsed(row, targets.FindAll(t => !t.IsDead()));
                     hit();
+                    // 황금 연성 타격: 던전 재화 SecondaryValue (분기 수입 배율은 AddCurrency 가)
+                    if (last && skill.ActionKind == ActionKind.HitEnemyGainMoney && skill.SecondaryValue > 0) p.Run?.AddCurrency(skill.SecondaryValue);
                     if (last) FireRelics(FindHolder(caster), RelicTrigger.OnSkillUsed, 0, row, skill);
                     HideDeadMonsters();
                     CheckCombatEnd();
@@ -873,6 +900,25 @@ namespace Terminus.Dungeon
                 if (skill == null)
                 {
                     FinishMonsterAction(stats);
+                    return;
+                }
+
+                // 에너지: 행동 한 번에 1 (과욕 +1). 1 씩 써서 쓸 때마다 내상 피해. 모자라면 이번 차례는 쉼
+                stats.RefillSkillEnergy();
+                int energyCost = stats.GetEffectiveEnergyCost(_settings.MonsterActionEnergy);
+                if (stats.State.SkillEnergy < energyCost)
+                {
+                    LogInfo?.Invoke($"[Combat]   몬스터 {_nextMonsterIndex - 1}: 에너지 부족 ({skill.DisplayName_KR})");
+                    FinishMonsterAction(stats);
+                    return;
+                }
+                for (int c = 0; c < energyCost; ++c) stats.SpendSkillEnergy(1);
+                if (stats.IsDead())
+                {
+                    // 내상으로 죽었으면 중독처럼 행동 없이 다음 몬스터
+                    HideDeadMonsters();
+                    if (CheckCombatEnd()) return;
+                    SetTimer(CombatStep.MonsterAction, _settings.MonsterActionInterval);
                     return;
                 }
 

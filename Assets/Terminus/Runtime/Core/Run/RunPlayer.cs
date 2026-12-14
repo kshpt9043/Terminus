@@ -30,8 +30,6 @@ namespace Terminus.Run
         public const int MaxStartRelics = 1;
 
         // 인게임 유물 칸 (패시브 + 시작 유물 포함). 기본 6, 연무장 '유물 최대치' 강화로 최대 15 (중간 수치 미정)
-        public const int BaseRelicCapacity = Data.RelicCapacity.Base;
-        public const int MaxRelicCapacity = Data.RelicCapacity.Max;
 
         // 전투에서 쓰는 스킬 칸: 0~2 = 기본 스킬(공격 방어 특수), 3~ = 장착한 강화 스킬
         public const int NumBasicSkills = 3;
@@ -175,6 +173,8 @@ namespace Terminus.Run
             _runState.FloorMonsterRooms = 0;
             _runState.FloorGuardianRooms = 0;
             _runState.QuestGold = 0;
+            _runState.SealedRelics.Clear();
+            _runState.QuestRelics.Clear();
             _runState.SeenRelics.Clear();
             _runState.StartRelics.Clear();
             _runState.BossRelic = "";
@@ -270,6 +270,25 @@ namespace Terminus.Run
         }
 
         public bool IsHardMode => _runState.bHardMode;
+
+        // 분기 (방장이 정함. 주점이 파티 전원에게 같은 값을 넣음)
+        public void SetBranch(int branch)
+        {
+            branch = BranchRules.Clamp(branch);
+            if (_runState.Branch == branch) return;
+
+            _runState.Branch = branch;
+            Changed();
+        }
+
+        public int Branch => _runState.Branch;
+
+        // 손님이 알려 준 이 직업의 해금 분기 (서버가 파티 최대 분기를 정할 때)
+        public int GetReportedBranchUnlocked(CharacterClass c)
+        {
+            var upgrades = _reportedUpgrades.Find(u => u.Class == c);
+            return upgrades != null ? BranchRules.Clamp(upgrades.BranchUnlocked) : 0;
+        }
 
         // [테스트] 유물 고르기를 안 한 상태로 (이미 장착한 유물은 그대로)
         public void ResetStartRelics()
@@ -433,14 +452,35 @@ namespace Terminus.Run
             return relic.OwnerClass.ToString() == c.ToString();
         }
 
-        // 지금 가질 수 있는 유물 수 (런 스텟 MaxRelics, 없으면 기본 6)
-        public int GetRelicCapacity()
-        {
-            int fromStats = _runState.Stats.MaxRelics > 0 ? _runState.Stats.MaxRelics : BaseRelicCapacity;
-            return Math.Max(1, Math.Min(fromStats, MaxRelicCapacity));
-        }
+        // 유물 상한 없음 (사용자 결정 12-07). 칸 가득 처리(버리고 받기 등)는 이제 안 탐
+        public int GetRelicCapacity() => int.MaxValue;
 
         public IReadOnlyList<string> Relics => _runState.Relics;
+
+        // 효과가 나는 유물 (봉인된 퀘스트 유물 빼고). 전투 발동은 이걸 씀
+        public List<string> ActiveRelics => _runState.Relics.FindAll(r => !_runState.SealedRelics.Contains(r));
+
+        public bool IsSealed(string relicRow) => _runState.SealedRelics.Contains(relicRow);
+
+        /// <summary>봉인을 풂: 이제 효과가 남. 얻는 순간 효과(OnGainRelic)는 여기서 처음 남</summary>
+        public bool UnsealRelic(string relicRow)
+        {
+            if (_runState.SealedRelics.RemoveAll(r => r == relicRow) == 0) return false;
+            var relic = GameData.FindRelicRow(relicRow);
+            if (relic != null && relic.TriggerTiming == RelicTrigger.OnGainRelic) ApplyRelicMetaEffect(relic);
+            Changed();
+            return true;
+        }
+
+        // 봉인째로 없앰 (재화 상자를 열 때). 일반 RemoveRelic 은 봉인 유물을 못 없앰
+        public bool RemoveSealedRelic(string relicRow)
+        {
+            if (!IsSealed(relicRow)) return false;
+            _runState.SealedRelics.RemoveAll(r => r == relicRow);
+            _runState.Relics.RemoveAll(r => r == relicRow);
+            Changed();
+            return true;
+        }
 
         // 이번 런에서 나온 적 있는 유물인가 (있으면 후보로 다시 안 나옴). 얻은 유물은 GainRelic 이 알아서 넣음
         public bool HasSeenRelic(string relicRow) => _runState.SeenRelics.Contains(relicRow);
@@ -455,7 +495,10 @@ namespace Terminus.Run
         /// 유물 얻기. 못 가지는 유물(다른 직업 / 몬스터 / 이미 있음 / 칸 가득)이면 false.
         /// Upgrade 등급이면 같은 직업의 Basic 유물을 뺌. OnGainRelic 효과(재화 / 최대 체력 등)는 여기서 바로 적용
         /// </summary>
-        public bool GainRelic(string relicRow)
+        public bool GainRelic(string relicRow) => GainRelic(relicRow, false);
+
+        /// <summary>bSealed: 봉인된 채로 받음 (효과 없음, 팔 수 없음. UnsealRelic 으로 풂)</summary>
+        public bool GainRelic(string relicRow, bool bSealed)
         {
             var relic = GameData.FindRelicRow(relicRow);
             if (relic == null)
@@ -489,6 +532,7 @@ namespace Terminus.Run
             }
 
             _runState.Relics.Add(relicRow);
+            if (bSealed && !_runState.SealedRelics.Contains(relicRow)) _runState.SealedRelics.Add(relicRow);
             if (!_runState.SeenRelics.Contains(relicRow)) _runState.SeenRelics.Add(relicRow);
             RunLog.Log($"[Relic] {PlayerName} 획득: {relic.RelicName}");
 
@@ -500,13 +544,13 @@ namespace Terminus.Run
             }
 
             // 얻는 순간 효과 (팔아도 유지되는 것들)
-            if (relic.TriggerTiming == RelicTrigger.OnGainRelic)
+            if (relic.TriggerTiming == RelicTrigger.OnGainRelic && !bSealed)
             {
                 ApplyRelicMetaEffect(relic);
             }
 
             Changed();
-            Quests.OnRelicGained(this);
+            if (!bSealed) Quests.OnRelicGained(this);   // 봉인째 받은 퀘스트 보상은 '유물 획득' 퀘스트에 안 셈
             return true;
         }
 
@@ -527,6 +571,7 @@ namespace Terminus.Run
 
         public bool RemoveRelic(string relicRow)
         {
+            if (IsSealed(relicRow)) return false;   // 봉인 유물은 팔거나 잃지 않음 (사용자 결정 12-11)
             // 언리얼 TArray::Remove = 같은 값 전부 제거
             if (_runState.Relics.RemoveAll(r => r == relicRow) == 0) return false;
 
@@ -539,7 +584,7 @@ namespace Terminus.Run
         public bool SwapRelic(string oldRelic, string newRelic)
         {
             int index = _runState.Relics.IndexOf(oldRelic);
-            if (index < 0 || oldRelic == newRelic) return false;
+            if (index < 0 || oldRelic == newRelic || IsSealed(oldRelic)) return false;
 
             _runState.Relics.RemoveAt(index);
             if (!GainRelic(newRelic))
@@ -680,10 +725,12 @@ namespace Terminus.Run
 
         internal Random Rng => _rng;
 
-        // 던전 재화. 음수면 깎음 (0 아래로는 안 내려감)
-        public void AddCurrency(int amount)
+        // 던전 재화. 음수면 깎음 (0 아래로는 안 내려감). 얻는 양은 분기 3부터 줄어듦 -> 실제로 더한 양을 돌려줌
+        // bIncome = false: 상점 판매처럼 값이 정해진 거래 (분기 감소 없음)
+        public int AddCurrency(int amount, bool bIncome = true)
         {
-            if (amount == 0) return;
+            if (amount > 0 && bIncome) amount = BranchRules.ScaleCurrencyIncome(_runState.Branch, amount);
+            if (amount == 0) return 0;
 
             _runState.Currency = Math.Max(0, _runState.Currency + amount);
             Changed();
@@ -692,6 +739,7 @@ namespace Terminus.Run
             {
                 Quests.OnCurrencyEarned(this, amount);
             }
+            return amount;
         }
 
         // 런 상태를 직접 고치고 복제 / 화면 갱신. 퀘스트처럼 칸이 여럿인 것을 한 번에

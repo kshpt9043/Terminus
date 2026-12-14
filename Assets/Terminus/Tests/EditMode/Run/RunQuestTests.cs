@@ -269,6 +269,106 @@ namespace Terminus.Tests
             Assert.That(offer, Does.Contain("황실 · 보상: 골드 400 (정산 때)"));
             Assert.That(offer, Does.Contain("수락하면 바로: 던전 재화 100"));
             Assert.That(Quests.DescribeOffer("NoSuchQuest"), Is.Empty);
+
+            // 의뢰서 본문: 비면 툴팁 없음, 있으면 첫 줄 제목 + 본문
+            var row = GameData.FindQuestRow("Q_S_006");
+            var old = row.QuestStory;
+            try
+            {
+                row.QuestStory = "";
+                Assert.That(Quests.DescribeStory("Q_S_006"), Is.Empty);
+                row.QuestStory = "길을 열어 주십시오.";
+                Assert.That(Quests.DescribeStory("Q_S_006"), Is.EqualTo(row.QuestName + "\n길을 열어 주십시오."));
+            }
+            finally { row.QuestStory = old; }
+            Assert.That(Quests.DescribeStory("NoSuchQuest"), Is.Empty);
+        }
+
+        // ------------------------------------------------------------ 봉인 보상 (사용자 결정 12-11)
+
+        [Test]
+        public void SealedRelic_GivenOnAccept_NoEffect_UnsealedOnClear()
+        {
+            var p = NewPlayer();
+            Quests.Accept(p, "Q_SLI_001", 1);   // 슬라임 킹 -> RLC_Surface_Q008
+            Assert.That(p.RunState.Relics, Does.Contain("RLC_Surface_Q008"));
+            Assert.That(p.IsSealed("RLC_Surface_Q008"), Is.True);
+            Assert.That(p.ActiveRelics, Does.Not.Contain("RLC_Surface_Q008"), "봉인 중엔 전투 효과 없음");
+            Assert.That(p.RemoveRelic("RLC_Surface_Q008"), Is.False, "봉인 중엔 팔거나 잃지 않음");
+
+            Quests.OnMonstersKilled(p, new[] { "mon_slimeking" });
+            Assert.That(p.IsSealed("RLC_Surface_Q008"), Is.False);
+            Assert.That(p.ActiveRelics, Does.Contain("RLC_Surface_Q008"));
+            Assert.That(p.RunState.Relics.FindAll(r => r == "RLC_Surface_Q008").Count, Is.EqualTo(1));
+            Assert.That(p.RunState.QuestRelics[0].bCleared, Is.True);
+        }
+
+        [Test]
+        public void SealedChest_OpensOnClear_AndDoesNotCountAsRelic()
+        {
+            var p = NewPlayer();
+            Quests.Accept(p, "Q_LIZ_006", 3);   // 유물 1개 획득 -> 던전 재화 250
+            Assert.That(p.IsSealed(Quests.SealedChestRelic), Is.True);
+            Assert.That(p.RunState.ActiveQuest.Progress, Is.EqualTo(0), "봉인 상자는 '유물 획득' 에 안 셈");
+
+            int before = p.RunState.Currency;
+            p.GainRelic("RLC_Common_001");
+            Assert.That(p.RunState.ActiveQuest.bCompleted, Is.True);
+            Assert.That(p.RunState.Relics, Does.Not.Contain(Quests.SealedChestRelic), "열린 상자는 사라짐");
+            Assert.That(p.RunState.Currency - before, Is.GreaterThanOrEqualTo(250));
+            Assert.That(p.RunState.QuestRelics, Is.Empty);
+        }
+
+        [Test]
+        public void QuestRelic_ForcedSaleUntilSecondClear_FailedStaysEmpty()
+        {
+            var profile = new ProfileService(new MemorySaveStorage(), new RunXmlTestSerializer(), new Random(9), UpgradeSettings.Default);
+            profile.Load();
+
+            // 1번째: 깼어도 무조건 판매, 보관을 골라도 무시
+            var p = NewPlayer();
+            Quests.Accept(p, "Q_SLI_001", 1);
+            Quests.OnMonstersKilled(p, new[] { "mon_slimeking" });
+            var s = SettlementRules.MakeFromRun(profile, p.RunState, null, "", "", 2, false);
+            Assert.That(s.ForcedSale, Does.Contain("RLC_Surface_Q008"));
+            var kept = new List<string>();
+            SettlementRules.ToggleKept(kept, "RLC_Surface_Q008", s);
+            Assert.That(kept, Is.Empty);
+            profile.BeginSettlement(s);
+            SettlementRules.Confirm(profile, new List<string> { "RLC_Surface_Q008" });
+            Assert.That(profile.StoredRelics, Does.Not.Contain("RLC_Surface_Q008"));
+            Assert.That(profile.HasClearedQuest("Q_SLI_001"), Is.True);
+
+            // 2번째: 보관 가능
+            p = NewPlayer();
+            Quests.Accept(p, "Q_SLI_001", 1);
+            Quests.OnMonstersKilled(p, new[] { "mon_slimeking" });
+            Assert.That(SettlementRules.MakeFromRun(profile, p.RunState, null, "", "", 2, false).ForcedSale, Is.Empty);
+
+            // 못 깸: 빈(봉인) 유물로 남고 판매
+            p = NewPlayer();
+            Quests.Accept(p, "Q_SLI_001", 1);
+            Quests.ExpireForNewTheme(p);
+            Assert.That(p.IsSealed("RLC_Surface_Q008"), Is.True);
+            Assert.That(SettlementRules.MakeFromRun(profile, p.RunState, null, "", "", 2, false).ForcedSale, Does.Contain("RLC_Surface_Q008"));
+        }
+
+        [Test]
+        public void UpgradeRelic_SameRelicTwice_UpgradesAgain()
+        {
+            var p = NewPlayer();
+            p.EquipEnhanceSkill("gale_triple_kick");
+            Quests.Accept(p, "Q_SLI_004", 1);   // 가디언 2 -> 수련의 증표 II (봉인)
+            Assert.That(p.IsSealed("RLC_Quest_Upgrade2"), Is.True);
+            Assert.That(p.GetPickupSkillLevel("gale_triple_kick"), Is.EqualTo(0), "봉인 중엔 강화 안 됨");
+            Quests.OnMonstersKilled(p, new[] { "mon_acidslime", "mon_ancientslime" });
+            Assert.That(p.GetPickupSkillLevel("gale_triple_kick"), Is.EqualTo(2));
+
+            Quests.ExpireForNewTheme(p);
+            Quests.Accept(p, "Q_LIZ_004", 3);   // 같은 수련의 증표 II
+            Quests.OnMonstersKilled(p, new[] { "mon_lizardassassin", "mon_lizardassassin" });
+            Assert.That(p.RunState.ActiveQuest.bCompleted, Is.True);
+            Assert.That(p.GetPickupSkillLevel("gale_triple_kick"), Is.EqualTo(4));
         }
     }
 }

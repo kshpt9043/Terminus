@@ -47,8 +47,8 @@ namespace Terminus.Tests
             Assert.AreEqual(2, kit.Offers.Count);
             var o1 = OfferOf(kit, p1);
             Assert.AreEqual(RoomType.MONSTER, o1.RoomType);
-            Assert.AreEqual(10, o1.Currency);
-            Assert.AreEqual(10, p1.Run.RunState.Currency, "재화는 바로 지급");
+            Assert.That(o1.Currency, Is.InRange(18, 24), "12-08: 18~24 (1층 배율 1)");
+            Assert.AreEqual(o1.Currency, p1.Run.RunState.Currency, "재화는 바로 지급");
             Assert.AreEqual(2, o1.SkillOffers.Count);
             Assert.AreEqual(0, o1.RelicOffers.Count);
             Assert.IsTrue(kit.Combat.IsWaitingForReward(p1));
@@ -115,7 +115,7 @@ namespace Terminus.Tests
             var kit = WinRoom(RoomType.GUARDIAN, 5, p);
 
             var offer = OfferOf(kit, p);
-            Assert.AreEqual(20, offer.Currency);
+            Assert.That(offer.Currency, Is.InRange(40, 50));
             Assert.AreEqual(0, offer.SkillOffers.Count);
             Assert.AreEqual(1, offer.RelicOffers.Count);
             string relic = offer.RelicOffers[0];
@@ -144,36 +144,13 @@ namespace Terminus.Tests
             var kit = WinRoom(RoomType.BOSS, 6, p);
 
             var offer = OfferOf(kit, p);
-            Assert.AreEqual(40, offer.Currency);
+            Assert.That(offer.Currency, Is.InRange(72, 88));
             Assert.AreEqual(1, offer.SkillOffers.Count);
             Assert.AreEqual(1, offer.RelicOffers.Count);
 
             kit.Combat.HandleRewardFinished(p, offer.SkillOffers[0], -1, offer.RelicOffers[0], "");
             Assert.AreEqual(offer.SkillOffers[0], p.Run.RunState.BossSkill);
             Assert.AreEqual(offer.RelicOffers[0], p.Run.RunState.BossRelic);
-        }
-
-        [Test]
-        public void RelicReward_WhenFull_DiscardsChosenNonBasic()
-        {
-            // 칸 6 을 전투에 영향 없는 유물로 채움 (기본 유물 포함)
-            string[] filler = { "RLC_Fighter_001", "RLC_Common_012", "RLC_Common_112", "RLC_Common_212", "RLC_Common_110", "RLC_Common_210" };
-            var p = DungeonCombatPlayers.Make(1, CharacterClass.Fighter, false, filler);
-            Assert.AreEqual(p.Run.GetRelicCapacity(), p.Run.Relics.Count);
-            var kit = WinRoom(RoomType.GUARDIAN, 8, p);
-            string relic = OfferOf(kit, p).RelicOffers[0];
-
-            // 기본 유물은 못 버림 -> 못 받음
-            kit.Combat.HandleRewardFinished(p, "", -1, relic, "RLC_Fighter_001");
-            CollectionAssert.DoesNotContain(p.Run.Relics, relic);
-            CollectionAssert.Contains(p.Run.Relics, "RLC_Fighter_001");
-
-            var p2 = DungeonCombatPlayers.Make(2, CharacterClass.Fighter, false, filler);
-            kit = WinRoom(RoomType.GUARDIAN, 8, p2);
-            relic = OfferOf(kit, p2).RelicOffers[0];
-            kit.Combat.HandleRewardFinished(p2, "", -1, relic, "RLC_Common_012");
-            CollectionAssert.Contains(p2.Run.Relics, relic);
-            CollectionAssert.DoesNotContain(p2.Run.Relics, "RLC_Common_012");
         }
 
         [Test]

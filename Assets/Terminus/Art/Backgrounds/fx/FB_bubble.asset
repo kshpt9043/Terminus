@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_bubble
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: 4cf471e066926624a9091d2daa3bdaf9, type: 3}
+  - {fileID: 21300000, guid: 4e6c35104e3463648a25ebf07705a5d1, type: 3}
+  - {fileID: 21300000, guid: 8025fc06edc361f40a8df0461c53bac8, type: 3}
+  - {fileID: 21300000, guid: 6dc960930c67f2c4aa757d0dd50add56, type: 3}
+  - {fileID: 21300000, guid: bdfa3a0b1320c6f4faab6599ef45de64, type: 3}
+  - {fileID: 21300000, guid: 9767592b4683d884ba367ef8dd179041, type: 3}
+  - {fileID: 21300000, guid: 992cb44f12c24304098bc595fe18f2fa, type: 3}
+  - {fileID: 21300000, guid: 8a181b9a9e0a9894ea98597cb090ddf0, type: 3}
+  FramesPerSecond: 12

@@ -26,6 +26,17 @@ namespace Terminus.Data
         public TempRelicEntry Clone() => (TempRelicEntry)MemberwiseClone();
     }
 
+    // 퀘스트로 받은 유물 (수락 때 봉인된 채 받음, 사용자 결정 12-11). 정산에서 판매 강제 여부를 가림
+    [System.Serializable]
+    public sealed class QuestRelicEntry
+    {
+        public string Relic = "";
+        public string Quest = "";
+        public bool bCleared = false;   // 퀘스트를 깨서 봉인이 풀림 (못 깨면 빈 유물로 남음)
+
+        public QuestRelicEntry Clone() => (QuestRelicEntry)MemberwiseClone();
+    }
+
     // 진행 중 퀘스트 (DT_Quest 행). 테마 하나 동안 하나
     [System.Serializable]
     public sealed class QuestProgress
@@ -97,6 +108,9 @@ namespace Terminus.Data
         // 하드 모드 (방장이 정함). 켜면 런 시작 때 들고 간 창고 유물이 창고에서 사라짐
         public bool bHardMode = false;
 
+        // 분기 (방장이 정함, 0 = 기본 난이도). 규칙은 Terminus.Run.BranchRules
+        public int Branch = 0;
+
         // 던전 재화. 런 동안만 유효
         public int Currency = 0;
 
@@ -131,6 +145,9 @@ namespace Terminus.Data
         public int FloorMonsterRooms = 0;
         public int FloorGuardianRooms = 0;
         public int QuestGold = 0;
+        // 봉인된 유물 (Relics 에도 들어 있음). 효과가 없고 팔 수 없음
+        public List<string> SealedRelics = new List<string>();
+        public List<QuestRelicEntry> QuestRelics = new List<QuestRelicEntry>();
 
         public RunState Clone()
         {
@@ -146,6 +163,8 @@ namespace Terminus.Data
             c.TempBuffs = TempBuffs.ConvertAll(e => e.Clone());
             c.TempRelics = TempRelics.ConvertAll(e => e.Clone());
             c.ActiveQuest = ActiveQuest.Clone();
+            c.SealedRelics = new List<string>(SealedRelics);
+            c.QuestRelics = QuestRelics.ConvertAll(e => e.Clone());
             return c;
         }
     }

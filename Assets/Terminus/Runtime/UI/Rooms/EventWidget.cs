@@ -6,6 +6,7 @@
 using System.Collections.Generic;
 using Terminus.Data;
 using Terminus.Game.Net;
+using Terminus.Run;
 using Terminus.UI.Common;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -114,6 +115,9 @@ namespace Terminus.UI.Rooms
                 // 받을 스킬 / 유물이 정해져 있으면 카드에 올렸을 때 툴팁 (무작위 교체 유물은 미리 안 보여 줌)
                 if (option.GivesSkill()) card.SetItem(false, option.SkillRow);
                 else card.SetItem(true, option.Outcome == EventOutcomeType.SwapRelicSameTierRandom || option.Outcome == EventOutcomeType.SwapRelicHigherTierRandom ? "" : option.RelicRow);
+                // 의뢰 카드는 칸이 좁아 본문(의뢰서)은 올렸을 때 툴팁으로
+                if (!string.IsNullOrEmpty(option.ChoiceRow) && option.RelicRow.Length == 0 && option.SkillRow.Length == 0)
+                    UiTooltip.SetText(card, UiText.FixNewlines(Quests.DescribeStory(option.ChoiceRow)));
                 card.SetChoiceEnabled(!_chosen && option.bAvailable);
                 card.Chosen += _ => HandleCardClicked(index);
                 card.style.marginLeft = 10f;

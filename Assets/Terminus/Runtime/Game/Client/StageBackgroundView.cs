@@ -16,10 +16,32 @@ namespace Terminus.Game.Client
     {
         public const string SortingLayerName = "Background";
 
+        // 오브젝트를 화면 끝에서 이만큼(화면 비율) 안쪽에 둠
+        const float EdgeMargin = 0.015f;
+
         StageBackdrop _shown;
         int _shownSeed;
         float _shownAspect;
         VolumeProfile _profile;
+
+        // 번개 (StageBackdrop.LightningBolts 가 있을 때만)
+        SpriteRenderer _bolt;
+        Light2D _ambient;   // 번쩍일 때 이 빛을 잠깐 밝힘 (2D 렌더러는 레이어당 전역광 하나만 써서 따로 못 둠)
+        Color _ambientColor;
+        float _ambientIntensity;
+        float _nextBolt;
+        float _boltT = -1f;
+
+        // 가끔씩 생겼다 사라지는 것 (방울, 반짝임)
+        sealed class SpawnState { public SpriteRenderer Sr; public FlipbookPlayer Player; public StageBackdrop.Spawn Spawn; public Sprite Base; public float Wait; }
+        readonly List<SpawnState> _spawns = new List<SpawnState>();
+        readonly List<(SpriteRenderer sr, float speed, float phase)> _pulses = new List<(SpriteRenderer, float, float)>();
+        sealed class BeatState { public SpriteRenderer Sr; public Vector2 Interval; public float Next, Since; }
+        readonly List<BeatState> _beats = new List<BeatState>();
+
+        // 움직임: 점광원 일렁임 / 떠다니는 입자
+        readonly List<(Light2D light, float baseIntensity, float phase)> _flickers = new List<(Light2D, float, float)>();
+        readonly List<(SpriteRenderer sr, Vector2 view, float life, float age, float speed)> _motes = new List<(SpriteRenderer, Vector2, float, float, float)>();
 
         public static StageBackgroundView Create()
         {
@@ -50,6 +72,40 @@ namespace Terminus.Game.Client
         {
             var cam = Camera.main;
             if (cam != null && _shown != null && !Mathf.Approximately(cam.aspect, _shownAspect)) Build(_shown, cam, _shownSeed);
+
+            if (cam != null) TickMotion(cam, Time.time, Time.deltaTime);
+            if (_bolt == null || cam == null) return;
+            if (_boltT < 0f && Time.time >= _nextBolt)
+            {
+                // 새 번개: 그림 / 자리 / 뒤집기 고르기 (보기용이라 방 시드와 무관한 무작위)
+                var bolts = _shown.LightningBolts;
+                _bolt.sprite = bolts[Random.Range(0, bolts.Length)];
+                _bolt.flipX = Random.value < 0.5f;
+                var view = _shown.LightningViewPos + new Vector2(Random.Range(-1f, 1f) * _shown.LightningXJitter, 0f);
+                _bolt.transform.position = ViewToWorld(cam, view);
+                _boltT = 0f;
+            }
+            if (_boltT >= 0f)
+            {
+                _boltT += Time.deltaTime;
+                ShowLightning(_boltT);
+                if (_boltT > 0.6f)
+                {
+                    _boltT = -1f;
+                    _nextBolt = Time.time + Random.Range(_shown.LightningInterval.x, _shown.LightningInterval.y);
+                }
+            }
+        }
+
+        /// <summary>번개 시작 후 t 초의 모습 (번쩍 - 잠깐 꺼짐 - 다시 번쩍 - 사그라듦). 미리보기에서 t=0 으로 씀</summary>
+        public void ShowLightning(float t)
+        {
+            if (_bolt == null) return;
+            float f = t < 0.07f ? 1f : t < 0.13f ? 0.15f : t < 0.22f ? 0.85f : Mathf.Max(0f, 0.85f * (1f - (t - 0.22f) / 0.35f));
+            _bolt.enabled = t < 0.3f && f > 0.3f;
+            if (_ambient == null) return;
+            _ambient.color = Color.Lerp(_ambientColor, _shown.LightningColor, f);
+            _ambient.intensity = _ambientIntensity + f * _shown.LightningIntensity;
         }
 
         void Refresh()
@@ -75,6 +131,14 @@ namespace Terminus.Game.Client
             }
             _shown = backdrop;
             _shownSeed = seed;
+            _bolt = null;
+            _ambient = null;
+            _boltT = -1f;
+            _flickers.Clear();
+            _motes.Clear();
+            _spawns.Clear();
+            _pulses.Clear();
+            _beats.Clear();
             if (backdrop == null || cam == null) return;
             _shownAspect = cam.aspect;
 
@@ -97,7 +161,6 @@ namespace Terminus.Game.Client
                 var size = baseSprite.bounds.size;
                 float scale = Mathf.Max(camW / size.x, camH / size.y);
                 var sr = MakeSprite("Base", baseSprite, -100);
-                sr.flipX = baseFlip;
                 var pos = center;
                 if (backdrop.BaseGroundLine > 0f)
                 {
@@ -113,7 +176,41 @@ namespace Terminus.Game.Client
                     pos.y += shift;
                 }
                 sr.transform.position = pos;
-                sr.transform.localScale = new Vector3(scale, scale, 1f);
+                // 뒤집기는 음수 배율로: 위에 얹는 움직이는 조각(자식)도 같이 뒤집힘
+                sr.transform.localScale = new Vector3(baseFlip ? -scale : scale, scale, 1f);
+
+                if (backdrop.BaseOverlays != null)
+                    foreach (var ov in backdrop.BaseOverlays)
+                    {
+                        if (ov.Flipbook == null || ov.Flipbook.FrameCount == 0) continue;
+                        if (ov.OnlyBase > 0 && ov.OnlyBase != basePick + 1) continue;
+                        var first = ov.Flipbook.Frames[0];
+                        float ppu = baseSprite.pixelsPerUnit, w = first.rect.width, h = first.rect.height;
+                        var osr = MakeSprite("Overlay", first, -99);
+                        osr.transform.SetParent(sr.transform, false);
+                        // 베이스 피벗(가운데) 기준 위치, 베이스 배율 1 단위
+                        osr.transform.localPosition = new Vector3((ov.Pixel.x + w * 0.5f - baseSprite.rect.width * 0.5f) / ppu,
+                                                                  (baseSprite.rect.height * 0.5f - ov.Pixel.y - h * 0.5f) / ppu, 0f);
+                        if (ov.BeatInterval.x > 0f) _beats.Add(new BeatState { Sr = osr, Interval = ov.BeatInterval, Next = Random.Range(1f, ov.BeatInterval.y) });
+                        else if (ov.Pulse > 0f) _pulses.Add((osr, ov.Pulse, Random.value * 100f));
+                        else osr.gameObject.AddComponent<FlipbookPlayer>().Play(ov.Flipbook, true);
+                    }
+
+                if (backdrop.Spawns != null)
+                    foreach (var sp in backdrop.Spawns)
+                    {
+                        if (sp.Flipbook == null || sp.Flipbook.FrameCount == 0) continue;
+                        if (sp.OnlyBase > 0 && sp.OnlyBase != basePick + 1) continue;
+                        for (int i = 0; i < sp.Count; ++i)
+                        {
+                            var ssr = MakeSprite("Spawn", sp.Flipbook.Frames[0], -98);
+                            ssr.transform.SetParent(sr.transform, false);   // 베이스 자식: 배율 / 뒤집기를 같이 받음
+                            ssr.color = sp.Color;
+                            ssr.enabled = false;
+                            // 처음 기다림도 제각각이라 시작부터 박자가 안 맞음
+                            _spawns.Add(new SpawnState { Sr = ssr, Player = ssr.gameObject.AddComponent<FlipbookPlayer>(), Spawn = sp, Base = baseSprite, Wait = Random.Range(0f, sp.Interval.y) });
+                        }
+                    }
             }
 
             var glows = new List<(Vector2 view, StageBackdrop.Prop prop)>();
@@ -125,18 +222,41 @@ namespace Terminus.Game.Client
                 bool flipRoll = rng.Next(2) == 1;
                 float jitter = ((float)rng.NextDouble() * 2f - 1f) * prop.XJitter;
                 if (skipRoll < prop.SkipChance) continue;
+                if (prop.OnlyBase > 0 && prop.OnlyBase != basePick + 1) continue;
 
                 // 그림 없이 빛만 둔 자리도 됨 (베이스에 그려진 화로 / 창문 등에 빛만 얹을 때)
                 var sprite = pick == 0 ? prop.Sprite : prop.Alternates[pick - 1];
                 if (sprite == null && prop.GlowIntensity <= 0f) continue;
                 bool flip = prop.FlipX ^ (prop.RandomFlip && flipRoll);
                 var view = prop.ViewPos + new Vector2(jitter, 0f);
+                // 베이스 전용 자리는 베이스 그림에 맞춘 자리라, 베이스를 뒤집으면 같이 뒤집음
+                if (prop.OnlyBase > 0 && baseFlip)
+                {
+                    view.x = 1f - view.x;
+                    flip = !flip;
+                }
                 if (sprite != null)
                 {
+                    float scale = prop.Scale > 0f ? prop.Scale : 1f;
+                    // 그림 전체가 화면 안에 들어오게 (화면 끝 소품이 잘리지 않게. 비율이 달라도)
+                    float half = sprite.bounds.extents.x * scale / camW + EdgeMargin;
+                    view.x = half < 0.5f ? Mathf.Clamp(view.x, half, 1f - half) : 0.5f;
                     var sr = MakeSprite(sprite.name, sprite, prop.Order);
                     sr.flipX = flip;
+                    sr.transform.localScale = new Vector3(scale, scale, 1f);
                     // 피벗이 가운데여도 발밑이 그 자리에 닿게
-                    sr.transform.position = ViewToWorld(cam, view) + new Vector3(0f, -sprite.bounds.min.y, 0f);
+                    sr.transform.position = ViewToWorld(cam, view) + new Vector3(0f, -sprite.bounds.min.y * scale, 0f);
+                    var anim = backdrop.PropAnimations != null ? System.Array.Find(backdrop.PropAnimations, fb => fb != null && fb.FrameCount > 0 && fb.Frames[0] == sprite) : null;
+                    if (anim != null) sr.gameObject.AddComponent<FlipbookPlayer>().Play(anim, true);
+
+                    // 발밑 그림자: 없으면 바닥 위에 떠 보임
+                    var shadow = MakeSprite("Shadow", ShadowSprite(), prop.Order - 1);
+                    shadow.color = new Color(0f, 0f, 0f, 0.6f);
+                    // 그림보다 넓고 발밑 앞쪽으로 깔아야 보임 (그림 뒤에 그려지므로)
+                    float w = sprite.bounds.size.x * scale * 1.2f / shadow.sprite.bounds.size.x;
+                    float h = Mathf.Max(1f, w * 0.45f);
+                    shadow.transform.localScale = new Vector3(w, h, 1f);
+                    shadow.transform.position = ViewToWorld(cam, view) - new Vector3(0f, shadow.sprite.bounds.size.y * h * 0.15f, 0f);
                 }
 
                 if (prop.GlowIntensity > 0f)
@@ -152,6 +272,30 @@ namespace Terminus.Game.Client
                 : backdrop.AmbientColor;
             float ambientIntensity = Mathf.Max(0f, backdrop.AmbientIntensity + ambientRoll * backdrop.AmbientIntensityJitter);
             BuildLights(backdrop, cam, glows, ambientColor, ambientIntensity);
+            _flickerAmount = backdrop.GlowFlicker;
+
+
+            if (backdrop.ParticleColor.a > 0f)
+                for (int i = 0; i < backdrop.ParticleCount; ++i)
+                {
+                    // 캐릭터(10)보다 뒤, 배경보다 앞. Default 레이어라 캐릭터 빛을 받아 또렷함
+                    var m = new GameObject("Mote").AddComponent<SpriteRenderer>();
+                    m.transform.SetParent(transform, false);
+                    m.sprite = MoteSprite();
+                    m.sortingOrder = 5;
+                    m.color = backdrop.ParticleColor;
+                    float life = Random.Range(3f, 7f);
+                    _motes.Add((m, new Vector2(Random.value, Random.Range(0.3f, 1f)), life, Random.value * life, backdrop.ParticleRise * Random.Range(0.6f, 1.4f)));
+                }
+
+            if (backdrop.LightningBolts != null && backdrop.LightningBolts.Length > 0)
+            {
+                // 베이스 바로 앞 (오브젝트 뒤), 평소엔 숨김
+                _bolt = MakeSprite("Lightning", backdrop.LightningBolts[0], -90);
+                _bolt.enabled = false;
+                _bolt.transform.position = ViewToWorld(cam, backdrop.LightningViewPos);
+                _nextBolt = Time.time + Random.Range(1f, backdrop.LightningInterval.y);
+            }
         }
 
         void BuildLights(StageBackdrop backdrop, Camera cam, List<(Vector2 view, StageBackdrop.Prop prop)> glows, Color ambientColor, float ambientIntensity)
@@ -165,7 +309,9 @@ namespace Terminus.Game.Client
             }
             int actorLayer = SortingLayer.NameToID("Default");
 
-            MakeLight("AmbientLight", Light2D.LightType.Global, ambientColor, ambientIntensity, new[] { bgLayer });
+            _ambient = MakeLight("AmbientLight", Light2D.LightType.Global, ambientColor, ambientIntensity, new[] { bgLayer });
+            _ambientColor = ambientColor;
+            _ambientIntensity = ambientIntensity;
             MakeLight("ActorLight", Light2D.LightType.Global, backdrop.ActorLightColor, backdrop.ActorLightIntensity, new[] { actorLayer });
             foreach (var (view, prop) in glows)
             {
@@ -174,6 +320,7 @@ namespace Terminus.Game.Client
                 light.pointLightOuterRadius = prop.GlowRadius;
                 light.pointLightInnerRadius = prop.GlowRadius * 0.15f;
                 light.falloffIntensity = 0.6f;
+                if (backdrop.GlowFlicker > 0f) _flickers.Add((light, prop.GlowIntensity, Random.value * 100f));
             }
 
             if (backdrop.BloomIntensity > 0f)
@@ -224,6 +371,100 @@ namespace Terminus.Game.Client
             var p = cam.ViewportToWorldPoint(new Vector3(view.x, view.y, Mathf.Abs(cam.transform.position.z)));
             p.z = 0f;
             return p;
+        }
+
+        float _flickerAmount;
+
+        /// <summary>점광원 일렁임 + 입자 이동. t = 지금 시각, dt = 지난 프레임부터 (미리보기에서도 부름)</summary>
+        public void TickMotion(Camera cam, float t, float dt)
+        {
+            // 천천히, 고르지 않게 밝아졌다 옅어짐 (노이즈라 박자가 일정하지 않음)
+            // 두근: 간격이 매번 달라 박자가 안 생김. 쿵(0.0s) - 쿵(0.35s) 하고 1초쯤 가라앉음
+            foreach (var bt in _beats)
+            {
+                if (bt.Sr == null) continue;
+                bt.Since += dt;
+                if (bt.Since >= bt.Next) { bt.Since = 0f; bt.Next = Random.Range(bt.Interval.x, bt.Interval.y); }
+                float s = bt.Since;
+                float k = Mathf.Exp(-s * 5f) + 0.6f * (s > 0.35f ? Mathf.Exp(-(s - 0.35f) * 4f) : 0f);
+                bt.Sr.color = new Color(1f, 1f, 1f, Mathf.Clamp01(0.08f + 0.8f * k));
+            }
+            foreach (var (psr, speed, phase) in _pulses)
+                if (psr != null) psr.color = new Color(1f, 1f, 1f, 0.1f + 0.6f * Mathf.PerlinNoise(t * speed + phase, phase));
+
+            foreach (var st in _spawns)
+            {
+                if (st.Sr == null || st.Player.IsPlaying) continue;
+                st.Sr.enabled = false;
+                st.Wait -= dt;
+                if (st.Wait > 0f) continue;
+                // 범위 안 아무 데나 (베이스 피벗 기준, 베이스 배율 1 단위)
+                var b = st.Base;
+                float ppu = b.pixelsPerUnit;
+                float px = Random.Range(st.Spawn.PixelMin.x, st.Spawn.PixelMax.x), py = Random.Range(st.Spawn.PixelMin.y, st.Spawn.PixelMax.y);
+                st.Sr.transform.localPosition = new Vector3((px - b.rect.width * 0.5f) / ppu, (b.rect.height * 0.5f - py) / ppu, 0f);
+                st.Sr.enabled = true;
+                st.Player.Play(st.Spawn.Flipbook, false);
+                st.Wait = Random.Range(st.Spawn.Interval.x, st.Spawn.Interval.y);
+            }
+
+
+            foreach (var (light, baseI, phase) in _flickers)
+                if (light != null) light.intensity = baseI * (1f + _flickerAmount * (Mathf.PerlinNoise(t * 4f + phase, phase) * 2f - 1f));
+
+            for (int i = 0; i < _motes.Count; ++i)
+            {
+                var (sr, view, life, age, speed) = _motes[i];
+                if (sr == null) continue;
+                age += dt;
+                view.y += speed * dt;
+                view.x += Mathf.Sin(t * 1.3f + i) * 0.004f * dt;
+                if (age > life || view.y > 1.02f || view.y < 0.28f)
+                {
+                    // 다시 아래(위로 가는 입자) / 위(내려가는 입자)에서 시작
+                    age = 0f;
+                    view = new Vector2(Random.value, speed >= 0f ? Random.Range(0.32f, 0.6f) : Random.Range(0.7f, 1f));
+                }
+                var c = sr.color;
+                c.a = _shown.ParticleColor.a * Mathf.Sin(Mathf.Clamp01(age / life) * Mathf.PI);   // 생겨나고 사라질 때 흐리게
+                sr.color = c;
+                sr.transform.position = ViewToWorld(cam, view);
+                _motes[i] = (sr, view, life, age, speed);
+            }
+        }
+
+        // 입자 한 점 (2x2 픽셀)
+        static Sprite _moteSprite;
+        static Sprite MoteSprite()
+        {
+            if (_moteSprite != null) return _moteSprite;
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, hideFlags = HideFlags.DontSave };
+            tex.SetPixels(new[] { Color.white, Color.white, Color.white, Color.white });
+            tex.Apply();
+            _moteSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 64f);
+            _moteSprite.hideFlags = HideFlags.DontSave;
+            return _moteSprite;
+        }
+
+        // 픽셀 그림자 한 장 (가로 24 x 세로 6, 가운데가 진한 타원). 모든 오브젝트가 같이 씀
+        static Sprite _shadowSprite;
+        static Sprite ShadowSprite()
+        {
+            if (_shadowSprite != null) return _shadowSprite;
+            const int W = 24, H = 6;
+            var tex = new Texture2D(W, H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < H; ++y)
+                for (int x = 0; x < W; ++x)
+                {
+                    float dx = (x + 0.5f - W * 0.5f) / (W * 0.5f), dy = (y + 0.5f - H * 0.5f) / (H * 0.5f);
+                    float d = dx * dx + dy * dy;
+                    // 두 단계만 (픽셀 그림에 맞게): 안쪽 진하게, 바깥 옅게
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, d < 0.45f ? 1f : d < 1f ? 0.5f : 0f));
+                }
+            tex.Apply();
+            _shadowSprite = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 64f);
+            _shadowSprite.hideFlags = HideFlags.DontSave;
+            return _shadowSprite;
         }
 
         SpriteRenderer MakeSprite(string name, Sprite sprite, int order)

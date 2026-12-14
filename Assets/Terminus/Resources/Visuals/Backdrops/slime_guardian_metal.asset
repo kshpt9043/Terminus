@@ -28,6 +28,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 1, g: 0.65, b: 0.35, a: 1}
     GlowIntensity: 0.9
     GlowRadius: 2.2
@@ -40,6 +42,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 1, g: 0.65, b: 0.35, a: 1}
     GlowIntensity: 0.9
     GlowRadius: 2.2
@@ -52,6 +56,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.6, g: 0.9, b: 1, a: 1}
     GlowIntensity: 0.5
     GlowRadius: 2
@@ -64,6 +70,8 @@ MonoBehaviour:
     RandomFlip: 0
     SkipChance: 0
     XJitter: 0
+    OnlyBase: 0
+    Scale: 0
     GlowColor: {r: 0.6, g: 0.9, b: 1, a: 1}
     GlowIntensity: 0.5
     GlowRadius: 2
@@ -75,3 +83,37 @@ MonoBehaviour:
   ActorLightColor: {r: 1, g: 1, b: 1, a: 1}
   ActorLightIntensity: 1
   BloomIntensity: 0.4
+  LightningBolts: []
+  LightningViewPos: {x: 0.5, y: 0.8}
+  LightningXJitter: 0.15
+  LightningInterval: {x: 4, y: 9}
+  LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
+  LightningIntensity: 1.2
+  Spawns:
+  - OnlyBase: 1
+    PixelMin: {x: 245, y: 80}
+    PixelMax: {x: 305, y: 185}
+    Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
+    Color: {r: 0.85, g: 0.95, b: 1, a: 1}
+    Count: 3
+    Interval: {x: 0.5, y: 2.5}
+  - OnlyBase: 1
+    PixelMin: {x: 405, y: 5}
+    PixelMax: {x: 515, y: 165}
+    Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
+    Color: {r: 0.85, g: 0.95, b: 1, a: 1}
+    Count: 4
+    Interval: {x: 0.5, y: 2.5}
+  - OnlyBase: 1
+    PixelMin: {x: 505, y: 145}
+    PixelMax: {x: 680, y: 220}
+    Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
+    Color: {r: 0.85, g: 0.95, b: 1, a: 1}
+    Count: 4
+    Interval: {x: 0.5, y: 2.5}
+  PropAnimations: []
+  BaseOverlays: []
+  GlowFlicker: 0.35
+  ParticleColor: {r: 0, g: 0, b: 0, a: 0}
+  ParticleCount: 20
+  ParticleRise: 0.04

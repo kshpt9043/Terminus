@@ -43,6 +43,11 @@ namespace Terminus.Dungeon
             { "mon_nereid", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_undine") },
             { "mon_jinn", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_sylph") },
             { "mon_clay", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_gnome") },
+            { "mon_talos", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_g2") },        // 메카 도시 가디언 = 짝 오토마타 1
+            { "mon_keraunos", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_e5") },
+            { "mon_nemesis", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_s7") },
+            { "mon_prometheus", new MonsterCompanionRule(MonsterCategory.Normal, 1, "mon_automaton_m3") },
+            { "mon_mnemosyne", new MonsterCompanionRule(MonsterCategory.Normal, 2) },                       // 메카 보스: 랜덤 일반 메카 2 (잡기 전엔 받는 피해 1: RLC_Monster_MEC06)
         };
 
         // ---- Combat|Balance
@@ -53,13 +58,22 @@ namespace Terminus.Dungeon
         // 테마의 두 번째 층 몬스터 / 가디언 공격 / 방어 가산 (보스 제외). 기획(10-07): +1
         public int SecondFloorStatBonus = 1;
 
-        // 방에 들어온 플레이어 1명당 몬스터 공격 / 방어 가산 (보스 포함). 기획(10-06) + 사용자 결정(10-08): 혼자 +1 ~ 4명 +4
+        // 층별 몬스터 체력 배율 (보스 포함, 1층부터). 사용자 결정(12-08): 중층·심층 첫 층(3 / 5층) x0.8, 둘째 층(4 / 6층) x1.25
+        // 계층이 바뀌는 첫 층이 둘째 층보다 어려워 보이던 것을 바로잡음. 둘째 층 +30% 위에 곱함
+        public List<float> FloorHealthScale = new List<float> { 1f, 1f, 0.8f, 1.25f, 0.8f, 1.25f };
+
+        // 방에 들어온 두 번째 플레이어부터 1명당 몬스터 공격 / 방어 가산 (보스 포함). 사용자 결정(12-07): 혼자 0 ~ 4명 +3
         public int PartyStatBonusPerPlayer = 1;
 
         // ---- Combat|Timing (초)
 
         // 몬스터 행동 사이 간격. 한꺼번에 하면 무슨 일이 일어났는지 안 보임
         public float MonsterActionInterval = 0.8f;
+
+        // 몬스터 에너지 (사용자 결정 12-10): 매 자기 턴 이만큼 채우고, 행동 한 번에 MonsterActionEnergy 씀 (과욕 +1)
+        // 1 씩 나눠 써서 쓸 때마다 내상 피해 -> 과욕이 걸리면 내상 2번. 2 면 과욕이 걸려도 행동은 함
+        public int MonsterEnergy = 2;
+        public int MonsterActionEnergy = 1;
 
         // 다타 공격의 타격 사이 간격 (타격마다 이펙트가 끝나고 다음 피해). 0 이면 한꺼번에
         public float HitInterval = 0.75f;
@@ -70,11 +84,12 @@ namespace Terminus.Dungeon
         // ---- Combat|Reward (기획: 던전 재화 + 랜덤 강화 스킬 2개 중 1개, 안 골라도 됨)
 
         // 몬스터방 던전 재화 (최소, 최대)
-        public CombatIntRange MonsterRewardCurrency = new CombatIntRange(10, 10);
+        // 사용자 결정 12-08: 고정값 대신 범위 (10 -> 18~24). 계층 배율 FloorRules.CurrencyScale 을 곱함
+        public CombatIntRange MonsterRewardCurrency = new CombatIntRange(18, 24);
 
-        // 가디언 / 보스방 던전 재화 (사용자 결정 2026-10-06: 몬스터 10 / 가디언 20 / 보스 40. X~Y 사이 랜덤)
-        public CombatIntRange GuardianRewardCurrency = new CombatIntRange(20, 20);
-        public CombatIntRange BossRewardCurrency = new CombatIntRange(40, 40);
+        // 가디언 / 보스방 던전 재화 (X~Y 사이 랜덤. 10-06 의 20 / 40 에서 12-08 상향)
+        public CombatIntRange GuardianRewardCurrency = new CombatIntRange(40, 50);
+        public CombatIntRange BossRewardCurrency = new CombatIntRange(72, 88);
 
         // 보스방 픽업 스킬 후보 수 (기본 1 = 그 하나를 받거나 말거나). 언리얼 ClampMin 1
         public int BossRewardSkillChoices = 1;
@@ -102,6 +117,7 @@ namespace Terminus.Dungeon
             var c = (DungeonCombatSettings)MemberwiseClone();
             c.NormalMonsterCount = NormalMonsterCount.Clone();
             c.PartyHealthBonus = new List<float>(PartyHealthBonus);
+            c.FloorHealthScale = new List<float>(FloorHealthScale);
             c.MonsterHealthRandom = MonsterHealthRandom.Clone();
             c.FallbackMonsterSkills = FallbackMonsterSkills.ConvertAll(s => s.Clone());
             c.MonsterCompanions = new Dictionary<string, MonsterCompanionRule>();

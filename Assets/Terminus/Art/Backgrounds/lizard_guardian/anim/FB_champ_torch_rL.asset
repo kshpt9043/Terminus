@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_champ_torch_rL
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: a286cad3129fa364f9d251a6e74c8895, type: 3}
+  - {fileID: 21300000, guid: 1a973a32e9af2b54f87529007d22ced1, type: 3}
+  - {fileID: 21300000, guid: 5403c1767aff2df449cb85017f92c489, type: 3}
+  - {fileID: 21300000, guid: 8f9512909fb755341be649eb9f3816d9, type: 3}
+  - {fileID: 21300000, guid: b94491a982bb7b5438db8ed0b5b3b45f, type: 3}
+  - {fileID: 21300000, guid: a7e191e75d887bc4c8350bf792b524f0, type: 3}
+  - {fileID: 21300000, guid: 805ac0b9d3c7bce4085bb45114411287, type: 3}
+  - {fileID: 21300000, guid: 1f8eefd29616893438e84448ea0dbb20, type: 3}
+  - {fileID: 21300000, guid: 2c64e80b4dd0d9347a4c2450972921de, type: 3}
+  - {fileID: 21300000, guid: 4197252d84fa69e44bd9182c621d2e43, type: 3}
+  - {fileID: 21300000, guid: 97e57614773897c40b33580be6540da3, type: 3}
+  - {fileID: 21300000, guid: 35e19757b00c9d745a30c59ec608702c, type: 3}
+  - {fileID: 21300000, guid: 05a31039cc34d2a4292e224ec711474f, type: 3}
+  - {fileID: 21300000, guid: caf1b321716ca63468cc1308be6624c0, type: 3}
+  - {fileID: 21300000, guid: 64bf7741bce33964bab34fb76b4eaddd, type: 3}
+  - {fileID: 21300000, guid: bffcc9812b7778b47bf10ac4e611bbce, type: 3}
+  - {fileID: 21300000, guid: 6ad37e7d77605794793a3ae1003dd579, type: 3}
+  - {fileID: 21300000, guid: 67836a3af31e1c94fb4087647ced69f5, type: 3}
+  - {fileID: 21300000, guid: ca87543779a59794790f05f68ec60409, type: 3}
+  - {fileID: 21300000, guid: dea6f37311abed34790cf7d2cb4cc4fd, type: 3}
+  - {fileID: 21300000, guid: 288234aba3799ec408bec16c6e568173, type: 3}
+  - {fileID: 21300000, guid: 38cabcd9ea178ce42a682b424b64bb34, type: 3}
+  - {fileID: 21300000, guid: 15f6bebc3a7ec2345ae815cf9e6e81a1, type: 3}
+  - {fileID: 21300000, guid: ffbcf5267b75cba45819b865107cc8f8, type: 3}
+  FramesPerSecond: 16

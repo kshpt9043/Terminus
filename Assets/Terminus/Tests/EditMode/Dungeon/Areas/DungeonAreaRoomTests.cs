@@ -34,7 +34,7 @@ namespace Terminus.Tests
             Assert.That(area.CurrentSet.Id, Is.EqualTo("Set_Slime_A"));
 
             rig.Manager.HandleRestChoice(a, b);
-            int heal = CombatMath.RoundToInt(b.Battler.Stats.MaxHealth * 0.2f);
+            int heal = CombatMath.RoundToInt(b.Battler.Stats.MaxHealth * 0.3f);   // 12-11 휴식 30%
             Assert.That(b.Battler.State.Health, Is.EqualTo(bBefore + heal));
             Assert.That(rig.Notifier.LastResult[a], Does.Contain("B 님의 체력을"));
             Assert.That(rig.Notifier.Chat, Has.Some.Contains("A 님이 B 님의 체력을"));
@@ -49,7 +49,7 @@ namespace Terminus.Tests
             Assert.That(area.HasChosenRest(b), Is.False);
 
             rig.Manager.HandleRestExplore(b);
-            Assert.That(b.RunState.Currency, Is.InRange(5, 10));
+            Assert.That(b.RunState.Currency, Is.InRange(15, 25), "12-08: 15~25 (1층 배율 1)");
             Assert.That(area.IsCleared, Is.False, "결과를 잠깐 보여주고 끝");
 
             rig.Timers.Advance(1.4);
@@ -150,24 +150,6 @@ namespace Terminus.Tests
             shop.Rig.Manager.HandleShopBuyRelic(a, 0);
             shop.Rig.Manager.HandleShopBuyRelic(a, 99);
             Assert.That(a.RunState.Currency, Is.EqualTo(before));
-        }
-
-        [Test]
-        public void Shop_BuyRelic_FullSlots_Refused()
-        {
-            var (shop, a) = OpenShop(currency: 5000);
-            // 칸 채우기 (기본 유물 1 + 5)
-            foreach (var r in new[] { "RLC_Common_002", "RLC_Common_003", "RLC_Common_004", "RLC_Common_005", "RLC_Common_006", "RLC_Common_007" })
-            {
-                if (a.RunState.Relics.Count >= a.Run.GetRelicCapacity()) break;
-                if (shop.Area.GetShopState(a).RelicOffers.Contains(r)) continue;
-                a.Run.GainRelic(r);
-            }
-            Assert.That(a.RunState.Relics.Count, Is.EqualTo(a.Run.GetRelicCapacity()));
-
-            shop.Rig.Manager.HandleShopBuyRelic(a, 0);
-            Assert.That(shop.Rig.Notifier.LastShop[a].Message, Is.EqualTo("유물 칸이 가득 찼습니다. 먼저 유물을 판매하세요."));
-            Assert.That(a.RunState.Currency, Is.EqualTo(5000));
         }
 
         [Test]

@@ -29,6 +29,10 @@ namespace Terminus.Art
             [Range(0f, 1f)] public float SkipChance;
             [Tooltip("방마다 좌우로 흔들 폭 (화면 비율, 예 0.03)")]
             public float XJitter;
+            [Tooltip("이 베이스일 때만 나옴: 0 = 모든 베이스, 1 = Base, 2 = BaseAlternates[0], 3 = [1] ... (베이스마다 빈자리가 달라서). 베이스를 뒤집으면 자리도 같이 뒤집힘")]
+            public int OnlyBase;
+            [Tooltip("그림 배율 (0 = 1). 생성한 그림이 배경에 비해 클 때 줄임")]
+            public float Scale;
 
             [Tooltip("점광원 색. 세기가 0 이면 빛 없음. 오브젝트가 빠지면 빛도 같이 빠짐")]
             public Color GlowColor;
@@ -74,6 +78,64 @@ namespace Terminus.Art
         public float ActorLightIntensity = 1f;
         [Tooltip("밝은 곳 번짐 (0 = 끔)")]
         public float BloomIntensity;
+
+        [Header("번개 (가끔 번쩍)")]
+        [Tooltip("번쩍일 때 잠깐 보일 번개 그림 (여럿이면 무작위). 비우면 번개 없음")]
+        public Sprite[] LightningBolts;
+        [Tooltip("번개 그림 가운데 자리 (화면 비율). x 는 매번 ± LightningXJitter 흔듦")]
+        public Vector2 LightningViewPos = new Vector2(0.5f, 0.8f);
+        public float LightningXJitter = 0.15f;
+        [Tooltip("다음 번개까지 초 (최소, 최대)")]
+        public Vector2 LightningInterval = new Vector2(4f, 9f);
+        public Color LightningColor = new Color(0.75f, 0.85f, 1f);
+        [Tooltip("번쩍일 때 배경에 더하는 빛 세기")]
+        public float LightningIntensity = 1.2f;
+
+        [Serializable]
+        public struct BaseOverlay
+        {
+            [Tooltip("이 베이스일 때만: 1 = Base, 2 = BaseAlternates[0] ... (0 = 모든 베이스)")]
+            public int OnlyBase;
+            [Tooltip("베이스 그림에서 이 조각의 왼쪽 위 픽셀")]
+            public Vector2Int Pixel;
+            [Tooltip("베이스를 그대로 잘라 움직이게 만든 프레임들 (폭포, 포털 등)")]
+            public SpriteFlipbook Flipbook;
+            [Tooltip("0 보다 크면 프레임 대신 이 조각(밝게 만든 그림 한 장)이 천천히 나타났다 옅어짐. 값 = 빠르기 (0.3 정도). 포털처럼 그림이 흔들리면 어지러운 곳에")]
+            public float Pulse;
+            [Tooltip("(최소, 최대) 초. 0 보다 크면 Pulse 대신 가끔씩 '두근' 하고 밝아졌다 가라앉음 (간격은 매번 이 범위에서)")]
+            public Vector2 BeatInterval;
+        }
+
+        [Serializable]
+        public struct Spawn
+        {
+            [Tooltip("이 베이스일 때만 (0 = 모든 베이스)")]
+            public int OnlyBase;
+            [Tooltip("베이스 그림에서 생기는 범위 (왼쪽 위 / 오른쪽 아래 픽셀)")]
+            public Vector2Int PixelMin, PixelMax;
+            [Tooltip("한 번 재생하고 사라지는 짧은 그림 (보글보글 터지는 방울, 반짝임)")]
+            public SpriteFlipbook Flipbook;
+            public Color Color;
+            [Tooltip("동시에 있을 수 있는 개수")]
+            public int Count;
+            [Tooltip("하나가 끝나고 다음이 생기기까지 초 (최소, 최대). 제각각이라 같은 박자로 안 터짐")]
+            public Vector2 Interval;
+        }
+
+        [Header("움직임")]
+        [Tooltip("범위 안 아무 데서나 가끔씩 생겼다 사라지는 것 (방울, 반짝임)")]
+        public List<Spawn> Spawns = new List<Spawn>();
+        [Tooltip("오브젝트 그림이 이 플립북들의 첫 프레임이면 그 플립북을 반복 재생")]
+        public SpriteFlipbook[] PropAnimations;
+        [Tooltip("베이스 위에 덮어 움직이는 조각")]
+        public List<BaseOverlay> BaseOverlays = new List<BaseOverlay>();
+        [Tooltip("점광원 일렁임 (0 = 없음, 0.15 정도)")]
+        public float GlowFlicker = 0.15f;
+        [Tooltip("떠다니는 입자 색 (알파 0 = 없음). 불티 / 재 / 반딧불 등")]
+        public Color ParticleColor;
+        public int ParticleCount = 20;
+        [Tooltip("입자가 올라가는 속도 (화면 비율 / 초, 음수면 내려감)")]
+        public float ParticleRise = 0.04f;
 
         /// <summary>
         /// 배경 고르기: 구역 몬스터 전용(가디언 등)이 먼저, 그다음 이 테마 / 층 (층을 정한 것 > Floor 0). 없으면 null

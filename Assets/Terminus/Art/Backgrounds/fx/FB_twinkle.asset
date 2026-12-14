@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_twinkle
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: dae52abdbfd80b440b272491f95e3ee1, type: 3}
+  - {fileID: 21300000, guid: d195f8a6322fb144ca372a37c17c944c, type: 3}
+  - {fileID: 21300000, guid: d23182fa61c4f3849be69a3d0db9b8b2, type: 3}
+  - {fileID: 21300000, guid: bd95db091c52f014cb177b4d73fa00d6, type: 3}
+  - {fileID: 21300000, guid: 7ec48317ab1a87b4d8b8dc54d2d76f3d, type: 3}
+  - {fileID: 21300000, guid: 987a0c6f73b31bd4da0d936930f85c01, type: 3}
+  - {fileID: 21300000, guid: 68a3b7d77dcaf544cabc226fb9e62d85, type: 3}
+  - {fileID: 21300000, guid: cad9cc6b817c15b4a9643963a5fb7a8a, type: 3}
+  FramesPerSecond: 12

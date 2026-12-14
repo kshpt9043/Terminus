@@ -84,9 +84,9 @@ namespace Terminus.Tests
             Assert.AreEqual(3, p1.Battler.State.Energy);
             Assert.IsTrue(kit.Combat.IsTurnOf(p1));
 
-            // 플레이어 턴: P1 방어 (보호막 6), P2 는 중독
+            // 플레이어 턴: P1 방어 (보호막 5, 12-08 6→5), P2 는 중독
             kit.Combat.HandleUseSkill(p1, 1, -1);
-            Assert.AreEqual(6, p1.Battler.State.Shield);
+            Assert.AreEqual(5, p1.Battler.State.Shield);
             Assert.AreEqual(2, p1.Battler.State.Energy);
             p2.Battler.ApplyStatus(StatusEffect.Poison, 3, 2);
             m1.Stats.AddShield(10);   // 몬스터 보호막은 자기 차례 직전에 사라짐
@@ -130,6 +130,36 @@ namespace Terminus.Tests
             Assert.AreEqual(p2HpBefore - 3, DungeonCombatPlayers.Hp(p2), "중독 3");
             Assert.IsFalse(kit.Combat.HasEndedTurn(p1));
             Assert.AreEqual(2, kit.Combat.Intents.Count);
+        }
+
+        [Test]
+        public void MonsterTurn_EnergyUse_InternalInjuryPerEnergy_AcidDoubles()
+        {
+            var kit = new DungeonCombatKit(3);
+            var p = P(1);
+            kit.StartForced(RoomType.MONSTER, new[] { "mon_slime", "mon_slime", "mon_slime" }, p);
+            var m0 = kit.Combat.Monsters[0];
+            var m1 = kit.Combat.Monsters[1];
+            var m2 = kit.Combat.Monsters[2];
+            Assert.AreEqual(kit.Settings.MonsterEnergy, m0.Stats.State.SkillEnergy, "몬스터 에너지 = 스킬 에너지 칸");
+
+            m0.Stats.ApplyStatus(StatusEffect.InternalInjury, 3, 2);
+            m1.Stats.ApplyStatus(StatusEffect.InternalInjury, 3, 2);
+            m1.Stats.ApplyStatus(StatusEffect.Acid, 1, 2);
+            m2.Stats.ApplyDamage(DungeonCombatMonsters.Hp(m2) - 2);
+            m2.Stats.ApplyStatus(StatusEffect.InternalInjury, 5, 2);
+            int m0Hp = DungeonCombatMonsters.Hp(m0), m1Hp = DungeonCombatMonsters.Hp(m1);
+
+            kit.EndTurnAll();
+            kit.Step();
+            Assert.AreEqual(m0Hp - 3, DungeonCombatMonsters.Hp(m0), "행동에 에너지 1 -> 내상 1번");
+            Assert.AreEqual(kit.Settings.MonsterEnergy - 1, m0.Stats.State.SkillEnergy);
+            kit.Step();
+            Assert.AreEqual(m1Hp - 6, DungeonCombatMonsters.Hp(m1), "과욕: 에너지 2 -> 내상 2번");
+            CollectionAssert.AreEqual(new[] { m0, m1 }, kit.Acted, "과욕이어도 에너지 2 라 행동은 함");
+            kit.Step();
+            Assert.IsTrue(m2.IsDead(), "내상으로 죽음");
+            CollectionAssert.AreEqual(new[] { m0, m1 }, kit.Acted, "내상으로 죽으면 행동 없음");
         }
 
         [Test]
@@ -203,8 +233,8 @@ namespace Terminus.Tests
             kit.Combat.HandleEndTurn(p1);
             Assert.AreEqual(CombatPhase.MonsterTurn, kit.Combat.Phase, "죽은 사람은 기다리지 않음");
             kit.Step();
-            // slime_strike = BaseValue + 공격(0 + 인원 2) -> 전체
-            Assert.AreEqual(hp1 - (GameData.FindSkillRow("slime_strike").BaseValue + 2), DungeonCombatPlayers.Hp(p1));
+            // slime_strike = BaseValue + 공격(0 + 2인이라 인원 +1) -> 전체
+            Assert.AreEqual(hp1 - (GameData.FindSkillRow("slime_strike").BaseValue + 1), DungeonCombatPlayers.Hp(p1));
             Assert.AreEqual(0, DungeonCombatPlayers.Hp(p2));
         }
 

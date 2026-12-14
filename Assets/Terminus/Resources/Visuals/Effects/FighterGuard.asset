@@ -24,6 +24,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0e38bdaf0b3063c4dba810ad380c5e8e, type: 3}
   - {fileID: 21300000, guid: 43146f2393f4b8b44a3ab35d48b4e891, type: 3}
   - {fileID: 21300000, guid: 0d17213ec6c189642a7daec41e7767d3, type: 3}
-  - {fileID: 21300000, guid: 87066fc064329764ab57a52db155057c, type: 3}
-  - {fileID: 21300000, guid: ed585ebaa346efd41a8910c5f304c68e, type: 3}
   FramesPerSecond: 12

@@ -6,6 +6,7 @@
 //          방장은 자기 자리를 바로 차지. 나머지는 방 목록의 '재합류 대기' 방으로 들어오는 대로 세이브 당시 상태로 (DungeonServer.Continue)
 // NetworkRoot 가 언제나 주점 씬을 먼저 열므로 멀티도 주점을 잠깐 거친다 (로딩 화면이 덮고 있음)
 using System.Collections;
+using System.Linq;
 using Terminus.Data;
 using Terminus.Dungeon;
 using Terminus.Game.Net;
@@ -74,6 +75,8 @@ namespace Terminus.Game
 
             ContinueSave = save;
             bHardMode = save.Summary != null && save.Summary.bHardMode;
+            // 분기는 각자 RunState 에 들어 있음 (이어하기가 그대로 되살림). 주점 표시용
+            Branch = save.Players.Count > 0 ? save.Players.Max(p => p.RunState.Branch) : 0;
             bool multiplayer = save.Summary != null && save.Summary.bMultiplayer && !NetworkRoot.IsSinglePlayer;
             Debug.Log($"[Continue] {(multiplayer ? "멀티" : "싱글")} 세이브 {save.Summary?.SlotName} 이어하기 (플레이어 {save.Players.Count}명)");
 

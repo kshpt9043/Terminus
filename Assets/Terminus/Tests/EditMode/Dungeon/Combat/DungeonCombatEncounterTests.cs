@@ -82,8 +82,8 @@ namespace Terminus.Tests
                 var m = kit.Combat.Monsters[0];
                 Assert.AreEqual(expectedHp[party - 1], m.Stats.Stats.MaxHealth, $"{party}인");
                 Assert.AreEqual(expectedHp[party - 1], m.Stats.State.Health);
-                Assert.AreEqual(party, m.Stats.Stats.Attack, "1명당 공격 +1");
-                Assert.AreEqual(party, m.Stats.Stats.Defense, "1명당 방어 +1");
+                Assert.AreEqual(party - 1, m.Stats.Stats.Attack, "두 번째 인원부터 1명당 공격 +1");
+                Assert.AreEqual(party - 1, m.Stats.Stats.Defense, "두 번째 인원부터 1명당 방어 +1");
             }
         }
 
@@ -96,21 +96,37 @@ namespace Terminus.Tests
 
             var slime = kit.Combat.Monsters[0];
             Assert.AreEqual(CombatMath.RoundToInt(SlimeHp * 1.3f), slime.Stats.Stats.MaxHealth, "기본 x 1.3");
-            Assert.AreEqual(0 + 1 + 1, slime.Stats.Stats.Attack, "층 +1, 인원 +1");
+            Assert.AreEqual(0 + 1, slime.Stats.Stats.Attack, "층 +1, 혼자는 인원 보정 없음");
 
             var king = kit.Combat.Monsters[1];
             Assert.AreEqual(KingHp, king.Stats.Stats.MaxHealth, "보스는 층 보정 없음");
-            Assert.AreEqual(2 + 1, king.Stats.Stats.Attack, "보스는 인원 보정만");
-            Assert.AreEqual(3 + 1, king.Stats.Stats.Defense);
+            Assert.AreEqual(2, king.Stats.Stats.Attack, "보스는 층 보정 없음, 혼자는 인원 보정 없음");
+            Assert.AreEqual(3, king.Stats.Stats.Defense);
         }
 
         [Test]
         public void FirstFloor_NoSecondFloorBonus()
         {
             var kit = new DungeonCombatKit();
-            kit.Host.CurrentFloor = 3;
+            kit.Host.CurrentFloor = 1;
             kit.StartForced(RoomType.MONSTER, new[] { "mon_slime" }, P(1));
             Assert.AreEqual(SlimeHp, kit.Combat.Monsters[0].Stats.Stats.MaxHealth);
+        }
+
+        [Test]
+        public void FloorHealthScale_MidDeepFirstFloorLower_SecondFloorHigher_BossIncluded()
+        {
+            var kit = new DungeonCombatKit();
+            kit.Host.CurrentFloor = 3;
+            kit.StartForced(RoomType.MONSTER, new[] { "mon_slime", "mon_slimeking" }, P(1));
+            Assert.AreEqual(CombatMath.RoundToInt(SlimeHp * 0.8f), kit.Combat.Monsters[0].Stats.Stats.MaxHealth, "3층 x0.8");
+            Assert.AreEqual(CombatMath.RoundToInt(KingHp * 0.8f), kit.Combat.Monsters[1].Stats.Stats.MaxHealth, "보스도 x0.8");
+
+            kit = new DungeonCombatKit();
+            kit.Host.CurrentFloor = 4;
+            kit.StartForced(RoomType.MONSTER, new[] { "mon_slime", "mon_slimeking" }, P(1));
+            Assert.AreEqual(CombatMath.RoundToInt(CombatMath.RoundToInt(SlimeHp * 1.3f) * 1.25f), kit.Combat.Monsters[0].Stats.Stats.MaxHealth, "둘째 층 x1.3 위에 x1.25");
+            Assert.AreEqual(CombatMath.RoundToInt(KingHp * 1.25f), kit.Combat.Monsters[1].Stats.Stats.MaxHealth, "보스는 x1.25 만");
         }
 
         [Test]
@@ -123,13 +139,13 @@ namespace Terminus.Tests
 
                 var slime = kit.Combat.Monsters[0];
                 Assert.That(slime.Stats.Stats.MaxHealth, Is.InRange(CombatMath.RoundToInt(SlimeHp * 0.95f), CombatMath.RoundToInt(SlimeHp * 1.10f)), "기본 x (0.95 ~ 1.10)");
-                Assert.That(slime.Stats.Stats.Attack, Is.InRange(1, 3), "인원 +1, 랜덤 0~2");
-                Assert.That(slime.Stats.Stats.Defense, Is.InRange(1, 3));
+                Assert.That(slime.Stats.Stats.Attack, Is.InRange(0, 2), "혼자는 인원 보정 없음, 랜덤 0~2");
+                Assert.That(slime.Stats.Stats.Defense, Is.InRange(0, 2));
 
                 var king = kit.Combat.Monsters[1];
                 Assert.That(king.Stats.Stats.MaxHealth, Is.InRange(CombatMath.RoundToInt(KingHp * 0.95f), CombatMath.RoundToInt(KingHp * 1.10f)), "보스도 체력 랜덤 (10-08)");
-                Assert.AreEqual(3, king.Stats.Stats.Attack, "보스는 공방 랜덤 없음");
-                Assert.AreEqual(4, king.Stats.Stats.Defense);
+                Assert.AreEqual(2, king.Stats.Stats.Attack, "보스는 공방 랜덤 없음");
+                Assert.AreEqual(3, king.Stats.Stats.Defense);
             }
         }
 

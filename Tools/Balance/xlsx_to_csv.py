@@ -61,7 +61,7 @@ for csvname,xf,sheet,hr in JOBS:
         changes.append((b[0],h,b[c],new)); b[c]=new
   print('  바뀐 칸',len(changes))
   for ch in changes:
-    if '-v' in sys.argv or ch[1] not in ('Description_KR','Notes','RelicDesc','Concept_KR','SpecialMechanic_Notes','Design_Notes','Choice_Design_Notes','ChoiceTooltip_KR','ResultText_KR','SituationDesc_KR','QuestDesc'):
+    if '-v' in sys.argv or ch[1] not in ('Description_KR','Notes','RelicDesc','Concept_KR','SpecialMechanic_Notes','Design_Notes','Choice_Design_Notes','ChoiceTooltip_KR','ResultText_KR','SituationDesc_KR','QuestDesc','QuestStory'):
       print('   ',ch[0],ch[1],repr(ch[2][:30]),'->',repr(ch[3][:30]))
     else: print('   ',ch[0],ch[1],'(텍스트 변경)')
   if WRITE:

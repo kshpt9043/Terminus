@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7c2439dcbc314d8145c8026b2b559, type: 3}
+  m_Name: FB_obsidian_spire_d
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.SpriteFlipbook
+  Frames:
+  - {fileID: 21300000, guid: edbf4bd1911845bd9c6b7fe773be58ed, type: 3}
+  - {fileID: 21300000, guid: f35bff1109e994d4aac1a0f7eca30baa, type: 3}
+  - {fileID: 21300000, guid: 4690274cbef868048a2d852ca06a3421, type: 3}
+  - {fileID: 21300000, guid: 031358ff38eae4e49b02a349a1c50792, type: 3}
+  - {fileID: 21300000, guid: a8f68028378473344941d12b8085913a, type: 3}
+  - {fileID: 21300000, guid: 99acdb0d42de9424783d7fa5ae735f93, type: 3}
+  - {fileID: 21300000, guid: 54025655fcf3d8844bfe59b2252db2cb, type: 3}
+  - {fileID: 21300000, guid: 3770cd3866e3bb54188f24ff2fe4225f, type: 3}
+  - {fileID: 21300000, guid: 1c917da2caaa60a499350732fd7267c8, type: 3}
+  FramesPerSecond: 10

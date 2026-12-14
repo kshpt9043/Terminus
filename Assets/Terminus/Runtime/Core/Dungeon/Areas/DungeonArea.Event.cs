@@ -125,7 +125,8 @@ namespace Terminus.Dungeon
                 // 수락: 특수 방을 넣는 퀘스트면 관리자를 거쳐 Game 쪽이 지도에 넣고 다시 퍼뜨림
                 Quests.Accept(chooser.Run, row, CurrentFloor, () => Manager?.RequestSpecialRoomInjection(chooser));
                 var quest = GameData.FindQuestRow(row);
-                result = $"[{(quest != null ? quest.QuestName : row)}] 의뢰를 수락했습니다.\n\n{Quests.DescribeOffer(row)}";
+                var story = quest != null ? quest.QuestStory.Replace("\\n", "\n") : "";   // CSV 의 \n 글자 -> 줄바꿈
+                result = $"[{(quest != null ? quest.QuestName : row)}] 의뢰를 수락했습니다.\n\n{(string.IsNullOrEmpty(story) ? "" : story + "\n\n")}{Quests.DescribeOffer(row)}";
             }
             else
             {
@@ -373,15 +374,13 @@ namespace Terminus.Dungeon
                     }
                     if (option.Amount > 0)
                     {
-                        ps.AddCurrency(option.Amount);
-                        lines.Add($"던전 재화 +{option.Amount}");
+                        lines.Add($"던전 재화 +{ps.AddCurrency(option.Amount)}");
                     }
                     break;
                 }
 
                 case EventOutcomeType.GiveCurrencyRange:
-                    ps.AddCurrency(option.Amount);
-                    lines.Add($"던전 재화 +{option.Amount}");
+                    lines.Add($"던전 재화 +{ps.AddCurrency(option.Amount)}");
                     break;
 
                 case EventOutcomeType.HealHP:
@@ -456,8 +455,7 @@ namespace Terminus.Dungeon
                 var lines = new List<string>();
                 if (entry.Currency > 0)
                 {
-                    p.Run.AddCurrency(entry.Currency);
-                    lines.Add($"던전 재화 +{entry.Currency}");
+                    lines.Add($"던전 재화 +{p.Run.AddCurrency(entry.Currency)}");
                 }
                 if (entry.bThemeRelic)
                 {
