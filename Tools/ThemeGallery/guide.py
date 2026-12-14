@@ -1,0 +1,104 @@
+# 몬스터 그림 생성 가이드 (아티팩트 "Terminus 몬스터 생성 가이드"): python guide.py [추가 그림 폴더...]  ->  Temp/MonsterGuide/index.html
+# 규격은 monsters.json, 지금 그림 크기는 Assets/Terminus/Art/Monsters (+ 인자로 준 폴더) 의 대기 첫 장에서 잼
+import csv, json, os, sys
+from html import escape as esc
+from PIL import Image
+
+ROOT = "C:/Unity_Projects/Terminus/"
+DATA = ROOT + "Assets/Terminus/Resources/Data/"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = ROOT + "Temp/MonsterGuide"
+CAT = {"Normal": "일반", "Guardian": "가디언", "Boss": "보스"}
+
+def table(name):
+    return list(csv.DictReader(open(DATA + name, encoding="utf-8-sig")))
+
+spec = json.load(open(os.path.join(HERE, "monsters.json"), encoding="utf-8"))
+visual = {r["RowName"]: r["Source"].split("/")[-1] for r in table("DT_MonsterVisual.csv") if r.get("Source")}
+folders = [ROOT + "Assets/Terminus/Art/Monsters"] + sys.argv[1:]
+
+def now(row):  # 지금 그림 (캔버스, 몸 긴 쪽) 또는 None
+    f = visual.get(row) or {"mon_ash_wraith": "lava_ash_wraith", "mon_volcano_salamander": "lava_volcano_salamander",
+                            "mon_vulcanus": "lava_vulcanus", "mon_weakened_ignis": "lava_weakened_ignis"}.get(row)
+    for base in folders:
+        p = f"{base}/{f}/idle/frame_0.png"
+        if f and os.path.exists(p):
+            im = Image.open(p); bb = im.getbbox()
+            return im.width, max(bb[2] - bb[0], bb[3] - bb[1])
+    return None
+
+themes, order = {}, []
+for r in table("DT_Monster.csv"):
+    t = r["Theme_KR"]
+    if t not in themes: themes[t] = []; order.append(t)
+    themes[t].append(r)
+
+def status(s, n):
+    if not n: return "new", "새로 만들기"
+    return ("ok", "그대로") if abs(n[1] - s[1]) <= max(2, s[1] * 0.1) else ("redo", "다시 만들기")
+
+counts = {"new": 0, "redo": 0, "ok": 0}
+secs, toc = [], []
+for i, t in enumerate(order):
+    rows = []
+    for r in themes[t]:
+        s, n = spec[r["RowName"]], now(r["RowName"])
+        k, label = status(s, n); counts[k] += 1
+        cur = f'{n[0]} / {n[1]}' if n else "-"
+        rows.append(f'<tr><td><b>{esc(r["DisplayName_KR"])}</b><br><code>{r["RowName"]}</code></td><td>{CAT[r["MonsterCategory"]]}</td>'
+                    f'<td class="n">{s[0]}</td><td class="n big">{s[1]}</td><td class="n">{cur}</td><td><span class="st {k}">{label}</span></td>'
+                    f'<td>{esc(s[2])}</td><td class="lore">{esc(s[3])}</td></tr>')
+    toc.append(f'<a href="#t{i}">{esc(t)}</a>')
+    secs.append(f'<section id="t{i}"><h2>{esc(t)} <small>{len(rows)}</small></h2><div class="wrap"><table><thead><tr><th>몬스터</th><th>등급</th>'
+                f'<th>캔버스 px</th><th>몸 px</th><th>지금 그림<br>캔버스 / 몸</th><th>할 일</th><th>설정 키</th><th>외형·설정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+
+html = f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminus 몬스터 생성 가이드</title>
+<style>
+:root {{ --bg:#121117; --panel:#1b1a22; --well:#26242f; --line:#2f2d3a; --fg:#e8e5ef; --muted:#a29fb0; --accent:#f0a55a;
+  --ok:#7fd4b0; --redo:#f0a55a; --new:#8fb4ff; --f-mono: ui-monospace, Consolas, monospace; }}
+* {{ box-sizing: border-box; }}
+body {{ margin:0; background:var(--bg); color:var(--fg); font: 15px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif; }}
+main {{ max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }}
+h1 {{ font-size: 28px; margin: 0 0 6px; }} h2 {{ font-size: 20px; margin: 40px 0 12px; }} h2 small {{ color: var(--muted); font-weight: 400; }}
+p.sub {{ color: var(--muted); margin: 0 0 24px; }}
+.rules {{ background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; }}
+.rules h3 {{ margin: 0 0 8px; font-size: 16px; color: var(--accent); }} .rules ol, .rules ul {{ margin: 0 0 12px; padding-left: 20px; }} .rules li {{ margin: 4px 0; }}
+.sum {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }} .sum div {{ background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; }}
+.sum b {{ font-size: 22px; font-family: var(--f-mono); display: block; }}
+nav {{ display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 0; }} nav a {{ color: var(--fg); background: var(--well); padding: 6px 12px; border-radius: 6px; text-decoration: none; }}
+nav a:focus-visible, nav a:hover {{ outline: 2px solid var(--accent); }}
+.wrap {{ overflow-x: auto; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 14px; }}
+th, td {{ text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }}
+th {{ color: var(--muted); font-weight: 500; white-space: nowrap; }}
+td.n {{ font-family: var(--f-mono); white-space: nowrap; }} td.big {{ font-size: 17px; font-weight: 700; color: var(--accent); }}
+td.lore {{ color: var(--muted); min-width: 280px; }} code {{ font-family: var(--f-mono); font-size: 12px; color: var(--muted); }}
+.st {{ white-space: nowrap; font-size: 13px; padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; }}
+.st.ok {{ color: var(--ok); }} .st.redo {{ color: var(--redo); }} .st.new {{ color: var(--new); }}
+</style></head><body><main>
+<h1>몬스터 생성 가이드</h1>
+<p class="sub">몬스터 그림은 아래 규격 크기에 맞춰 생성합니다. 숫자는 Tools/ThemeGallery/monsters.json 에서 나옵니다. 설정과 외형 설명은 테마 도감 페이지와 같은 내용입니다.</p>
+<div class="rules">
+<h3>규칙</h3>
+<ol>
+<li><b>화면 배율은 모든 캐릭터가 1입니다.</b> 직업과 몬스터 모두 그림 1픽셀이 화면 도트 격자(640×360) 1칸입니다. 그래서 몬스터마다 배율을 따로 주지 않고, <b>크기 차이는 그림 속 몸 픽셀로만</b> 냅니다.</li>
+<li><b>몸 px</b>는 대기 첫 장에서 투명하지 않은 부분의 긴 쪽(가로나 세로 중 큰 값)입니다. 이 숫자에 ±2px 안으로 맞춥니다.</li>
+<li><b>캔버스 px</b>로 생성합니다. PixelLab <code>size</code> 에 이 값을 넣습니다(16~256 모두 가능). 캔버스는 몸이 90% 안에 들어가는 8의 배수입니다.</li>
+<li><b>만든 뒤에 늘리거나 줄이지 않습니다.</b> 기계로 줄이면 외곽선과 눈이 깨집니다. 크기가 안 맞으면 다시 생성합니다.</li>
+<li>보스는 등급과 상관없이 설정대로 크게도 작게도 그립니다(볼카누스·아틀라스 크게, 므네모시네·약화된 이그니스 작게).</li>
+<li>직업 그림은 몬스터보다 1.5배 크다는 기존 규칙을 유지한 숫자입니다(예전 0.75 화면 기준 크기에 2/3 을 곱함).</li>
+<li>나머지 절차(6개 동작, 방향, 내보내기)는 기존 <code>Tools/PixelLab/PIPELINE.md</code> 를 따릅니다. 게임 프레임은 왼쪽을 봅니다.</li>
+</ol>
+<h3>확인 방법</h3>
+<ul><li>대기 첫 장을 열어 투명하지 않은 영역의 긴 쪽 픽셀을 잽니다(파이썬 <code>Image.open(p).getbbox()</code>). 표의 몸 px 와 비교합니다.</li>
+<li>설정 키(cm·m)는 게임 도감에 보여 줄 숫자입니다. 그림 크기는 몸 px 를 따르고, 키는 분위기 참고용입니다.</li></ul>
+</div>
+<div class="sum"><div><b>{counts["new"]}</b>새로 만들기 (그림 없음)</div><div><b>{counts["redo"]}</b>다시 만들기 (규격과 다름)</div><div><b>{counts["ok"]}</b>그대로</div></div>
+<nav aria-label="테마">{"".join(toc)}</nav>
+{"".join(secs)}
+</main></body></html>'''
+os.makedirs(OUT, exist_ok=True)
+open(OUT + "/index.html", "w", encoding="utf-8").write(html)
+print(counts)
