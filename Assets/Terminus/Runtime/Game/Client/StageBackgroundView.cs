@@ -468,7 +468,7 @@ namespace Terminus.Game.Client
 
         // 픽셀 그림자 한 장 (가로 24 x 세로 6, 가운데가 진한 타원). 모든 오브젝트가 같이 씀
         static Sprite _shadowSprite;
-        static Sprite ShadowSprite()
+        public static Sprite ShadowSprite()
         {
             if (_shadowSprite != null) return _shadowSprite;
             const int W = 24, H = 6;

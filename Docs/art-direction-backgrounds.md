@@ -33,6 +33,58 @@
 - 베이스 1px = 화면 높이의 **1/360**, 미리보기(1280×720) 렌더 1px = 베이스 **0.5px**
 - 베이스의 y 줄이 화면에서 놓이는 높이: `0.37 + (BaseGroundLine - y) / 360`
 
+### 배경 규격 (12-17 확정, 새 배경은 이 틀 밖으로 안 나감)
+
+| 항목 | 값 |
+|---|---|
+| 캔버스 | 688×384 (화면 640×360 + 가장자리 여유) |
+| BaseGroundLine | **243 고정** → 발 줄 = 250번째 줄 |
+| 화면에 보이는 줄 | 16 ~ 376 (위아래 8줄 여유) |
+| 바닥 뒷가장자리 | 238 ~ 242번째 줄 (발이 윗면 안 8~12줄) |
+| 바닥 면 | 뒷가장자리부터 **그림 아래 끝까지** 걷는 면 (위에서 살짝 내려다본 판석/흙). 절벽·벽면·까만 단색 금지 |
+| 플레이어 칸 | 그림 x 69·130·190·251 (±10), 발 위 100줄 안에 앞쪽 큰 줄기·기둥 금지 |
+| 몬스터 칸 | 그림 x 421·504·587 근처, 같은 규칙 |
+| 큰 줄기·기둥 | 양 끝(x < 24, x > 664)이나 칸 사이에만 |
+| 좌우 반전 | 반전해도 위 규칙을 지킬 때만 켬 |
+
+만드는 순서:
+1. `create_image_pro` 688×384 에 `Tools/BackdropGallery/stage_template.png` 를 레이아웃 참고 그림으로 넣음. 프롬프트에 "side view stage, flat walkable floor from row 240 to the bottom edge seen from slightly above, no cliff, no tall trunks in the left third foreground"
+2. `python Tools/BackdropGallery/check_base.py <그림> 243` → "OK" 가 아니면 넣지 않음 (inpaint 로 그 부분만 고치거나 다시 뽑기)
+3. 검사 그림(Logs/base_check_*.png)의 두 초록 줄 사이가 바닥 윗면인지 눈으로 한 번 확인
+4. 그 다음에 에셋·애니메이션·미리보기
+
+옛 배경(GroundLine 233~240)은 그대로 두되, 고칠 일이 생기면 이 규격으로 옮긴다.
+
+### 바닥 맞추기 규칙 (12-17, 처음 만들 때부터 이렇게)
+- 발 높이 = 화면 아래에서 35% (`FrontRowViewY`). 베이스에서는 **발 줄 = BaseGroundLine + 7** 번째 줄.
+- 발 줄은 **판석(걷는 면) 윗면 안쪽, 윗가장자리에서 8~12줄 아래**에 와야 함. 윗가장자리에 딱 붙으면 떠 보이고, 앞면(아랫단)에 오면 바닥 앞에 서 있는 것처럼 보임.
+- 그림을 만들면 바로 **발 줄을 그림 위에 그어 확인**한다 (눈대중 눈금 읽기는 10줄씩 틀렸음). 맞지 않으면 그림을 위아래로 옮겨 맞춤 (위 빈칸은 윗줄을 뒤집어 채우고, 아래는 어둡게).
+- 걷는 면이 **너무 얇은 그림은 쓰지 않음** (윗면 15줄 이상). 생성 설명에 "flat walkable top surface at least 30 px tall" 을 넣는다.
+- 그림을 옮기면 그 베이스의 움직이는 조각·빛 조각 자리(`anim_export.txt` O/G 줄 y), 반짝임 범위(S 줄), 빛 자리(`Props` ViewPos.y, 1줄 = 1/360)도 같은 만큼 옮김.
+- BaseGroundLine 은 227 이상 (위가 모자라면 코드가 배율을 2로 키워 버림).
+- 화면 아래 끝(발 줄 + 126줄)까지 바닥이 이어져야 함. 아래가 까만 단색이면 inpaint 로 "같은 바닥이 아래 끝까지 이어짐"을 그려 채움 (396×168 두 장, 왼쪽 0~396 / 오른쪽 292~688 겹쳐서, 장당 10). 위 띠를 접어 붙이는 거울 채우기는 줄무늬가 생겨서 금지 (12-17)
+- 플레이어 자리(화면 x 0.07·0.165·0.26·0.355) 바로 뒤에 앞쪽 큰 나무줄기·기둥이 오지 않게. 있으면 그 칸만 inpaint 로 지움. 좌우 반전하면 오른쪽 것이 왼쪽으로 오니 확인
+- 캐릭터·몬스터 발밑엔 게임이 그림자(검정 0.7, 폭 40px)를 깔아 줌 (AreaView.AddFootShadow)
+
+### 베이스 생성 프롬프트 틀 (12-17, 모든 테마 공통)
+`create_image_pro` 688×384. `{ }` 만 테마에 맞게 바꾸고 나머지 문장은 그대로 쓴다.
+
+```
+Side-view 2D pixel art battle background for a turn-based RPG, {장소 한 줄}.
+Back (upper 60%): {한눈에 알아볼 핵심 하나}, {하늘·천장}, big shapes only at the far edges or far back.
+Floor: a flat walkable floor of {재질} seen from slightly above with ONE consistent central perspective,
+its back edge one straight horizontal line at y=240 across the full width, the same floor surface
+continuing down to the bottom edge, gradually darker toward the bottom. No cliff, no wall face, no black band.
+Keep clear: no trunks, pillars or objects in front of the floor area, especially x 40–280 (party).
+Muted low-saturation {주색}, only {광원} glows. Consistent pixel size everywhere.
+No characters, no creatures, no text, no bubbles on water, no bolts in the sky.
+```
+- 참고 그림 두 장 고정: ① `Tools/BackdropGallery/stage_template.png` — "exact composition and layout: floor back edge at y=240, floor to the bottom edge" ② 같은 테마에서 확정된 베이스 — "art style only (do not copy its layout)". 첫 테마는 ②를 빼거나 다른 테마 베이스.
+- 생성 뒤 `python Tools/BackdropGallery/check_base.py <png> 243` 이 OK 이고 초록 두 줄로 바닥 뒷가장자리를 눈으로 본 뒤에 넣는다.
+- **쓰지 말 문구** (반복 문제의 원인): "slab front face", "foundation at the bottom", "floor top edge at y=226"(옛 높이) → 절벽 벽면·까만 아래가 나옴. "huge trees on the left and right edges" → 플레이어 자리 뒤 줄기. 하늘의 번개, 물 위 방울, 다른 테마에서 튀는 소재(불탄 집 등).
+- 피드백이 생기면 그 테마 프롬프트만 고치지 말고 **이 틀을 고친다**.
+
+
 ### 도트 크기 통일 (12-14, 사용자 확정 "이 방식으로")
 - 문제: 큰 화면(1440p·4K)에서 도트가 들쭉날쭉. 원인 ① 베이스를 화면에 맞춰 정수가 아닌 배율(1440p 약 3.75배)로 늘림 ② PixelLab 그림이 1px·2×2 덩어리 섞임(용암 베이스 2×2 약 66%) ③ 캐릭터 0.75·1.125 배율.
 - 방법: 모든 그림을 640×360 격자 1:1 로 (배율 1, 정수만). 카메라가 정수배로만 키움.

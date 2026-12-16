@@ -145,6 +145,10 @@ namespace Terminus.EditorTools
             sr.transform.localScale = new Vector3(scale, scale, 1f);
             var feet = cam.ViewportToWorldPoint(new Vector3(vx, vy, 10f));
             sr.transform.position = new Vector3(feet.x, feet.y - sprite.bounds.min.y * scale, 0f);
+            var root = new GameObject("Feet").transform;
+            root.SetParent(parent, false);
+            root.position = new Vector3(feet.x, feet.y, 0f);
+            AreaView.AddFootShadow(root);
         }
     }
 }

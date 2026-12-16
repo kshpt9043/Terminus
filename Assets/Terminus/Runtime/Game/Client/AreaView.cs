@@ -571,6 +571,18 @@ namespace Terminus.Game.Client
             return new Actor { Root = root, Body = body.transform, Sprite = sr, Player = player };
         }
 
+        /// <summary>발밑 그림자: 없으면 바닥 위에 떠 보임 (배경 오브젝트와 같은 픽셀 타원). 미리보기도 씀</summary>
+        public static void AddFootShadow(Transform root, float widthPx = 40f)
+        {
+            var sh = new GameObject("Shadow").AddComponent<SpriteRenderer>();
+            sh.transform.SetParent(root, false);
+            sh.sprite = StageBackgroundView.ShadowSprite();
+            sh.color = new Color(0f, 0f, 0f, 0.7f);
+            sh.sortingOrder = 9;   // 캐릭터(10·11) 뒤
+            float k = widthPx / sh.sprite.rect.width;   // 정수 배율이 되게 4의 배수 폭
+            sh.transform.localScale = new Vector3(k, k * 0.67f, 1f);
+        }
+
         static void RemoveMissing<TKey>(Dictionary<TKey, Actor> map, HashSet<TKey> keep)
         {
             var remove = new List<TKey>();

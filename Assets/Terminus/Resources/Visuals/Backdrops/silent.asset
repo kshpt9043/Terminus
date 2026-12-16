@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 017f3e6d1ec36c349b0d6fd94baed280, type: 3}
+  m_Name: silent
+  m_EditorClassIdentifier: Terminus.Art::Terminus.Art.StageBackdrop
+  ThemeName: "\uCE68\uBB35\uC758 \uC232"
+  Floor: 0
+  MonsterRow: 
+  Base: {fileID: 21300000, guid: dd1f926ee27185f4aa93ed49d1c8fbce, type: 3}
+  BaseAlternates:
+  - {fileID: 21300000, guid: 7b61ed3f4884c8446bd97b5d4a419a60, type: 3}
+  BaseRandomFlip: 0
+  BaseGroundLine: 234
+  Props:
+  - Sprite: {fileID: 0}
+    Alternates: []
+    ViewPos: {x: 0.29, y: 0.5305}
+    Order: -50
+    FlipX: 0
+    RandomFlip: 0
+    SkipChance: 0
+    XJitter: 0
+    OnlyBase: 2
+    Scale: 0
+    GlowColor: {r: 0.55, g: 0.8, b: 1, a: 1}
+    GlowIntensity: 0.35
+    GlowRadius: 0.8
+    GlowOffset: {x: 0, y: 0}
+  AmbientColor: {r: 0.72, g: 0.78, b: 0.8, a: 1}
+  AmbientIntensity: 0.66
+  AmbientIntensityJitter: 0.1
+  AmbientTintVariant: {r: 0.6, g: 0.7, b: 0.85, a: 1}
+  ActorLightColor: {r: 1, g: 1, b: 1, a: 1}
+  ActorLightIntensity: 1
+  BloomIntensity: 0.25
+  LightningBolts: []
+  LightningViewPos: {x: 0.5, y: 0.8}
+  LightningXJitter: 0.15
+  LightningInterval: {x: 4, y: 9}
+  LightningColor: {r: 0.75, g: 0.85, b: 1, a: 1}
+  LightningIntensity: 1.2
+  Spawns: []
+  PropAnimations: []
+  BaseOverlays: []
+  GlowFlicker: 0.15
+  ParticleColor: {r: 0, g: 0, b: 0, a: 0}
+  ParticleCount: 20
+  ParticleRise: 0.04

@@ -19,7 +19,7 @@ MonoBehaviour:
   BaseAlternates:
   - {fileID: 21300000, guid: fbc7f9437c8239249bec26e693f7e93d, type: 3}
   BaseRandomFlip: 1
-  BaseGroundLine: 243
+  BaseGroundLine: 234
   Props: []
   AmbientColor: {r: 0.62, g: 0.75, b: 0.8, a: 1}
   AmbientIntensity: 0.62
@@ -36,29 +36,29 @@ MonoBehaviour:
   LightningIntensity: 1.2
   Spawns:
   - OnlyBase: 1
-    PixelMin: {x: 150, y: 160}
-    PixelMax: {x: 540, y: 186}
+    PixelMin: {x: 150, y: 167}
+    PixelMax: {x: 540, y: 193}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.75, g: 0.85, b: 1, a: 1}
     Count: 4
     Interval: {x: 0.6, y: 2.6}
   - OnlyBase: 1
-    PixelMin: {x: 20, y: 40}
-    PixelMax: {x: 668, y: 150}
+    PixelMin: {x: 20, y: 47}
+    PixelMax: {x: 668, y: 157}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.95, g: 1, b: 0.55, a: 1}
     Count: 4
     Interval: {x: 0.8, y: 3.2}
   - OnlyBase: 2
-    PixelMin: {x: 60, y: 162}
-    PixelMax: {x: 640, y: 186}
+    PixelMin: {x: 60, y: 173}
+    PixelMax: {x: 640, y: 197}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.75, g: 0.85, b: 1, a: 1}
     Count: 4
     Interval: {x: 0.6, y: 2.6}
   - OnlyBase: 2
-    PixelMin: {x: 20, y: 222}
-    PixelMax: {x: 668, y: 240}
+    PixelMin: {x: 20, y: 233}
+    PixelMax: {x: 668, y: 251}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.75, g: 0.85, b: 1, a: 1}
     Count: 3

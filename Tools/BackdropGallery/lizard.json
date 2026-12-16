@@ -15,9 +15,9 @@
      "tag": "미리보기"
     },
     {
-     "src": "pre:light_lizard_base.png",
+     "src": "lizard/base.png",
      "label": "밤 늪 · 물에 달빛 반짝임, 반딧불",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "pre:g_lizard_2.png",
@@ -25,9 +25,9 @@
      "tag": "미리보기"
     },
     {
-     "src": "pre:light_lizard_base_ruins.png",
+     "src": "lizard/base_ruins.png",
      "label": "잠긴 유적 · 물·젖은 판석에 달빛 반짝임",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "lizard/base.png",
@@ -53,9 +53,9 @@
      "tag": "미리보기"
     },
     {
-     "src": "pre:light_lizard_tribe_base.png",
+     "src": "lizard_tribe/base.png",
      "label": "토템 의식터 · 불 움직임, 반딧불",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "pre:g_lizard_tribe_2.png",
@@ -63,9 +63,9 @@
      "tag": "미리보기"
     },
     {
-     "src": "pre:light_lizard_tribe_base_hollow.png",
+     "src": "lizard_tribe/base_hollow.png",
      "label": "뿌리 의식장 · 초록 불 움직임, 포자",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "lizard_tribe/base.png",
@@ -104,9 +104,9 @@
      "desc": "보랏빛 안개, 붉은 달빛"
     },
     {
-     "src": "pre:light_lizard_guardian_assassin_thicket.png",
+     "src": "lizard_guardian/assassin_thicket.png",
      "label": "암살자 · 붉은 달빛 반짝임, 달 은은히",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "pre:g_lizard_guardian_destroyer.png",
@@ -115,9 +115,9 @@
      "desc": "쓰러진 도마뱀 석상, 차가운 달빛"
     },
     {
-     "src": "pre:light_lizard_guardian_destroyer_ruins.png",
+     "src": "lizard_guardian/destroyer_ruins.png",
      "label": "파괴자 · 젖은 돌 반짝임, 달 은은히",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "pre:g_lizard_guardian_leader.png",
@@ -126,9 +126,9 @@
      "desc": "제단 영혼 불과 작은 불 둘 (자홍 빛)"
     },
     {
-     "src": "pre:light_lizard_guardian_leader_ritual.png",
+     "src": "lizard_guardian/leader_ritual.png",
      "label": "인도자 · 영혼 불 움직임, 보라 불티",
-     "tag": "움직임"
+     "tag": "배경"
     },
     {
      "src": "pre:anim_lizard_guardian_leader_ritual.webp",
@@ -163,9 +163,9 @@
      "desc": "금빛 뱀 석상, 푸른 달빛 (네모난 달은 둥글게 고침)"
     },
     {
-     "src": "pre:light_lizard_boss_king_pyramid.png",
+     "src": "lizard_boss/king_pyramid.png",
      "label": "리자드 킹 · 금빛 석상·젖은 돌판 반짝임, 달 은은히",
-     "tag": "움직임"
+     "tag": "배경"
     }
    ]
   }

@@ -18,11 +18,11 @@ MonoBehaviour:
   Base: {fileID: 21300000, guid: 1644a30f8f8100d4bbe6c7ed1ab85545, type: 3}
   BaseAlternates: []
   BaseRandomFlip: 0
-  BaseGroundLine: 243
+  BaseGroundLine: 234
   Props:
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.5, y: 0.59}
+    ViewPos: {x: 0.5, y: 0.5956}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -36,7 +36,7 @@ MonoBehaviour:
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.32, y: 0.61}
+    ViewPos: {x: 0.32, y: 0.6156}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -50,7 +50,7 @@ MonoBehaviour:
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.677, y: 0.61}
+    ViewPos: {x: 0.677, y: 0.6156}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -77,8 +77,8 @@ MonoBehaviour:
   LightningIntensity: 1.2
   Spawns:
   - OnlyBase: 1
-    PixelMin: {x: 150, y: 40}
-    PixelMax: {x: 540, y: 200}
+    PixelMin: {x: 150, y: 47}
+    PixelMax: {x: 540, y: 207}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.9, g: 0.55, b: 1, a: 1}
     Count: 4
@@ -86,17 +86,17 @@ MonoBehaviour:
   PropAnimations: []
   BaseOverlays:
   - OnlyBase: 1
-    Pixel: {x: 304, y: 112}
+    Pixel: {x: 304, y: 119}
     Flipbook: {fileID: 11400000, guid: 344656e9495d6224fb0e7eb880e8491b, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}
   - OnlyBase: 1
-    Pixel: {x: 196, y: 120}
+    Pixel: {x: 196, y: 127}
     Flipbook: {fileID: 11400000, guid: 4528fac9193ca5344b7ee2c30eea87d0, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}
   - OnlyBase: 1
-    Pixel: {x: 442, y: 120}
+    Pixel: {x: 442, y: 127}
     Flipbook: {fileID: 11400000, guid: 02cf648c7e0c97b4dbb95bf8f44a9556, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}

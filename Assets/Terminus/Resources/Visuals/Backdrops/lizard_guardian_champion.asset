@@ -18,7 +18,7 @@ MonoBehaviour:
   Base: {fileID: 21300000, guid: 2026e78c1d195fc4ab8ffc6e57de00ef, type: 3}
   BaseAlternates: []
   BaseRandomFlip: 0
-  BaseGroundLine: 243
+  BaseGroundLine: 234
   Props:
   - Sprite: {fileID: 0}
     Alternates: []
@@ -79,12 +79,12 @@ MonoBehaviour:
   PropAnimations: []
   BaseOverlays:
   - OnlyBase: 1
-    Pixel: {x: 24, y: 32}
+    Pixel: {x: 24, y: 41}
     Flipbook: {fileID: 11400000, guid: c7baee17c45141d468e05b49fd57b585, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}
   - OnlyBase: 1
-    Pixel: {x: 608, y: 32}
+    Pixel: {x: 608, y: 41}
     Flipbook: {fileID: 11400000, guid: f176b25cf6ba4804c8097d6a3182a6a9, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}

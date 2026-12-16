@@ -19,11 +19,11 @@ MonoBehaviour:
   BaseAlternates:
   - {fileID: 21300000, guid: 2f03c596ead0c0b46a050910e2f353f6, type: 3}
   BaseRandomFlip: 1
-  BaseGroundLine: 243
+  BaseGroundLine: 234
   Props:
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.5, y: 0.883}
+    ViewPos: {x: 0.5, y: 0.8941}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -37,7 +37,7 @@ MonoBehaviour:
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.398, y: 0.613}
+    ViewPos: {x: 0.398, y: 0.6241}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -51,7 +51,7 @@ MonoBehaviour:
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.605, y: 0.613}
+    ViewPos: {x: 0.605, y: 0.6241}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -65,7 +65,7 @@ MonoBehaviour:
     GlowOffset: {x: 0, y: 0}
   - Sprite: {fileID: 0}
     Alternates: []
-    ViewPos: {x: 0.5, y: 0.62}
+    ViewPos: {x: 0.5, y: 0.6172}
     Order: -50
     FlipX: 0
     RandomFlip: 0
@@ -92,15 +92,15 @@ MonoBehaviour:
   LightningIntensity: 1.2
   Spawns:
   - OnlyBase: 1
-    PixelMin: {x: 20, y: 60}
-    PixelMax: {x: 668, y: 200}
+    PixelMin: {x: 20, y: 65}
+    PixelMax: {x: 668, y: 205}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.95, g: 1, b: 0.55, a: 1}
     Count: 5
     Interval: {x: 0.8, y: 3.2}
   - OnlyBase: 2
-    PixelMin: {x: 120, y: 30}
-    PixelMax: {x: 568, y: 190}
+    PixelMin: {x: 120, y: 40}
+    PixelMax: {x: 568, y: 200}
     Flipbook: {fileID: 11400000, guid: 582dbd8562eb64d44a0ee97938e41f9c, type: 2}
     Color: {r: 0.55, g: 1, b: 0.6, a: 1}
     Count: 4
@@ -108,22 +108,22 @@ MonoBehaviour:
   PropAnimations: []
   BaseOverlays:
   - OnlyBase: 1
-    Pixel: {x: 304, y: 0}
+    Pixel: {x: 304, y: 5}
     Flipbook: {fileID: 11400000, guid: bb1101a47f0fb7f429f644577034d0fd, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}
   - OnlyBase: 1
-    Pixel: {x: 250, y: 120}
+    Pixel: {x: 250, y: 125}
     Flipbook: {fileID: 11400000, guid: 43d1db08dcf0a954c95587eba88c1ba0, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}
   - OnlyBase: 1
-    Pixel: {x: 392, y: 120}
+    Pixel: {x: 392, y: 125}
     Flipbook: {fileID: 11400000, guid: 2f4600a2d1d664842ab2c168482c22ba, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}
   - OnlyBase: 2
-    Pixel: {x: 304, y: 96}
+    Pixel: {x: 304, y: 106}
     Flipbook: {fileID: 11400000, guid: ad22a1c615c94cf4c8b05038b3a0ae70, type: 2}
     Pulse: 0
     BeatInterval: {x: 0, y: 0}

@@ -57,16 +57,9 @@
    "sub": "그 가디언이 있는 구역이면 층 배경 대신 이 방. 반전·흔들기 없이 베이스 + 빛만.",
    "scenes": [
     {
-     "src": "pre:party_slime_guardian_general.png",
-     "label": "슬라임 장군 · 밤의 성 안뜰 훈련장",
-     "desc": "전투 화면 예시",
-     "tag": "미리보기"
-    },
-    {
-     "src": "pre:anim_general_courtyard.webp",
-     "label": "슬라임 장군 · 움직이는 모습",
-     "desc": "배경만 (캐릭터 없이)",
-     "tag": "움직임"
+     "src": "pre:g_slime_guardian_metal.png",
+     "label": "메탈 슬라임 · 은광산 동굴",
+     "tag": "전투 화면"
     },
     {
      "src": "pre:anim_metal_mine.webp",
@@ -75,16 +68,37 @@
      "tag": "mon_metalslime · 움직임"
     },
     {
+     "src": "pre:g_slime_guardian_acid.png",
+     "label": "에씨드 슬라임 · 부식된 하수 동굴",
+     "tag": "전투 화면"
+    },
+    {
      "src": "pre:anim_acid_sewer.webp",
      "label": "에씨드 슬라임 · 부식된 하수 동굴",
      "desc": "보라 어둠 + 탁한 노란 산성",
      "tag": "mon_acidslime · 움직임"
     },
     {
+     "src": "pre:g_slime_guardian_ancient.png",
+     "label": "에이션트 슬라임 · 노을 진 고대 유적",
+     "tag": "전투 화면"
+    },
+    {
      "src": "slime_guardian/ancient_shrine.png",
      "label": "에이션트 슬라임 · 노을 진 고대 유적",
      "desc": "회색 돌 + 금빛 노을",
      "tag": "mon_ancientslime"
+    },
+    {
+     "src": "pre:party_slime_guardian_general.png",
+     "label": "슬라임 장군 · 밤의 성 안뜰 훈련장",
+     "tag": "전투 화면"
+    },
+    {
+     "src": "pre:anim_general_courtyard.webp",
+     "label": "슬라임 장군 · 움직이는 모습",
+     "desc": "배경만 (캐릭터 없이)",
+     "tag": "움직임"
     }
    ]
   },
@@ -94,6 +108,16 @@
    "title": "보스 방",
    "sub": "가디언과 같은 방식. 보스 몸 색과 반대 계열로 대비.",
    "scenes": [
+    {
+     "src": "pre:g_slime_boss_fusion.png",
+     "label": "퓨전 슬라임 (1층) · 밤의 폐허 결투장",
+     "tag": "전투 화면"
+    },
+    {
+     "src": "pre:g_slime_boss_king.png",
+     "label": "슬라임 킹 (2층) · 붉은 왕좌의 방",
+     "tag": "전투 화면"
+    },
     {
      "src": "pre:anim_fusion_arena.webp",
      "label": "퓨전 슬라임 (1층) · 밤의 폐허 결투장",
